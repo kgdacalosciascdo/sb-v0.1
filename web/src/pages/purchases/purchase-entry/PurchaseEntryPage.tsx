@@ -264,10 +264,7 @@ export function PurchaseEntryPage() {
     return () => {
       active = false
     }
-<<<<<<< HEAD
   }, [orderId])
-=======
-  }, [])
 
   useEffect(() => {
     if (submittingAction || errorModal || successModal) {
@@ -278,7 +275,6 @@ export function PurchaseEntryPage() {
     }
   }, [submittingAction, errorModal, successModal])
 
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
   const totals = useMemo(
     () => (data ? calculate(form.items, data) : EMPTY_TOTALS),
     [data, form.items],
@@ -577,36 +573,6 @@ export function PurchaseEntryPage() {
       setErrorModal({ title: 'Validation Required', message })
       return
     }
-<<<<<<< HEAD
-    await run(async () => {
-      pending.current ??= {
-        body: JSON.stringify(payload()),
-        key: crypto.randomUUID(),
-      }
-      try {
-        const result = await purchaseRequest<{ data: PurchaseRecord }>('', {
-          method: 'POST',
-          headers: { 'Idempotency-Key': pending.current.key },
-          body: pending.current.body,
-        })
-        pending.current = null
-        setUncertain(false)
-        setDocument({ record: result.data, preview: false })
-        setForm({
-          ...initialForm('full'),
-          cash_account_id: compatible('Bank Transfer')[0]?.id || '',
-        })
-        setNotice(`Purchase ${result.data.purchase_number} saved successfully.`)
-        setOrderNumber('')
-        if (orderId) navigate('/purchases/entry', { replace: true })
-      } catch (e) {
-        if (
-          e instanceof PurchaseApiError &&
-          e.status >= 400 &&
-          e.status < 500 &&
-          e.status !== 409
-        ) {
-=======
     setError('')
     setSubmittingProgress({
       percent: 15,
@@ -655,7 +621,6 @@ export function PurchaseEntryPage() {
             label: 'Transaction recorded successfully!',
           })
           await new Promise((resolve) => setTimeout(resolve, 350))
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           pending.current = null
           setUncertain(false)
           setSubmitted(false)
@@ -664,6 +629,8 @@ export function PurchaseEntryPage() {
             cash_account_id: compatible('Bank Transfer')[0]?.id || '',
           })
           setNotice(`Purchase ${result.data.purchase_number} saved successfully.`)
+          setOrderNumber('')
+          if (orderId) navigate('/purchases/entry', { replace: true })
           setSuccessModal({
             title: 'Purchase Submitted Successfully',
             purchaseNumber: result.data.purchase_number,
@@ -792,23 +759,6 @@ export function PurchaseEntryPage() {
         <span>›</span>
         <span className="text-slate-700 font-semibold">Purchase Entry</span>
       </nav>
-<<<<<<< HEAD
-      <header className="pe-header">
-        <img src={purchaseIcon} alt="" />
-        <div>
-          <h1>Purchase</h1>
-          {orderNumber && (
-            <p>
-              From purchase order <strong>{orderNumber}</strong>
-            </p>
-          )}
-          <p>
-            Record goods, materials, or supplies acquired for your business.
-          </p>
-        </div>
-      </header>
-=======
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
       {error && (
         <div className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700 shadow-xs" role="alert">
           {error}
@@ -851,6 +801,11 @@ export function PurchaseEntryPage() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0c3761]">Purchase</h1>
+              {orderNumber && (
+                <p className="text-xs text-slate-500 mt-0.5">
+                  From purchase order <strong>{orderNumber}</strong>
+                </p>
+              )}
               <p className="text-xs text-slate-500 mt-0.5">
                 Record goods, materials, or supplies acquired for your business.
               </p>

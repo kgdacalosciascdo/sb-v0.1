@@ -211,48 +211,27 @@ export function PurchaseHistoryPage() {
         .toLowerCase()
         .includes(search.toLowerCase()),
     )
+  const title = isPayables
+    ? overdueOnly
+      ? 'Overdue Supplier Payables'
+      : dueFilter === 'today'
+        ? 'Payables Due Today'
+        : dueFilter === 'soon'
+          ? 'Payables Due in the Next 7 Days'
+          : 'Supplier Payables'
+    : adjusting
+      ? 'Credit/Debit Adjustments'
+      : 'Purchase History'
+
   return (
-<<<<<<< HEAD
-    <div className="purchase-register">
-      <h1>
-        {isPayables
-          ? overdueOnly
-            ? 'Overdue Supplier Payables'
-            : dueFilter === 'today'
-              ? 'Payables Due Today'
-              : dueFilter === 'soon'
-                ? 'Payables Due in the Next 7 Days'
-                : 'Supplier Payables'
-          : adjusting
-            ? 'Credit/Debit Adjustments'
-            : 'Purchase History'}
-      </h1>
-      <p className="purchase-live-note">
-        {adjusting
-          ? 'Open a purchase to record an adjustment to its supplier balance.'
-          : 'Review purchases, supplier invoices, payments, and outstanding balances.'}
-      </p>
-      <div className="purchase-register-toolbar">
-        <Link to="/purchases">← Purchases &amp; Suppliers</Link>
-        <Link to="/purchases/entry">+ New Purchase</Link>
-        <Link to={isPayables ? '/purchases/history' : '/purchases/payables'}>
-          {isPayables ? 'All Purchases' : 'Supplier Payables'}
-=======
     <div className="space-y-4 pb-12 animate-in fade-in duration-200 text-[#0c3761] text-[13px] leading-relaxed">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-1.5 text-xs text-slate-500 font-medium" aria-label="Breadcrumb">
         <Link to="/purchases" className="hover:text-sky-700 transition">
           Purchases &amp; Suppliers
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
         </Link>
         <span>›</span>
-        <span className="text-slate-700 font-semibold">
-          {isPayables
-            ? overdueOnly
-              ? 'Overdue Supplier Payables'
-              : 'Supplier Payables'
-            : 'Purchase History'}
-        </span>
+        <span className="text-slate-700 font-semibold">{title}</span>
       </nav>
 
       {/* Page Header */}
@@ -268,14 +247,12 @@ export function PurchaseHistoryPage() {
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0c3761]">
-              {isPayables
-                ? overdueOnly
-                  ? 'Overdue Supplier Payables'
-                  : 'Supplier Payables'
-                : 'Purchase History'}
+              {title}
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Review purchases, supplier invoices, payments, and outstanding balances.
+              {adjusting
+                ? 'Open a purchase to record an adjustment to its supplier balance.'
+                : 'Review purchases, supplier invoices, payments, and outstanding balances.'}
             </p>
           </div>
         </div>
@@ -446,22 +423,21 @@ export function PurchaseHistoryPage() {
                           Invoice: {p.supplier_invoice_number}
                         </small>
                       </td>
-<<<<<<< HEAD
-                      <td>{p.supplier_name}</td>
-                      <td>{p.due_date}</td>
-                      <td>{peso(p.outstanding_cents)}</td>
-                      <td>
-                        <Link className="mr-2 underline" to={'/payments/entry?' + new URLSearchParams({
-                          purpose: 'supplier', payee: 'supplier:' + p.supplier_id,
-                        })}>Allocate Payment</Link>
-=======
                       <td className="py-3 px-4 font-semibold text-[#0c3761]">{p.supplier_name}</td>
                       <td className="py-3 px-4 text-slate-600 font-mono">{p.due_date}</td>
                       <td className="py-3 px-4 text-right font-mono font-bold text-amber-700">
                         {peso(p.outstanding_cents)}
                       </td>
                       <td className="py-3 px-4 text-center space-x-2 whitespace-nowrap">
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
+                        <Link
+                          className="font-semibold text-sky-800 underline"
+                          to={'/payments/entry?' + new URLSearchParams({
+                            purpose: 'supplier',
+                            payee: 'supplier:' + p.supplier_id,
+                          })}
+                        >
+                          Allocate Payment
+                        </Link>
                         <button
                           disabled={busy || !bootstrap}
                           onClick={() => void open(p.purchase_id, true)}

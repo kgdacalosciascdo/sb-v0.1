@@ -11,6 +11,7 @@ import { PaymentsRecentActivityCard } from './components/PaymentsRecentActivityC
 import { PaymentsReportsCard } from './components/PaymentsReportsCard'
 import { PaymentsRecordsLedgersCard } from './components/PaymentsRecordsLedgersCard'
 import { usePaymentsCardOrder, type PaymentsCardId } from '../../hooks/usePaymentsCardOrder'
+import { PurchaseSystemPanel } from '../purchases/purchase-entry/PurchaseSystemPanel'
 import { request, type PaymentsOverview } from './disbursements/api'
 
 const CARD_COMPONENTS: Record<PaymentsCardId, React.ComponentType<{ overview?: PaymentsOverview }>> = {
@@ -160,7 +161,6 @@ export function PaymentsPage() {
         )}
       </header>
 
-<<<<<<< HEAD
       <nav className="flex flex-wrap gap-3 text-sm font-semibold text-sky-900" aria-label="Payments links">
         <Link to="/payments/history" className="underline">Disbursement History</Link>
         <Link to="/payments/sources" className="underline">Payment Source Records</Link>
@@ -172,8 +172,6 @@ export function PaymentsPage() {
         }}>Retry</button>}
       </p>}
 
-=======
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
       {/* Row 1: Primary Action Cards (Pay Supplier, Pay Expense, Other Payments) */}
       <section
         className="animate-payments-row-1 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"

@@ -75,32 +75,6 @@ export function SuppliersPage() {
     }
   }
   return (
-<<<<<<< HEAD
-    <div className="purchase-register">
-      <h1>Suppliers</h1>
-      <p className="purchase-live-note">
-        Manage purchasing contacts, payment terms, and outstanding balances.
-      </p>
-      <div className="purchase-register-toolbar">
-        <Link to="/purchases">← Purchases &amp; Suppliers</Link>
-        <input
-          aria-label="Search suppliers"
-          placeholder="Search suppliers…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <button
-          onClick={() => {
-            setEditing(undefined)
-            setError('')
-            setName('')
-            setTerms('30')
-            setModal(true)
-          }}
-        >
-          + Add Supplier
-        </button>
-=======
     <div className="space-y-4 pb-12 animate-in fade-in duration-200 text-[#0c3761] text-[13px] leading-relaxed">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-1.5 text-xs text-slate-500 font-medium" aria-label="Breadcrumb">
@@ -124,7 +98,13 @@ export function SuppliersPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setModal(true)}
+            onClick={() => {
+              setEditing(undefined)
+              setError('')
+              setName('')
+              setTerms('30')
+              setModal(true)
+            }}
             className="px-3.5 py-1.5 rounded-lg bg-[#087ae6] hover:bg-[#0964c2] text-xs font-semibold text-white shadow-xs transition cursor-pointer"
           >
             + Add Supplier
@@ -146,7 +126,6 @@ export function SuppliersPage() {
         <span className="text-xs font-semibold text-[#0c3761]">
           {data ? `${data.suppliers.length} supplier${data.suppliers.length === 1 ? '' : 's'}` : 'Loading…'}
         </span>
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
       </div>
 
       {error && (
@@ -191,9 +170,10 @@ export function SuppliersPage() {
                           ?.outstanding_cents || 0,
                       )}
                     </td>
-<<<<<<< HEAD
-                    <td>
+                    <td className="py-3 px-4 text-center space-x-2">
                       <button
+                        type="button"
+                        className="px-3 py-1.5 rounded-md border border-[#9fd0e2] bg-white hover:bg-slate-50 text-[#0c3761] font-semibold text-xs shadow-2xs transition"
                         onClick={() => {
                           setEditing(s)
                           setError('')
@@ -204,14 +184,10 @@ export function SuppliersPage() {
                       >
                         Edit
                       </button>
-                      <Link to={`/purchases/history?supplier=${s.id}`}>
-=======
-                    <td className="py-3 px-4 text-center">
                       <Link
                         to={`/purchases/history?supplier=${s.id}`}
                         className="px-3 py-1.5 rounded-md border border-[#9fd0e2] bg-white hover:bg-slate-50 text-[#0c3761] font-semibold text-xs shadow-2xs transition inline-block"
                       >
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
                         Purchase History
                       </Link>
                     </td>
@@ -236,16 +212,10 @@ export function SuppliersPage() {
         </div>
       </section>
       {modal && (
-<<<<<<< HEAD
-        <PaymentDialog
-          className="purchase-dialog"
-          title={editing ? 'Edit Supplier' : 'Add Supplier'}
-=======
         <PurchaseDialog
           className="w-[min(380px,calc(100vw-24px))] bg-[#e0f6fd] border-2 border-[#64a1bf] rounded-xl shadow-2xl"
-          title="Add Supplier"
+          title={editing ? 'Edit Supplier' : 'Add Supplier'}
           hideHeader
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           onClose={() => !busy && setModal(false)}
         >
           <form
@@ -258,7 +228,7 @@ export function SuppliersPage() {
             {/* Seamless Header */}
             <div className="flex items-center justify-between pb-1">
               <h2 className="text-base sm:text-lg font-bold text-[#0c3761] tracking-tight">
-                Add Supplier
+                {editing ? 'Edit Supplier' : 'Add Supplier'}
               </h2>
               <button
                 type="button"
@@ -271,10 +241,11 @@ export function SuppliersPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1.5">
+              <label htmlFor="supplier-name" className="block text-xs font-semibold text-[#475569] mb-1.5">
                 Supplier name
               </label>
               <input
+                id="supplier-name"
                 required
                 maxLength={160}
                 value={name}
@@ -284,10 +255,11 @@ export function SuppliersPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1.5">
+              <label htmlFor="supplier-terms" className="block text-xs font-semibold text-[#475569] mb-1.5">
                 Payment terms (days)
               </label>
               <input
+                id="supplier-terms"
                 type="number"
                 min="0"
                 max="365"
@@ -296,13 +268,6 @@ export function SuppliersPage() {
                 onChange={(e) => setTerms(e.target.value)}
                 className="w-full rounded-lg border border-[#8ec7df] bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:border-[#087ae6] focus:outline-none focus:ring-1 focus:ring-[#087ae6]"
               />
-<<<<<<< HEAD
-            </label>
-            {error && <p role="alert">{error}</p>}
-            <button className="primary" disabled={busy}>
-              {editing ? 'Save Supplier' : 'Add Supplier'}
-            </button>
-=======
             </div>
             {error && <p role="alert" className="text-xs text-rose-600 font-semibold">{error}</p>}
             <div className="flex items-center justify-end gap-3 pt-4">
@@ -318,10 +283,9 @@ export function SuppliersPage() {
                 disabled={busy}
                 className="min-w-[120px] px-6 py-2.5 rounded-lg bg-[#087ae6] hover:bg-[#0964c2] text-xs sm:text-sm font-semibold text-white shadow-xs transition cursor-pointer disabled:opacity-50"
               >
-                + Add Supplier
+                {editing ? 'Save Supplier' : 'Add Supplier'}
               </button>
             </div>
->>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           </form>
         </PurchaseDialog>
       )}
