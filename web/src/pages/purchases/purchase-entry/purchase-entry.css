@@ -337,9 +337,9 @@ table.pe-items.pe-items-expanded {
   transform: scale(1.7);
 }
 .pe-header h1 {
-  font-size: 29px;
+  font-size: var(--sb-page-title-size, 24px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 .pe-header p {
   color: #475569;
@@ -987,9 +987,6 @@ table.pe-items.pe-items-expanded {
   .pe-footer button {
     min-width: 0;
     padding: 9px;
-  }
-  .pe-header h1 {
-    font-size: 26px;
   }
   .pe-info-grid {
     gap: 12px;

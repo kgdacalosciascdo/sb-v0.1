@@ -52,7 +52,7 @@ export function CollectionReceiptHistoryPage() {
       <header className="rp-heading">
         <ReceiptText size={34} />
         <div>
-          <h1>Receipt History</h1>
+          <h1 className="sb-page-title">Receipt History</h1>
           <p>Posted customer payments and their invoice allocations.</p>
         </div>
       </header>

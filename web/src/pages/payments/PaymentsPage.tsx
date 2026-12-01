@@ -125,7 +125,7 @@ export function PaymentsPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-    <div className="w-full space-y-3.5 pb-4">
+    <div className="w-full space-y-5 pb-6">
       {/* Page Header */}
       <header className="animate-payments-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
@@ -138,7 +138,7 @@ export function PaymentsPage() {
             />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="sb-page-title text-slate-900">
               Payments &amp; Disbursements
             </h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">

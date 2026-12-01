@@ -67,7 +67,7 @@ export function SalesHistoryPage() {
         <div className="flex items-center gap-2.5">
           <ReceiptText className="size-9 text-[#0288d1]" aria-hidden="true" />
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Sales History</h1>
+            <h1 className="sb-page-title text-slate-900">Sales History</h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">Cash and Credit Sale records saved in Supabase.</p>
           </div>
         </div>

@@ -103,7 +103,7 @@ export function Select2Combobox({
             setSearchTerm('')
           }
         }}
-        className={`w-full flex items-center justify-between rounded-md border-[1.5px] bg-white px-3 py-2 text-xs transition-all text-left outline-none ${
+        className={`select2-combobox-button w-full flex items-center justify-between rounded-md border-[1.5px] bg-white px-3 py-2 text-xs transition-all text-left outline-none ${
           disabled
             ? 'bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed'
             : error
@@ -158,7 +158,7 @@ export function Select2Combobox({
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600"
+                  className="select2-combobox-button absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600"
                 >
                   <X className="size-3" />
                 </button>
@@ -180,7 +180,7 @@ export function Select2Combobox({
                       setIsOpen(false)
                       setSearchTerm('')
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2 text-left text-xs transition cursor-pointer ${isSelected
+                    className={`select2-combobox-button w-full flex items-center justify-between px-3 py-2 text-left text-xs transition cursor-pointer ${isSelected
                       ? 'bg-[#e3f4fd] text-[#0288d1] font-semibold'
                       : 'text-slate-700 hover:bg-sky-50/70 hover:text-slate-900'
                       }`}

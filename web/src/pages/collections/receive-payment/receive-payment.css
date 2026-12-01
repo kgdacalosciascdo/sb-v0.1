@@ -1,7 +1,7 @@
 .receive-payment {
   color: #0c3761;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
   animation: rp-enter 0.3s ease-out both;
 }
 
@@ -24,8 +24,8 @@
 .rp-heading {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 17px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .rp-heading img {
@@ -38,7 +38,7 @@
 .rp-heading h1 {
   color: #0c3761;
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--sb-page-title-size, 24px);
   line-height: 1.2;
 }
 
@@ -1441,9 +1441,6 @@
     margin-bottom: 12px;
   }
 
-  .rp-heading h1 {
-    font-size: 24px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1453,10 +1450,6 @@
 
   .rp-heading {
     gap: 8px;
-  }
-
-  .rp-heading h1 {
-    font-size: 23px;
   }
 
   .rp-heading p {
