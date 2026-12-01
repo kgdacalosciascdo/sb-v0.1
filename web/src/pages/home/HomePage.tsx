@@ -17,11 +17,7 @@ export function HomePage() {
   )
 
   return (
-<<<<<<< HEAD
     <div className="workspace-landing workspace-home">
-=======
-    <div className="w-full space-y-5 pb-6 lg:max-w-[83%] xl:max-w-[81%] 2xl:max-w-[1300px]">
->>>>>>> fa417e03290383a8f7904934acbb1779e9c6c568
       {/* Page Header */}
       <header className="workspace-heading animate-home-header flex items-center gap-3 pt-0.5">
         <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
