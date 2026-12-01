@@ -1,3 +1,4 @@
+import { WorkspaceMetric } from '../../../components/common/WorkspaceMetric'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { PaymentsOverview } from '../disbursements/api'
@@ -125,41 +126,26 @@ export function PaymentsOverviewCard({ overview }: { overview?: PaymentsOverview
         >
           <div className="card-collapse-inner">
             {/* Horizontal Bar Graph Section */}
-            <div className="mt-3.5 flex flex-col gap-2.5 sm:gap-3">
+            <div className="workspace-metrics mt-2.5 flex flex-col gap-2">
               {!overview && <p className="text-xs text-slate-600">Monthly totals will appear when payment data is available.</p>}
               {overview && METRICS.map((metric) => (
-                <div
+                <WorkspaceMetric
                   key={metric.id}
-                  className="flex items-center gap-2 text-xs"
-                >
-                  {/* Left Label Column */}
-                  <div className="flex w-[170px] sm:w-[185px] shrink-0 items-center gap-2 min-w-0">
-                    <span className={`size-2.5 shrink-0 rounded-full ${metric.dotColor}`} />
-                    <span className="truncate text-[11px] text-slate-600 font-normal">
-                      {metric.label}
-                    </span>
-                  </div>
-
-                  {/* Right Bar Graph Area with Value Attached to Bar Tip */}
-                  <div className="flex-1 min-w-0 flex items-center">
-                    <div
-                      style={{
-                        width: isAnimated ? `${74 * overview.monthly[metric.key] / Math.max(1, overview.monthly.total)}%` : '0%',
-                        transition: `width 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${metric.delay / 1000}s`,
-                      }}
-                      className={`h-5 sm:h-5.5 rounded-xs shrink-0 ${metric.barBgColor}`}
-                    />
-                    <span className="ml-2 shrink-0 text-[11px] font-medium text-slate-600">
-                      <AnimatedNumber
+                  label={metric.label}
+                  width={isAnimated ? 74 * overview.monthly[metric.key] / Math.max(1, overview.monthly.total) : 0}
+                  dotColor={metric.dotColor}
+                  barColor={metric.barBgColor}
+                  delay={metric.delay}
+                  value={
+                    <AnimatedNumber
                         target={overview.monthly[metric.key] / 100}
                         delay={metric.delay}
                         duration={800}
                         isCurrency
                         prefix="₱"
                       />
-                    </span>
-                  </div>
-                </div>
+                  }
+                />
               ))}
             </div>
 

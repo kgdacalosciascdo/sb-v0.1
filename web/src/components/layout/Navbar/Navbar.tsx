@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import {
   Bell,
   ChevronDown,
@@ -16,13 +17,27 @@ type NavbarProps = {
 }
 
 export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: NavbarProps) {
+  const searchInput = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && searchInput.current?.offsetWidth) {
+        event.preventDefault()
+        searchInput.current.focus()
+      }
+    }
+
+    window.addEventListener('keydown', focusSearch)
+    return () => window.removeEventListener('keydown', focusSearch)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-30 border-b border-brand-300/70 bg-brand-300/90 shadow-sm backdrop-blur">
-      <div className="flex min-h-14 sm:min-h-16 items-center gap-3 px-4 sm:px-8 lg:px-10 xl:px-12">
+    <header className="workspace-navbar sticky top-0 z-30">
+      <div className="workspace-navbar-inner flex items-center gap-3">
         <button
           aria-controls="app-sidebar"
           aria-label="Open navigation menu"
-          className="grid size-9 shrink-0 place-items-center rounded-xl text-ink-900 transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 lg:hidden"
+          className="grid size-9 shrink-0 place-items-center rounded-xl text-ink-900 transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 md:hidden"
           onClick={onMenuClick}
           type="button"
         >
@@ -33,7 +48,7 @@ export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: Nav
           aria-controls="app-sidebar"
           aria-label={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-pressed={isSidebarCollapsed}
-          className="hidden size-9 shrink-0 place-items-center rounded-xl text-ink-900 transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 lg:grid"
+          className="hidden size-9 shrink-0 place-items-center rounded-xl text-ink-900 transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 md:grid"
           onClick={onToggleSidebar}
           title={isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           type="button"
@@ -42,21 +57,21 @@ export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: Nav
         </button>
 
         <div className="min-w-0 shrink-0">
-          <p className="truncate text-sm font-semibold text-ink-900 sm:text-base">XYZ Enterprise</p>
-          <p className="hidden text-[0.65rem] uppercase tracking-[0.16em] text-ink-700/80 sm:block">Active company</p>
+          <p className="workspace-company truncate text-ink-900">XYZ Enterprise</p>
         </div>
 
         <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-          <label className="relative hidden w-[min(34vw,22rem)] md:block">
+          <label className="workspace-search relative hidden md:block">
             <span className="sr-only">Search SimpleBIZ</span>
             <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-500" size={16} />
             <input
               aria-label="Search customers, sales, products, and records"
               className="w-full rounded-xl border border-brand-500/60 bg-white/85 py-1.5 pl-9 pr-14 text-xs text-ink-900 outline-none transition placeholder:text-ink-500 focus:border-brand-700 focus:ring-4 focus:ring-white/50"
               placeholder="Search customers, sales, products, and records..."
+              ref={searchInput}
               type="search"
             />
-            <span className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-ink-200 bg-ink-50 px-1.5 py-0.5 text-[0.6rem] font-medium text-ink-500 xl:block">
+            <span className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 px-1.5 text-[0.6rem] font-medium text-ink-500 xl:block">
               Ctrl + K
             </span>
           </label>
@@ -67,7 +82,7 @@ export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: Nav
             type="button"
           >
             <Bell aria-hidden="true" size={18} />
-            <span aria-hidden="true" className="absolute right-2 top-2 size-2 rounded-full bg-red-500 ring-2 ring-brand-300" />
+            <span aria-hidden="true" className="absolute right-0.5 top-0.5 grid size-3.5 place-items-center rounded-full bg-red-600 text-[9px] leading-none text-white">5</span>
           </button>
           <button
             aria-label="Help and support"
@@ -83,7 +98,7 @@ export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: Nav
             className="flex items-center gap-2 rounded-xl px-1.5 py-1 text-left transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
             type="button"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-800 text-sm font-bold text-white shadow-sm">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#3f68ac] text-sm font-bold text-white shadow-sm">
               <UserCircle aria-hidden="true" size={19} />
             </span>
             <span className="hidden min-w-0 lg:block">

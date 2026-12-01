@@ -43,7 +43,7 @@ export function AppRouter() {
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
-            <Route path="/home" element={<HomePage />} />
+            <Route path="/home" element={<Navigate replace to="/" />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/master-registries" element={<MasterRegistriesPage />} />
             <Route path="/settings" element={<SettingsPage />} />

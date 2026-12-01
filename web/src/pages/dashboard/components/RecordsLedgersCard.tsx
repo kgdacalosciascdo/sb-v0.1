@@ -68,7 +68,7 @@ const LEDGERS: LedgerItem[] = [
 ]
 
 export function RecordsLedgersCard() {
-  const { isExpanded, isFullHeight, toggle } = useCardCollapse(true)
+  const { isExpanded, isFullHeight, toggle } = useCardCollapse(false)
 
   return (
     <div

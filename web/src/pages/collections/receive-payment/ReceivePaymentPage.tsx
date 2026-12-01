@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ChevronDown,
   Paperclip,
@@ -279,8 +279,10 @@ export function ReceivePaymentPage() {
   const busyRef = useRef(false)
   const requestRef = useRef<{ key: string; payload: string } | null>(null)
   const [order, setOrder] = useState('oldest')
+  const [searchParams] = useSearchParams()
+  const view = searchParams.get('view')
   const [modal, setModal] = useState<'customer' | 'ledger' | 'drafts' | null>(
-    null,
+    view === 'customer' || view === 'ledger' ? view : null,
   )
   const [newName, setNewName] = useState('')
   const [drafts, setDrafts] = useState<DraftRow[]>([])
@@ -1222,7 +1224,7 @@ export function ReceivePaymentPage() {
           onClose={() => setReceipt(null)}
         />
       )}
-      {modal === 'customer' && (
+      {modal === 'customer' && hasLiveBootstrap && (
         <PaymentDialog
           title="Add New Customer"
           onClose={() => !busy && setModal(null)}
@@ -1272,7 +1274,7 @@ export function ReceivePaymentPage() {
           </form>
         </PaymentDialog>
       )}
-      {modal === 'ledger' && (
+      {modal === 'ledger' && hasLiveBootstrap && (
         <PaymentDialog
           title={`Open Balance Ledger — ${customer?.name || ''}`}
           onClose={() => setModal(null)}

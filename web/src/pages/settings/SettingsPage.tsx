@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import {
+  ChevronDown,
   Bell,
   CircleUserRound,
   FileText,
@@ -13,6 +14,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import './settings.css'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 type SettingsCard = {
   title: string
@@ -88,9 +90,11 @@ const recentChanges = [
 ]
 
 export function SettingsPage() {
+  const showRecentChanges = useMediaQuery('(min-width: 48rem) and (min-height: 46.5rem)')
+
   return (
-    <div className="w-full space-y-3.5 pb-4">
-      <header className="animate-settings-header flex items-center gap-3 pt-0.5">
+    <div className="workspace-landing workspace-settings">
+      <header className="workspace-heading animate-settings-header flex items-center gap-3 pt-0.5">
         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 sm:size-12">
           <Settings aria-hidden="true" className="size-6 sm:size-7" strokeWidth={2} />
         </div>
@@ -105,22 +109,23 @@ export function SettingsPage() {
           const Icon = card.icon
 
           return (
-            <article className="flex min-h-[290px] flex-col rounded-xl border border-[#c2e2ee] bg-[#d5edf7] p-4.5 text-center shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ddf2fa] sm:min-h-[310px] sm:p-5" key={card.title}>
+            <article key={card.title}>
               <Icon aria-hidden="true" className="mx-auto size-14 text-[#3973c6] sm:size-16" strokeWidth={1.9} />
               <h2 className="mt-3 text-[16px] font-bold tracking-tight text-slate-800 sm:text-[17px]">{card.title}</h2>
-              <p className="mt-1.5 line-clamp-2 min-h-[34px] text-[11.5px] leading-relaxed text-slate-500">{card.description}</p>
-              <button className="mt-4 rounded-lg border border-[#3973c6] bg-white px-3 py-2 text-[12.5px] font-bold text-slate-800 shadow-sm transition hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3973c6]" type="button">
+              <p className="text-slate-600">{card.description}</p>
+              <button className="workspace-action-button" type="button" disabled>
                 {card.action}
               </button>
             </article>
           )
         })}
 
-        <aside className="min-h-[290px] rounded-xl bg-white/75 p-3.5 shadow-sm xl:col-start-5 xl:row-start-2 sm:min-h-[310px]" aria-labelledby="recent-changes-title">
-          <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+        <details className="settings-changes" open={showRecentChanges}>
+          <summary className="flex cursor-pointer items-center gap-2 border-b border-slate-200 pb-2">
             <List aria-hidden="true" className="size-4 text-slate-800" />
-            <h2 className="text-sm font-semibold text-slate-900" id="recent-changes-title">Recent Changes</h2>
-          </div>
+            <h2 className="text-sm font-semibold text-slate-900">Recent Changes</h2>
+            <ChevronDown aria-hidden="true" className="workspace-summary-chevron ml-auto size-4 shrink-0 text-slate-500" />
+          </summary>
           <ul className="mt-2.5 space-y-2">
             {recentChanges.map(([title, detail]) => (
               <li key={title}>
@@ -129,8 +134,8 @@ export function SettingsPage() {
               </li>
             ))}
           </ul>
-          <button className="mt-2 w-full text-right text-[10px] font-medium text-sky-600 hover:text-sky-800" type="button">View all</button>
-        </aside>
+          <button className="mt-2 w-full text-right text-[10px] font-medium text-sky-600 hover:text-sky-800" type="button" disabled>View all</button>
+        </details>
       </section>
     </div>
   )

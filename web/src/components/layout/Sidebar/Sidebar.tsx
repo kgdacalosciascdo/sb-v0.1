@@ -32,7 +32,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
         aria-label={isCollapsed ? item.label : undefined}
         className={({ isActive }) =>
           cn(
-            'group relative flex min-h-[42px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset',
+            'sidebar-link group relative flex min-h-[42px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset',
             isCollapsed ? 'justify-center px-2 py-2' : 'px-4 py-2',
             isActive
               ? 'text-white font-semibold'
@@ -70,10 +70,10 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
         aria-label={isCollapsed ? item.label : undefined}
         className={({ isActive }) =>
           cn(
-            'group relative flex min-h-[50px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-inset',
+            'sidebar-link group relative flex min-h-[50px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-inset',
             isCollapsed ? 'justify-center px-2 py-2' : 'px-4 py-2',
             isActive
-              ? 'text-slate-950 font-bold bg-white'
+              ? 'text-white'
               : 'text-slate-700 font-medium hover:bg-slate-50/80 hover:text-slate-950',
           )
         }
@@ -123,7 +123,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
         aria-label={isCollapsed ? item.label : undefined}
         className={({ isActive }) =>
           cn(
-            'group relative flex min-h-[40px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset',
+            'sidebar-link group relative flex min-h-[40px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset',
             isCollapsed ? 'justify-center px-2 py-1.5' : 'px-4 py-1.5',
             isActive
               ? 'text-white font-semibold'
@@ -159,7 +159,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
       <div
         aria-hidden="true"
         className={cn(
-          'fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-xs transition-opacity lg:hidden',
+          'fixed inset-0 z-40 bg-ink-900/50 backdrop-blur-xs transition-opacity md:hidden',
           isOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
         onClick={onClose}
@@ -169,23 +169,23 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
       <aside
         aria-label="Main navigation"
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-[#0288d1] text-white shadow-2xl transition-[width,transform] duration-300 lg:translate-x-0',
-          isOpen && 'translate-x-0',
-          isCollapsed ? 'lg:w-[5.5rem]' : 'lg:w-72',
+          'app-sidebar fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col text-white transition-[width,transform] duration-300 md:translate-x-0',
+          isOpen && 'app-sidebar-open translate-x-0',
+          isCollapsed && 'app-sidebar-compact',
         )}
         id="app-sidebar"
       >
         {/* Brand Header */}
         <div
           className={cn(
-            'flex min-h-14 sm:min-h-16 items-center px-4',
+            'sidebar-brand flex items-center px-4',
             isCollapsed ? 'justify-center px-2' : 'justify-start',
           )}
         >
           <BrandMark compact={isCollapsed} />
           <button
             aria-label="Close navigation menu"
-            className="ml-auto grid size-8 place-items-center rounded-lg text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
+            className="ml-auto grid size-8 place-items-center rounded-lg text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:hidden"
             onClick={onClose}
             type="button"
           >
@@ -194,7 +194,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
         </div>
 
         {/* Navigation Content */}
-        <nav className="min-h-0 flex-1 overflow-y-auto py-2 space-y-3" aria-label="SimpleBIZ modules">
+        <nav className="sidebar-navigation min-h-0 flex-1 overflow-y-auto" aria-label="SimpleBIZ modules">
           {/* Top Links outside white box (Home & Dashboard) */}
           <div className="space-y-0.5">
             {renderTopLink(homeNavigation)}
@@ -205,17 +205,17 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
           <div className="px-3.5">
             <section
               className={cn(
-                'overflow-hidden bg-white shadow-sm',
+                'sidebar-modules bg-white',
                 isCollapsed && 'rounded-xl p-1',
               )}
             >
-              <div className="divide-y divide-slate-100/60">
+              <div className="sidebar-module-links">
                 {mainModuleNavigation.map(renderModuleLink)}
               </div>
 
               {/* More > Action Footer */}
               {!isCollapsed && (
-                <div className="flex items-center justify-end px-3.5 py-2 text-xs font-normal text-slate-500 hover:text-slate-700 cursor-pointer transition select-none">
+                <div className="sidebar-more flex items-center justify-end font-normal text-slate-700">
                   <span className="flex items-center gap-0.5">
                     More <ChevronRight aria-hidden="true" className="size-3.5 inline" />
                   </span>
@@ -231,19 +231,19 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
         </nav>
 
         {/* Bottom Footer / Logout */}
-        <div className="p-3">
+        <div className="sidebar-footer">
           <button
-            aria-label={isCollapsed ? 'Logout' : undefined}
+            aria-label={isCollapsed ? 'Sign out' : undefined}
             className={cn(
               'flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0288d1]',
               isCollapsed ? 'justify-center px-2' : 'justify-start',
             )}
             onClick={handleLogout}
-            title={isCollapsed ? 'Logout' : undefined}
+            title={isCollapsed ? 'Sign out' : undefined}
             type="button"
           >
             <LogOut aria-hidden="true" className="size-5 shrink-0 text-white" strokeWidth={1.8} />
-            <span className={cn(isCollapsed && 'sr-only')}>Logout</span>
+            <span className={cn(isCollapsed && 'sr-only')}>Sign out</span>
           </button>
         </div>
       </aside>

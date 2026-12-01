@@ -114,7 +114,7 @@ export function BusinessOverviewCard() {
     },
   ]
 
-  const { isExpanded, isFullHeight, toggle } = useCardCollapse(true)
+  const { isExpanded, isFullHeight, toggle } = useCardCollapse(true, '46rem')
 
   return (
     <div

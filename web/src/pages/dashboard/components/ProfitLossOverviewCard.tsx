@@ -87,12 +87,12 @@ export function ProfitLossOverviewCard() {
         >
           <div className="card-collapse-inner">
             {/* Stepped Waterfall Breakdown Bars */}
-            <div className="mt-3.5 flex flex-col gap-3.5">
+            <div className="mt-2.5 flex flex-col gap-2">
               {/* 1. Net Sales */}
-              <div className="grid grid-cols-[1.25fr_1.75fr_0.9fr] items-center gap-2 text-xs">
+              <div className="grid grid-cols-[1.55fr_1.5fr_0.95fr] items-center gap-2 text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="size-2.5 shrink-0 rounded-full bg-[#1e88e5]" />
-                  <span className="truncate text-[11px] font-medium text-slate-700">Net Sales</span>
+                  <span className="truncate text-[11px] leading-tight font-medium text-slate-700">Net Sales</span>
                 </div>
                 <div className="relative flex h-5 w-full items-center">
                   {/* 100% Full Bar */}
@@ -112,10 +112,10 @@ export function ProfitLossOverviewCard() {
               </div>
 
               {/* 2. Less: Cost of Goods Sold */}
-              <div className="grid grid-cols-[1.25fr_1.75fr_0.9fr] items-center gap-2 text-xs">
+              <div className="grid grid-cols-[1.55fr_1.5fr_0.95fr] items-center gap-2 text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="size-2.5 shrink-0 rounded-full bg-[#e53935]" />
-                  <span className="truncate text-[11px] font-medium text-slate-700">Less: Cost of Goods Sold</span>
+                  <span className="truncate text-[11px] leading-tight font-medium text-slate-700">Less: Cost of Goods Sold</span>
                 </div>
                 <div className="relative flex h-5 w-full items-center">
                   {/* Dashed connector from Net Sales */}
@@ -124,7 +124,7 @@ export function ProfitLossOverviewCard() {
                       opacity: isAnimated ? 1 : 0,
                       transition: 'opacity 0.4s ease 0.3s',
                     }}
-                    className="absolute left-[51%] -top-3.5 h-3.5 w-0 border-l border-dashed border-slate-400"
+                    className="absolute left-[51%] -top-2 h-2 w-0 border-l border-dashed border-slate-400"
                   />
                   {/* 49% Bar */}
                   <div
@@ -143,10 +143,10 @@ export function ProfitLossOverviewCard() {
               </div>
 
               {/* 3. Gross Profit */}
-              <div className="grid grid-cols-[1.25fr_1.75fr_0.9fr] items-center gap-2 text-xs">
+              <div className="grid grid-cols-[1.55fr_1.5fr_0.95fr] items-center gap-2 text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="size-2.5 shrink-0 rounded-full bg-[#43a047]" />
-                  <span className="truncate text-[11px] font-medium text-slate-700">Gross Profit</span>
+                  <span className="truncate text-[11px] leading-tight font-medium text-slate-700">Gross Profit</span>
                 </div>
                 <div className="relative flex h-5 w-full items-center">
                   {/* Dashed connector from COGS */}
@@ -155,7 +155,7 @@ export function ProfitLossOverviewCard() {
                       opacity: isAnimated ? 1 : 0,
                       transition: 'opacity 0.4s ease 0.5s',
                     }}
-                    className="absolute left-[51%] -top-3.5 h-3.5 w-0 border-l border-dashed border-slate-400"
+                    className="absolute left-[51%] -top-2 h-2 w-0 border-l border-dashed border-slate-400"
                   />
                   {/* 51% Bar */}
                   <div
@@ -174,10 +174,10 @@ export function ProfitLossOverviewCard() {
               </div>
 
               {/* 4. Less: Operating Expenses */}
-              <div className="grid grid-cols-[1.25fr_1.75fr_0.9fr] items-center gap-2 text-xs">
+              <div className="grid grid-cols-[1.55fr_1.5fr_0.95fr] items-center gap-2 text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="size-2.5 shrink-0 rounded-full bg-[#fb8c00]" />
-                  <span className="truncate text-[11px] font-medium text-slate-700">Less: Operating Expenses</span>
+                  <span className="truncate text-[11px] leading-tight font-medium text-slate-700">Less: Operating Expenses</span>
                 </div>
                 <div className="relative flex h-5 w-full items-center">
                   {/* Dashed connector from Gross Profit */}
@@ -186,7 +186,7 @@ export function ProfitLossOverviewCard() {
                       opacity: isAnimated ? 1 : 0,
                       transition: 'opacity 0.4s ease 0.7s',
                     }}
-                    className="absolute left-[69%] -top-3.5 h-3.5 w-0 border-l border-dashed border-slate-400"
+                    className="absolute left-[69%] -top-2 h-2 w-0 border-l border-dashed border-slate-400"
                   />
                   {/* 31% Bar */}
                   <div
@@ -205,10 +205,10 @@ export function ProfitLossOverviewCard() {
               </div>
 
               {/* 5. Net Profit */}
-              <div className="grid grid-cols-[1.25fr_1.75fr_0.9fr] items-center gap-2 text-xs">
+              <div className="grid grid-cols-[1.55fr_1.5fr_0.95fr] items-center gap-2 text-xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="size-2.5 shrink-0 rounded-full bg-[#fbc02d]" />
-                  <span className="truncate text-[11px] font-medium text-slate-700">Net Profit</span>
+                  <span className="truncate text-[11px] leading-tight font-medium text-slate-700">Net Profit</span>
                 </div>
                 <div className="relative flex h-5 w-full items-center">
                   {/* Dashed connector from OpEx */}
@@ -217,7 +217,7 @@ export function ProfitLossOverviewCard() {
                       opacity: isAnimated ? 1 : 0,
                       transition: 'opacity 0.4s ease 0.9s',
                     }}
-                    className="absolute left-[80%] -top-3.5 h-3.5 w-0 border-l border-dashed border-slate-400"
+                    className="absolute left-[80%] -top-2 h-2 w-0 border-l border-dashed border-slate-400"
                   />
                   {/* 20% Bar */}
                   <div
@@ -237,7 +237,7 @@ export function ProfitLossOverviewCard() {
             </div>
 
             {/* Bottom Summary Callout & View Report */}
-            <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="grid size-8 place-items-center rounded-lg bg-sky-50 text-[#1e88e5]">
                   <TrendingUp className="size-5" />

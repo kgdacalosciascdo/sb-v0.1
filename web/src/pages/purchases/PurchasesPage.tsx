@@ -109,9 +109,9 @@ export function PurchasesPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-    <div className="w-full space-y-5 pb-6">
+    <div className="workspace-landing">
       {/* Page Header */}
-      <header className="animate-purchases-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="workspace-heading animate-purchases-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
             <img
@@ -126,7 +126,7 @@ export function PurchasesPage() {
               Purchases &amp; Suppliers
             </h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">
-              Buy goods and services, receive items, track what you owe, and manage suppliers.
+              Buy goods and services, manage orders, track what you owe, and manage suppliers.
             </p>
           </div>
         </div>
@@ -155,7 +155,7 @@ export function PurchasesPage() {
 
       {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
       <section
-        className="animate-purchases-row-2 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_minmax(0,1fr)]"
+        className="workspace-insights animate-purchases-row-2"
         aria-label="Purchases Insights and Indicators"
       >
         {row2Cards.map(renderCardSlot)}
@@ -163,7 +163,7 @@ export function PurchasesPage() {
 
       {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
       <section
-        className="animate-purchases-row-3 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_minmax(0,1fr)]"
+        className="workspace-insights animate-purchases-row-3"
         aria-label="Purchases Activities and Ledgers"
       >
         {row3Cards.map(renderCardSlot)}

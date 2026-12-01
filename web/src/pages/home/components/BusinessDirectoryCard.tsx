@@ -25,15 +25,15 @@ export function BusinessDirectoryCard() {
   }
 
   return (
-    <div className="flex flex-col justify-between rounded-xl border border-[#5ec5f5] bg-[#a6e5fc] p-4 shadow-xs transition hover:shadow-sm">
+    <div className="home-gold flex flex-col justify-between rounded-xl border border-[#5ec5f5] bg-[#a6e5fc] p-4 shadow-xs transition hover:shadow-sm">
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
           <Search aria-hidden="true" className="size-4 text-[#00a2e8]" />
-          <h2 className="text-[14px] font-bold text-[#084869]">Business Directory</h2>
+          <h2 className="text-[14px] font-bold text-[#084869]">SimpleBEE Marketplace</h2>
         </div>
         <p className="mt-0.5 text-xs text-[#0d557a]">
-          Find businesses, products, and services in the SimpleBIZ community.
+          Do Business.
         </p>
       </div>
 
@@ -77,7 +77,7 @@ export function BusinessDirectoryCard() {
       </div>
 
       {/* Search Bar */}
-      <form onSubmit={handleSearch} className="mx-auto w-full max-w-md">
+      <form aria-label={`Search ${activeTab}`} onSubmit={handleSearch} className="mx-auto w-full max-w-md">
         <div className="flex items-center rounded-full border border-[#7ad5fa] bg-white p-1 pl-4 pr-1.5 shadow-xs transition focus-within:border-[#00a2e8] focus-within:ring-2 focus-within:ring-[#00a2e8]/20">
           <input
             type="text"
@@ -86,7 +86,7 @@ export function BusinessDirectoryCard() {
             placeholder={
               selectedCategory
                 ? `Search in ${selectedCategory}...`
-                : `Search ${activeTab}...`
+                : 'Search products, services, or businesses...'
             }
             className="w-full bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none"
           />

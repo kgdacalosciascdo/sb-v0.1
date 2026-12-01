@@ -125,9 +125,9 @@ export function PaymentsPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-    <div className="w-full space-y-3.5 pb-4">
+    <div className="workspace-landing">
       {/* Page Header */}
-      <header className="animate-payments-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="workspace-heading animate-payments-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
             <img
@@ -142,7 +142,7 @@ export function PaymentsPage() {
               Payments &amp; Disbursements
             </h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">
-              Make outgoing payments to settle supplier obligations, expenses, and other business disbursements.
+              Manage outgoing payments, settle outstanding obligations, and record other business disbursements.
             </p>
           </div>
         </div>
@@ -161,30 +161,17 @@ export function PaymentsPage() {
         )}
       </header>
 
-      <nav className="flex flex-wrap gap-3 text-sm font-semibold text-sky-900" aria-label="Payments links">
-        <Link to="/payments/history" className="underline">Disbursement History</Link>
-        <Link to="/payments/sources" className="underline">Payment Source Records</Link>
-      </nav>
-      {!overview && <p role={overviewError ? 'alert' : 'status'} className="text-sm text-slate-700">
-        {overviewError || 'Fetching payment activity…'} {overviewError && <button type="button" className="underline" onClick={() => {
-          setOverviewError('')
-          setRetry((value) => value + 1)
-        }}>Retry</button>}
-      </p>}
-
       {/* Row 1: Primary Action Cards (Pay Supplier, Pay Expense, Other Payments) */}
       <section
-        className="animate-payments-row-1 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="animate-payments-row-1"
         aria-label="Payments Primary Action Cards"
       >
-        <div className="lg:col-span-2">
-          <PaymentsActionCards />
-        </div>
+        <PaymentsActionCards />
       </section>
 
       {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
       <section
-        className="animate-payments-row-2 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="workspace-insights animate-payments-row-2"
         aria-label="Payments Insights and Indicators"
       >
         {row2Cards.map(renderCardSlot)}
@@ -192,12 +179,28 @@ export function PaymentsPage() {
 
       {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
       <section
-        className="animate-payments-row-3 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="workspace-insights animate-payments-row-3"
         aria-label="Payments Activities and Ledgers"
       >
         {row3Cards.map(renderCardSlot)}
       </section>
-      <PurchaseSystemPanel variant="payables" />
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+        <nav className="flex flex-wrap gap-x-3 gap-y-1 font-semibold text-sky-900" aria-label="Payments links">
+          <Link to="/payments/history" className="underline">Disbursement History</Link>
+          <Link to="/payments/sources" className="underline">Payment Source Records</Link>
+        </nav>
+        {!overview && <p role={overviewError ? 'alert' : 'status'} className="text-slate-700">
+          {overviewError || 'Fetching payment activity…'} {overviewError && <button type="button" className="underline" onClick={() => {
+            setOverviewError('')
+            setRetry((value) => value + 1)
+          }}>Retry</button>}
+        </p>}
+      </div>
+
+      <details className="workspace-detail">
+        <summary>Supplier Payments Due</summary>
+        <PurchaseSystemPanel variant="payables" />
+      </details>
     </div>
   )
 }

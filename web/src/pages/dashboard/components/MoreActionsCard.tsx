@@ -30,7 +30,7 @@ const SHORTCUTS: ActionShortcut[] = [
 ]
 
 export function MoreActionsCard() {
-  const { isExpanded, isFullHeight, toggle } = useCardCollapse(true)
+  const { isExpanded, isFullHeight, toggle } = useCardCollapse(false)
 
   return (
     <div

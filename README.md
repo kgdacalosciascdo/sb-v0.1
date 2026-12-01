@@ -33,10 +33,12 @@ The login page is a clearly marked preview-only flow. Any valid-looking email an
 
 ## Backend development
 
+Run Laravel in a separate terminal while Vite is running. Vite forwards local API requests to port 8001.
+
 ```bash
 cd backend
 composer install
-php artisan serve
+php artisan serve --host=127.0.0.1 --port=8001
 php artisan test
 ```
 

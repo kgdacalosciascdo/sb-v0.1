@@ -1,19 +1,5 @@
-import { useNavigate } from 'react-router-dom'
+import { LandingActionCards, type LandingAction } from '../../../components/common/LandingActionCards'
 import walletImg from '../../../assets/icons/wallet.png'
-
-interface ActionCardConfig {
-  id: string
-  title: string
-  description: string
-  buttonText: string
-  imageSrc?: string
-  customIcon?: React.ReactNode
-  bgClass: string
-  borderClass: string
-  textColor: string
-  subtextColor: string
-  route: string
-}
 
 // Custom Record Expense Illustration (Receipt with Calculator & Gold Peso Coin)
 function RecordExpenseIllustration() {
@@ -46,82 +32,24 @@ function RecordExpenseIllustration() {
   )
 }
 
-const ACTION_CARDS: ActionCardConfig[] = [
+const ACTION_CARDS: LandingAction[] = [
   {
     id: 'record-expense',
     title: 'Record Expense',
     description: 'Record a business expense, whether paid or payable.',
     buttonText: 'Record Expense',
     customIcon: <RecordExpenseIllustration />,
-    bgClass: 'bg-[#dfa8e6]',
-    borderClass: 'border-[#c06ec9]',
-    textColor: 'text-[#3b0764]',
-    subtextColor: 'text-[#581c87]',
-    route: '#record-expense',
   },
   {
     id: 'pay-expense',
     title: 'Pay Expense',
     description: 'Pay a recorded expense that remains unpaid.',
     buttonText: 'Pay Expense',
-    imageSrc: walletImg,
-    bgClass: 'bg-[#dfa8e6]',
-    borderClass: 'border-[#c06ec9]',
-    textColor: 'text-[#3b0764]',
-    subtextColor: 'text-[#581c87]',
-    route: '#pay-expense',
+    icon: walletImg,
+    route: '/payments/entry?purpose=expense',
   },
 ]
 
 export function ExpensesActionCards() {
-  const navigate = useNavigate()
-
-  return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-      {ACTION_CARDS.map((card) => (
-        <div
-          key={card.id}
-          className={`flex min-h-[290px] sm:min-h-[310px] flex-col justify-between rounded-xl border-2 ${card.borderClass} ${card.bgClass} p-4.5 sm:p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-sm`}
-        >
-          {/* Top Section: Graphic & Labels */}
-          <div className="flex flex-col items-center text-center">
-            <div className="flex h-28 sm:h-32 w-full items-center justify-center pt-1">
-              {card.imageSrc ? (
-                <img
-                  src={card.imageSrc}
-                  alt=""
-                  aria-hidden="true"
-                  className="max-h-24 sm:max-h-28 w-auto object-contain drop-shadow-sm"
-                />
-              ) : (
-                card.customIcon
-              )}
-            </div>
-
-            <h2 className={`mt-3 text-[16px] sm:text-[17px] font-bold tracking-tight ${card.textColor}`}>
-              {card.title}
-            </h2>
-            <p className={`mt-1.5 line-clamp-2 min-h-[34px] text-[11.5px] leading-relaxed ${card.subtextColor}`}>
-              {card.description}
-            </p>
-          </div>
-
-          {/* Bottom Action Button */}
-          <div className="mt-4">
-            <button
-              type="button"
-              onClick={() => {
-                if (card.route.startsWith('/')) {
-                  navigate(card.route)
-                }
-              }}
-              className="w-full rounded-lg border border-slate-300/80 bg-white px-3 py-2 text-center text-[12.5px] font-bold text-slate-800 shadow-2xs transition hover:bg-slate-50 hover:text-slate-950 active:scale-95 cursor-pointer"
-            >
-              {card.buttonText}
-            </button>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
+  return <LandingActionCards cards={ACTION_CARDS} />
 }

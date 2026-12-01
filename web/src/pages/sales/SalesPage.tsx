@@ -111,9 +111,9 @@ export function SalesPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-    <div className="w-full space-y-3.5 pb-4">
+    <div className="workspace-landing">
       {/* Page Header */}
-      <header className="animate-sales-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="workspace-heading animate-sales-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
             <img
@@ -157,7 +157,7 @@ export function SalesPage() {
 
       {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
       <section
-        className="animate-sales-row-2 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="workspace-insights animate-sales-row-2"
         aria-label="Sales Insights and Indicators"
       >
         {row2Cards.map(renderCardSlot)}
@@ -165,7 +165,7 @@ export function SalesPage() {
 
       {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
       <section
-        className="animate-sales-row-3 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="workspace-insights animate-sales-row-3"
         aria-label="Sales Activities and Ledgers"
       >
         {row3Cards.map(renderCardSlot)}

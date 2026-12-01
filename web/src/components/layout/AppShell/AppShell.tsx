@@ -1,28 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { cn } from '../../../lib/cn'
 import { Navbar } from '../Navbar/Navbar'
 import { Sidebar } from '../Sidebar/Sidebar'
+import '../../../styles/workspace.css'
 
 export function AppShell() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
 
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    function closeDrawerOnDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setIsSidebarOpen(false)
+    }
+
+    desktop.addEventListener('change', closeDrawerOnDesktop)
+    return () => desktop.removeEventListener('change', closeDrawerOnDesktop)
+  }, [])
+
   return (
-    <div className="min-h-screen bg-brand-100">
+    <div className={cn('app-shell min-h-screen', isSidebarCollapsed && 'app-shell-compact')}>
       <Sidebar
-        isCollapsed={isSidebarCollapsed}
+        isCollapsed={isSidebarCollapsed && !isSidebarOpen}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
         onNavigate={() => setIsSidebarOpen(false)}
       />
-      <div className={cn('min-h-screen transition-[padding] duration-300 lg:pl-72', isSidebarCollapsed && 'lg:pl-[5.5rem]')}>
+      <div className="app-shell-content transition-[padding] duration-300">
         <Navbar
           isSidebarCollapsed={isSidebarCollapsed}
           onMenuClick={() => setIsSidebarOpen(true)}
           onToggleSidebar={() => setIsSidebarCollapsed((collapsed) => !collapsed)}
         />
-        <main className="w-full min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] px-4 py-3.5 sm:px-8 sm:py-4 lg:px-10 xl:px-12" id="main-content">
+        <main className="app-shell-main" id="main-content">
           <Outlet />
         </main>
       </div>

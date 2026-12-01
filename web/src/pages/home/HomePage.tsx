@@ -9,10 +9,17 @@ import { BusinessDirectoryCard } from './components/BusinessDirectoryCard'
 import { MastermindCard } from './components/MastermindCard'
 
 export function HomePage() {
+  const businessSpotlight = (
+    <section className="animate-home-row-2 grid grid-cols-1" aria-label="Business Directory and Spotlight">
+      <YourListingCard />
+      <BusinessSpotlightCard />
+    </section>
+  )
+
   return (
-    <div className="w-full space-y-3.5 pb-2 lg:max-w-[83%] xl:max-w-[81%] 2xl:max-w-[1300px]">
+    <div className="workspace-landing workspace-home">
       {/* Page Header */}
-      <header className="animate-home-header flex items-center gap-3 pt-0.5">
+      <header className="workspace-heading animate-home-header flex items-center gap-3 pt-0.5">
         <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
           <img
             src={welcomeIcon}
@@ -26,14 +33,14 @@ export function HomePage() {
             Welcome to SimpleBIZ
           </h1>
           <p className="text-xs text-slate-600 sm:text-[13px]">
-            Stay informed with the latest updates, helpful guidance, and selected offers for your business.
+            Stay informed, discover helpful resources, and explore new opportunities for your business.
           </p>
         </div>
       </header>
 
       {/* Row 1: Featured, Learn SimpleBIZ, Getting Started */}
       <section
-        className="animate-home-row-1 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.85fr_1fr_1.1fr]"
+        className="animate-home-row-1 grid grid-cols-1 gap-3.5 xl:grid-cols-[2.1fr_1fr_1fr]"
         aria-label="Highlights and Getting Started"
       >
         <FeaturedCard />
@@ -41,23 +48,14 @@ export function HomePage() {
         <GettingStartedCard />
       </section>
 
-      {/* Row 2: Your Listing & Business Spotlight */}
-      <section
-        className="animate-home-row-2 grid grid-cols-1 gap-3.5 lg:grid-cols-[1fr_3.35fr]"
-        aria-label="Business Directory and Spotlight"
-      >
-        <YourListingCard />
-        <BusinessSpotlightCard />
-      </section>
+      {businessSpotlight}
 
-      {/* Row 3: Business Directory & Mastermind */}
-      <section
-        className="animate-home-row-3 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.9fr_1.1fr]"
-        aria-label="Business Directory and Mastermind Network"
-      >
-        <BusinessDirectoryCard />
-        <MastermindCard />
-      </section>
+      <div className="home-discovery">
+        <section className="animate-home-row-3 grid grid-cols-1" aria-label="Marketplace and Mastermind">
+          <BusinessDirectoryCard />
+          <MastermindCard />
+        </section>
+      </div>
     </div>
   )
 }

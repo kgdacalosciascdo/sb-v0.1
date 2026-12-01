@@ -21,7 +21,7 @@ const OVERVIEW_METRICS: OverviewItem[] = [
   },
   {
     id: 'low-stock',
-    label: 'Low -stock Items',
+    label: 'Low-stock Items',
     dotColor: '#dc2626',
     barBg: 'bg-[#dc2626]',
     value: 18,

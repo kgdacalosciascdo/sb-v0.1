@@ -24,7 +24,7 @@ const ACTION_ITEMS: ActionItem[] = [
     label: 'View Unpaid Expenses',
     icon: Receipt,
     isLocked: false,
-    href: '#view-unpaid-expenses',
+    href: '/payments/entry?purpose=expense',
   },
   {
     id: 'reimbursable-expenses',

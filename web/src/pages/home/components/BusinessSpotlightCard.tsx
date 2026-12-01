@@ -149,7 +149,7 @@ export function BusinessSpotlightCard() {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="flex flex-col justify-between rounded-xl border border-[#5ec5f5] bg-[#a6e5fc] p-4 shadow-xs transition hover:shadow-sm"
+      className="home-sky flex flex-col justify-between rounded-xl border border-[#5ec5f5] bg-[#a6e5fc] p-4 shadow-xs transition hover:shadow-sm"
     >
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -159,7 +159,7 @@ export function BusinessSpotlightCard() {
             <h2 className="text-[14px] font-bold text-[#084869]">Business Spotlight</h2>
           </div>
           <p className="mt-0.5 text-xs text-[#0d557a]">
-            Discover and support businesses owned by SimpleBIZ users.
+            Discover, connect with, and support fellow businesses in the SimpleBIZ community.
           </p>
         </div>
 
@@ -225,7 +225,7 @@ export function BusinessSpotlightCard() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-32 w-full object-cover transition duration-300 group-hover:scale-[1.02] sm:h-34 md:h-36"
+                        className="home-spotlight-image aspect-[1.8] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                       />
                     </div>
                     <p className="mt-1 truncate text-center text-[11px] font-medium text-[#0b4e72] sm:text-[11.5px]">

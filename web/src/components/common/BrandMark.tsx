@@ -3,12 +3,13 @@ import { cn } from '../../lib/cn'
 type BrandMarkProps = {
   compact?: boolean
   className?: string
+  showEdition?: boolean
 }
 
-export function BrandMark({ compact = false, className }: BrandMarkProps) {
+export function BrandMark({ compact = false, className, showEdition = true }: BrandMarkProps) {
   return (
     <div className={cn('flex items-center gap-2.5', className)}>
-      <div className="relative flex size-9 shrink-0 items-center justify-center">
+      <div className="brand-symbol relative flex size-9 shrink-0 items-center justify-center">
         <svg
           viewBox="0 0 36 36"
           fill="none"
@@ -72,9 +73,9 @@ export function BrandMark({ compact = false, className }: BrandMarkProps) {
         </svg>
       </div>
       {!compact && (
-        <span className="whitespace-nowrap text-xl font-bold tracking-tight text-white drop-shadow-sm">
-          Simple<span className="text-[#38bdf8]">BIZ</span>
-          <sup className="ml-0.5 align-super text-[0.6rem] font-extrabold text-[#38bdf8]">1</sup>
+        <span className="brand-wordmark whitespace-nowrap text-xl font-bold tracking-tight text-white drop-shadow-sm">
+          Simple<span className="text-[#90d4f7]">BIZ</span>
+          {showEdition && <sup className="ml-0.5 align-super text-[0.65rem] font-bold text-[#84f36e]">1</sup>}
         </span>
       )}
     </div>

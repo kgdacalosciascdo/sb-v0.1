@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { Megaphone, MoreHorizontal, Star } from 'lucide-react'
 import featuredDashboardImg from '../../../assets/images/home/featured-dashboard.png'
@@ -6,53 +7,48 @@ export function FeaturedCard() {
   const [showNoticeMenu, setShowNoticeMenu] = useState(false)
 
   return (
-    <div className="flex flex-col rounded-2xl border border-[#fbc02d]/70 bg-[#fde887] p-4 shadow-xs transition hover:shadow-sm">
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[0.85fr_1.8fr]">
+    <div className="home-sky home-featured flex flex-col rounded-2xl border border-[#fbc02d]/70 bg-[#fde887] p-4 shadow-xs transition hover:shadow-sm">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[0.83fr_1.17fr]">
         {/* Left Column: Featured, Title, Divider, Body, Learn more */}
         <div className="flex flex-col">
           {/* Featured Header */}
           <div className="flex items-center gap-1.5">
-            <Star aria-hidden="true" className="size-4.5 fill-[#f97316] text-[#f97316]" />
-            <h2 className="text-[15px] font-bold text-[#ea580c]">Featured</h2>
+            <Star aria-hidden="true" className="size-4.5 fill-[#3aa4e8] text-[#3aa4e8]" />
+            <h2 className="text-[15px] font-bold text-[#211760]">Featured</h2>
           </div>
 
           {/* Title */}
-          <h3 className="mt-3 text-[13.5px] font-bold leading-tight text-slate-900 sm:text-[14px]">
-            What&apos;s new<br />in SimpleBIZ
+          <h3 className="mt-2 text-[13px] font-bold leading-tight text-slate-900">
+            What is<br />SimpleBIZ One (SB1)?
           </h3>
 
           {/* Subtle Divider */}
-          <div className="mt-2.5 mb-3 h-px w-full bg-[#f59e0b]/30" />
+          <div className="my-1.5 h-px w-full bg-[#82cbea]" />
 
           {/* Description Text */}
-          <p className="text-[10.5px] leading-relaxed text-slate-800 sm:text-[11px]">
-            SimpleBIZ One now offers a clearer and faster way to manage your daily business activities. Explore the redesigned workspaces, guided setup, and new tools that help you stay organized and in control.
+          <p className="leading-snug text-slate-800">
+            SimpleBIZ One offers a simpler, faster way to manage your day-to-day business activities. Discover intuitive workspaces, guided setup, and practical tools that help you stay organized, in control, and ready to grow.
           </p>
 
           {/* Learn More Button directly below paragraph, aligned right */}
-          <div className="mt-3 flex justify-end">
-            <button
-              type="button"
-              className="inline-flex items-center rounded-md bg-[#f6c343] px-3.5 py-1 text-[10.5px] font-semibold text-slate-900 shadow-xs transition hover:bg-[#eab308] active:scale-95"
-            >
-              Learn more
-            </button>
+          <div className="mt-2 flex justify-end">
+            <Link className="home-cta" to="/dashboard">Learn More</Link>
           </div>
         </div>
 
         {/* Right Column: Tablet Dashboard Preview + Updates & Notices */}
         <div className="flex flex-col">
           {/* Tablet Mockup Preview (Lowered more) */}
-          <div className="mt-5 overflow-hidden rounded-xl border border-amber-300/80 bg-white shadow-xs sm:mt-6">
+          <div className="overflow-hidden rounded-xl border border-slate-900 bg-white shadow-xs">
             <img
               src={featuredDashboardImg}
               alt="SimpleBIZ One Dashboard Preview"
-              className="h-auto w-full object-cover"
+              className="home-preview"
             />
           </div>
 
           {/* Updates & Notices Section immediately below preview */}
-          <div className="mt-3.5">
+          <div className="mt-2">
             {/* Header with Authentic Blue Megaphone */}
             <div className="flex items-center gap-2">
               <span className="text-[13.5px] font-bold text-slate-900 sm:text-[14px]">
@@ -65,7 +61,7 @@ export function FeaturedCard() {
             </div>
 
             {/* Subtle Divider */}
-            <div className="mt-2 mb-2.5 h-px w-full bg-[#f59e0b]/35" />
+            <div className="my-1.5 h-px w-full bg-[#82cbea]" />
 
             {/* Maintenance Info + Options Ellipsis */}
             <div className="flex items-center justify-between">
@@ -83,7 +79,7 @@ export function FeaturedCard() {
                   type="button"
                   aria-label="More notices options"
                   onClick={() => setShowNoticeMenu((prev) => !prev)}
-                  className="flex items-center justify-center rounded-lg bg-[#f6c343] px-3 py-1.5 text-xs font-bold text-slate-900 shadow-xs transition hover:bg-[#eab308] active:scale-95"
+                  className="home-cta"
                 >
                   <MoreHorizontal className="size-4" />
                 </button>

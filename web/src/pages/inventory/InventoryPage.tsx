@@ -111,9 +111,9 @@ export function InventoryPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-    <div className="w-full space-y-3.5 pb-4">
+    <div className="workspace-landing">
       {/* Page Header */}
-      <header className="animate-inventory-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="workspace-heading animate-inventory-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
             <img
@@ -125,7 +125,7 @@ export function InventoryPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-              Inventory Management
+              Inventory
             </h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">
               Know what's in stock, track movements, and keep quantities accurate.
@@ -149,17 +149,15 @@ export function InventoryPage() {
 
       {/* Row 1: Primary Action Cards (Receive Stock, Issue Stock, Physical Count) */}
       <section
-        className="animate-inventory-row-1 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="animate-inventory-row-1"
         aria-label="Inventory Primary Action Cards"
       >
-        <div className="lg:col-span-2">
-          <InventoryActionCards />
-        </div>
+        <InventoryActionCards />
       </section>
 
       {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
       <section
-        className="animate-inventory-row-2 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="workspace-insights animate-inventory-row-2"
         aria-label="Inventory Insights and Indicators"
       >
         {row2Cards.map(renderCardSlot)}
@@ -167,7 +165,7 @@ export function InventoryPage() {
 
       {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
       <section
-        className="animate-inventory-row-3 grid grid-cols-1 gap-3.5 lg:grid-cols-[1.1fr_1.4fr_1fr]"
+        className="workspace-insights animate-inventory-row-3"
         aria-label="Inventory Activities and Ledgers"
       >
         {row3Cards.map(renderCardSlot)}

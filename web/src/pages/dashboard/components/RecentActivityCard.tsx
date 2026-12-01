@@ -49,7 +49,7 @@ const ACTIVITIES: ActivityItem[] = [
 
 
 export function RecentActivityCard() {
-  const { isExpanded, isFullHeight, toggle } = useCardCollapse(true)
+  const { isExpanded, isFullHeight, toggle } = useCardCollapse(false)
 
   return (
     <div

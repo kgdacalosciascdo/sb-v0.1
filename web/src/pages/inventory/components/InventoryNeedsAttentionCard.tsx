@@ -31,7 +31,7 @@ const ATTENTION_ITEMS: AttentionItem[] = [
     id: 'count-variances',
     count: 1,
     badgeColor: 'bg-amber-500 text-white',
-    title: 'Count variances requireing review',
+    title: 'Count variances requiring review',
     subtitle: '1 physical count has an unresolved variance',
     href: '#count-variances',
   },

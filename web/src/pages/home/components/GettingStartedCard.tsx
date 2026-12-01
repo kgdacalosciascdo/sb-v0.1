@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, ChevronRight, Rocket } from 'lucide-react'
+import { CheckCircle2, ChevronRight, Circle, Rocket } from 'lucide-react'
 
 interface StepItem {
   id: string
@@ -8,13 +8,13 @@ interface StepItem {
 }
 
 const INITIAL_STEPS: StepItem[] = [
-  { id: 'company', label: 'Company setup', completed: true },
-  { id: 'cash-accounts', label: 'Configure cash accounts', completed: true },
+  { id: 'company', label: 'Set up your business', completed: true },
+  { id: 'cash-accounts', label: 'Set up cash accounts', completed: true },
   { id: 'customers', label: 'Add customers', completed: false },
   { id: 'suppliers', label: 'Add suppliers', completed: false },
-  { id: 'products', label: 'Add products', completed: false },
+  { id: 'products', label: 'Add items and services', completed: false },
   { id: 'opening-balances', label: 'Enter opening balances', completed: false },
-  { id: 'roles', label: 'Users and roles', completed: false },
+  { id: 'roles', label: 'Set up users and roles', completed: false },
 ]
 
 export function GettingStartedCard() {
@@ -31,11 +31,11 @@ export function GettingStartedCard() {
   const completedCount = steps.filter((s) => s.completed).length
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-[#74c990] bg-[#caedd6] p-4 shadow-xs transition hover:shadow-sm">
+    <div id="getting-started" className="home-sky scroll-mt-20 flex h-full flex-col justify-between rounded-2xl border border-[#74c990] bg-[#caedd6] p-4 shadow-xs transition hover:shadow-sm">
       {/* Header */}
       <div className="mb-2 flex items-center gap-2">
-        <Rocket aria-hidden="true" className="size-4.5 text-[#15803d]" />
-        <h2 className="text-[15px] font-bold text-[#15803d]">Getting Started</h2>
+        <Rocket aria-hidden="true" className="size-4.5 text-sky-500" />
+        <h2 className="text-[15px] font-bold text-sky-500">Getting Started</h2>
       </div>
 
       {/* Checklist Items Distributed to Occupy All Vertical Space */}
@@ -44,20 +44,21 @@ export function GettingStartedCard() {
           <li key={step.id}>
             <button
               type="button"
+              aria-pressed={step.completed}
               onClick={() => toggleStep(step.id)}
-              className="group flex w-full items-center justify-between rounded-lg px-1.5 py-1 text-left transition hover:bg-emerald-200/50"
+              className="group flex w-full items-center justify-between gap-1 rounded-lg py-0.5 text-left transition hover:bg-emerald-200/50"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 {step.completed ? (
                   <CheckCircle2
                     aria-hidden="true"
-                    className="size-4.5 shrink-0 text-[#16a34a]"
+                    className="size-4 shrink-0 text-[#211760]"
                     strokeWidth={2.2}
                   />
                 ) : (
-                  <CheckCircle2
+                  <Circle
                     aria-hidden="true"
-                    className="size-4.5 shrink-0 text-[#38bdf8]"
+                    className="size-4 shrink-0 text-[#38bdf8]"
                     strokeWidth={1.8}
                   />
                 )}
@@ -81,7 +82,7 @@ export function GettingStartedCard() {
 
       {/* Counter Footer */}
       <div className="pt-2 text-center text-[11px] text-slate-700">
-        {completedCount} of {steps.length} completed
+        {completedCount} of {steps.length} steps completed
       </div>
     </div>
   )

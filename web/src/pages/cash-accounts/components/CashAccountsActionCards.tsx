@@ -1,20 +1,6 @@
-import { useNavigate } from 'react-router-dom'
+import { LandingActionCards, type LandingAction } from '../../../components/common/LandingActionCards'
 import cashHandImg from '../../../assets/icons/cash-hand.png'
-import cashAccountsImg from '../../../assets/icons/cash-accounts.png'
-
-interface ActionCardConfig {
-  id: string
-  title: string
-  description: string
-  buttonText: string
-  imageSrc?: string
-  customIcon?: React.ReactNode
-  bgClass: string
-  borderClass: string
-  textColor: string
-  subtextColor: string
-  route: string
-}
+import cashRemittanceImg from '../../../assets/icons/cash-short.png'
 
 // Custom Cash Out Illustration (Safe Box with Red Arrow)
 function CashOutIllustration() {
@@ -67,18 +53,13 @@ function TransferFundsIllustration() {
   )
 }
 
-const ACTION_CARDS: ActionCardConfig[] = [
+const ACTION_CARDS: LandingAction[] = [
   {
     id: 'cash-in',
     title: 'Cash In',
     description: 'Record money received into a Cash Account.',
     buttonText: 'Cash In',
-    imageSrc: cashHandImg,
-    bgClass: 'bg-[#d9f59b]',
-    borderClass: 'border-[#9ec94c]',
-    textColor: 'text-[#273c0e]',
-    subtextColor: 'text-[#3e5e18]',
-    route: '#cash-in',
+    icon: cashHandImg,
   },
   {
     id: 'cash-out',
@@ -86,11 +67,6 @@ const ACTION_CARDS: ActionCardConfig[] = [
     description: 'Record money leaving a Cash Account.',
     buttonText: 'Cash Out',
     customIcon: <CashOutIllustration />,
-    bgClass: 'bg-[#d9f59b]',
-    borderClass: 'border-[#9ec94c]',
-    textColor: 'text-[#273c0e]',
-    subtextColor: 'text-[#3e5e18]',
-    route: '#cash-out',
   },
   {
     id: 'transfer-funds',
@@ -98,75 +74,16 @@ const ACTION_CARDS: ActionCardConfig[] = [
     description: 'Move money between Cash Accounts.',
     buttonText: 'Transfer Funds',
     customIcon: <TransferFundsIllustration />,
-    bgClass: 'bg-[#d9f59b]',
-    borderClass: 'border-[#9ec94c]',
-    textColor: 'text-[#273c0e]',
-    subtextColor: 'text-[#3e5e18]',
-    route: '#transfer-funds',
   },
   {
     id: 'cash-remittance',
     title: 'Cash Remittance',
     description: 'Record the remittance of collected cash.',
     buttonText: 'Record Remittance',
-    imageSrc: cashAccountsImg,
-    bgClass: 'bg-[#d9f59b]',
-    borderClass: 'border-[#9ec94c]',
-    textColor: 'text-[#273c0e]',
-    subtextColor: 'text-[#3e5e18]',
-    route: '#cash-remittance',
+    icon: cashRemittanceImg,
   },
 ]
 
 export function CashAccountsActionCards() {
-  const navigate = useNavigate()
-
-  return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-      {ACTION_CARDS.map((card) => (
-        <div
-          key={card.id}
-          className={`flex min-h-[290px] sm:min-h-[310px] flex-col justify-between rounded-xl border-2 ${card.borderClass} ${card.bgClass} p-4.5 sm:p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-sm`}
-        >
-          {/* Top Section: Graphic & Labels */}
-          <div className="flex flex-col items-center text-center">
-            <div className="flex h-28 sm:h-32 w-full items-center justify-center pt-1">
-              {card.imageSrc ? (
-                <img
-                  src={card.imageSrc}
-                  alt=""
-                  aria-hidden="true"
-                  className="max-h-24 sm:max-h-28 w-auto object-contain drop-shadow-sm"
-                />
-              ) : (
-                card.customIcon
-              )}
-            </div>
-
-            <h2 className={`mt-3 text-[16px] sm:text-[17px] font-bold tracking-tight ${card.textColor}`}>
-              {card.title}
-            </h2>
-            <p className={`mt-1.5 line-clamp-2 min-h-[34px] text-[11.5px] leading-relaxed ${card.subtextColor}`}>
-              {card.description}
-            </p>
-          </div>
-
-          {/* Bottom Action Button */}
-          <div className="mt-4">
-            <button
-              type="button"
-              onClick={() => {
-                if (card.route.startsWith('/')) {
-                  navigate(card.route)
-                }
-              }}
-              className="w-full rounded-lg border border-slate-300/80 bg-white px-3 py-2 text-center text-[12.5px] font-bold text-slate-800 shadow-2xs transition hover:bg-slate-50 hover:text-slate-950 active:scale-95 cursor-pointer"
-            >
-              {card.buttonText}
-            </button>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
+  return <LandingActionCards cards={ACTION_CARDS} />
 }
