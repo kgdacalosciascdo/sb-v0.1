@@ -56,7 +56,7 @@ export function DisbursementRecordsPage() {
   return <div className="dis-page">
     <nav aria-label="Breadcrumb"><Link to="/payments">Payments &amp; Disbursements</Link> › History</nav>
     <header className="dis-heading"><div>
-      <h1>{params.get('method') ? 'Check Register' : 'Disbursement History'}</h1>
+      <h1 className="sb-page-title">{params.get('method') ? 'Check Register' : 'Disbursement History'}</h1>
       <p>Review posted transactions, vouchers, and drafts.</p>
     </div></header>
     <section className="dis-panel">

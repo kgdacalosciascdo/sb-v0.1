@@ -235,7 +235,7 @@ export function SalesEntryPage() {
   }
 
   return (
-    <div className="w-full space-y-2 pb-8 animate-in fade-in duration-200">
+    <div className="w-full space-y-4 pb-12 animate-in fade-in duration-200 text-[13px] leading-relaxed">
       {/* Toast Alert floating at the very top-right of the viewport */}
       {toastMessage &&
         createPortal(
@@ -259,9 +259,9 @@ export function SalesEntryPage() {
       <SalesEntryBreadcrumb />
 
       {/* Main 2-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left Column (Wider): Title & Sales Mode on top, Sales Info, Customer, Remarks, Items Table, Cancel & Draft buttons */}
-        <div className="lg:col-span-8 space-y-3.5">
+        <div className="lg:col-span-8 space-y-4">
           {/* Header Row: Title & Subtitle on Left, Sales Mode Switcher directly above Sales Information on Right */}
           <SalesEntryHeader mode={mode} onModeChange={handleModeChange} />
 
@@ -314,7 +314,7 @@ export function SalesEntryPage() {
         </div>
 
         {/* Right Column: Summary on top, Terms (if credit), Payment, Total Breakdown Card */}
-        <div className="lg:col-span-4 space-y-3.5">
+        <div className="lg:col-span-4 space-y-4">
           {/* Card 1: Summary */}
           <SalesSummaryCard calculations={calculations} />
 

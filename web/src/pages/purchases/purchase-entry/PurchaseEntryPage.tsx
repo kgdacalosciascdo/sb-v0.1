@@ -800,7 +800,7 @@ export function PurchaseEntryPage() {
               />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0c3761]">Purchase</h1>
+              <h1 className="sb-page-title text-[#0c3761]">Purchase</h1>
               {orderNumber && (
                 <p className="text-xs text-slate-500 mt-0.5">
                   From purchase order <strong>{orderNumber}</strong>

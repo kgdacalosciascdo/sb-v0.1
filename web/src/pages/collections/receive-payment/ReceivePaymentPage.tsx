@@ -639,7 +639,7 @@ export function ReceivePaymentPage() {
               <header className="rp-heading">
                 <img src={cashHandImg} alt="" />
                 <div>
-                  <h1>Receive Payment</h1>
+                  <h1 className="sb-page-title">Receive Payment</h1>
                   <p>
                     Record money received from a customer and apply it to outstanding
                     balances.

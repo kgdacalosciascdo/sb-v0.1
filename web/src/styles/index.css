@@ -90,6 +90,28 @@
   }
 }
 
+/* Shared type scale for authenticated application pages. */
+#main-content {
+  --sb-page-title-size: clamp(20px, 2vw, 24px);
+  --sb-page-body-size: 13px;
+  --sb-page-line-height: 1.45;
+  font-size: var(--sb-page-body-size);
+  line-height: var(--sb-page-line-height);
+}
+
+#main-content .sb-page-title {
+  font-size: var(--sb-page-title-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+#main-content :is(.sb-page-description, h1.sb-page-title + p) {
+  margin-top: 4px;
+  font-size: var(--sb-page-body-size);
+  line-height: var(--sb-page-line-height);
+}
+
 @media print {
   @page {
     margin: 5mm;

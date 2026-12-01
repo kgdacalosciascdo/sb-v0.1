@@ -1,16 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Calculator, CreditCard, Paperclip } from 'lucide-react'
-import paymentIcon from '../../../assets/icons/pen.png'
+import { Paperclip } from 'lucide-react'
+import disbursementIcon from '../../../assets/svg/disburse.svg'
+import cardIcon from '../../../assets/svg/card.svg'
+import calculatorIcon from '../../../assets/svg/calculator.svg'
+import messageIcon from '../../../assets/svg/message.svg'
+import { Select2 } from '../../../components/ui/Select2'
 import { PaymentDialog } from '../../collections/receive-payment/PaymentDialog'
 import { cents, decimal, peso } from '../../purchases/purchase-entry/api'
 import { DisbursementError, endpoint, isPurpose, methods, payeeKinds, purposes, request,
   type Bootstrap, type Context, type Form, type Purpose, type SavedDisbursement } from './api'
-import { Field, Options, PaymentDetails } from './DisbursementDetails'
+import { Field, PaymentDetails } from './DisbursementDetails'
+import { DisbursementSkeletonBlock, NetworkFieldPlaceholder } from './DisbursementSkeleton'
 import { eligibleSources, isAllocation, paymentAmount, summary } from './paymentCalculations'
 import './disbursements.css'
 
 const otherPurposes = Object.fromEntries(Object.entries(purposes).filter(([key]) => key !== 'supplier' && key !== 'expense'))
+
+function accountForMethod(accounts: Bootstrap['accounts'], method: string) {
+  const compatibleMethod = method === 'Check' ? 'Cheque' : method
+  const compatible = accounts.filter((account) => account.payment_methods.includes(compatibleMethod))
+  const preferred = method === 'Cash'
+    ? compatible.find((account) => /cash[\s-]*in[\s-]*vault/i.test(account.name))
+    : undefined
+  return (preferred ?? compatible[0])?.id ?? ''
+}
 
 export function DisbursementEntryPage() {
   const { key } = useLocation()
@@ -30,6 +44,7 @@ function Entry() {
     allocations: [],
   })
   const [bootstrap, setBootstrap] = useState<Bootstrap>()
+  const [bootstrapFailed, setBootstrapFailed] = useState(false)
   const [contextResult, setContextResult] = useState<{ key: string; data?: Context; error?: string }>()
   const [storedAttachment, setStoredAttachment] = useState('')
   const [error, setError] = useState('')
@@ -56,6 +71,7 @@ function Entry() {
         return
       }
       setBootstrap(options.data)
+      setBootstrapFailed(false)
       if (draft) {
         const item = draft.data
         const details = Object.fromEntries(Object.entries(item.snapshot.details)
@@ -70,15 +86,21 @@ function Entry() {
       } else {
         const method = initialPurpose === 'supplier' || initialPurpose === 'expense' ? 'Bank Transfer' : 'Cash'
         setForm((current) => ({ ...current, payment_date: options.data.today, method,
-          cash_account_id: options.data.accounts.find((account) => account.payment_methods.includes(method))?.id ?? '',
+          cash_account_id: accountForMethod(options.data.accounts, method),
         }))
       }
-    }).catch((reason: Error) => { if (active) setError(reason.message) })
+    }).catch((reason: Error) => {
+      if (active) {
+        setBootstrapFailed(true)
+        setError(reason.message)
+      }
+    })
     return () => { active = false }
   }, [draftId, initialPurpose, navigate, reload])
 
   const eligiblePayees = bootstrap?.payees.filter((payee) => payeeKinds[form.purpose].includes(payee.kind)) ?? []
   const payee = eligiblePayees.find((candidate) => candidate.key === form.payee_key)
+  const loadingPayee = Boolean(form.payee_key && !payee && !bootstrap && !bootstrapFailed)
   const lookupPayee = form.purpose === 'general' && form.details.recoverable_from || payee?.key
   const contextPath = lookupPayee && form.payment_date
     ? '/context?' + new URLSearchParams({ purpose: form.purpose, payee: lookupPayee, date: form.payment_date }) : ''
@@ -159,18 +181,24 @@ function Entry() {
   const summaryRows = summary(form, context)
   const displayError = error || result?.error
   return <div className="dis-page">
-    <nav aria-label="Breadcrumb"><Link to="/payments">Payments &amp; Disbursements</Link><span> › </span>New Transaction</nav>
-    <header className="dis-heading"><img src={paymentIcon} alt="" /><div>
-      <h1>Disbursements Entry</h1><p>Record outgoing payments and settle outstanding obligations.</p>
+    <nav className="dis-breadcrumb" aria-label="Breadcrumb">
+      <Link to="/payments">Payments &amp; Disbursements</Link>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">New Transaction</span>
+    </nav>
+    <header className="dis-heading"><img src={disbursementIcon} alt="" /><div>
+      <h1 className="sb-page-title">Disbursements Entry</h1><p className="sb-page-description">Record outgoing payments and settle outstanding obligations.</p>
     </div></header>
     {displayError && <div className="dis-error" role="alert">{displayError} {(!bootstrap || result?.error) &&
       <button type="button" onClick={() => {
         setError('')
         if (bootstrap) setContextReload((value) => value + 1)
-        else setReload((value) => value + 1)
+        else {
+          setBootstrapFailed(false)
+          setReload((value) => value + 1)
+        }
       }}>Retry</button>}</div>}
-    {!bootstrap ? <p role="status">{error ? 'Payment options could not be loaded.' : 'Loading payment options…'}</p> :
-      <form onSubmit={(event) => { event.preventDefault(); void save('posted') }}>
+    <form onSubmit={(event) => { event.preventDefault(); void save('posted') }}>
         <fieldset disabled={busy || Boolean(saved)} className="dis-layout">
           <div className="dis-column">
             <section className="dis-panel dis-entry">
@@ -179,63 +207,95 @@ function Entry() {
                   onChange={(event) => changePurpose(event.target.value === 'other' ? 'employee_advance' : event.target.value as Purpose)}>
                   <option value="supplier">Pay Supplier</option><option value="expense">Pay Expense</option><option value="other">Other Payments</option>
                 </select></Field>
-                <Field label="Payment / Release Date"><input type="date" required value={form.payment_date} onChange={(event) =>
-                  set({ payment_date: event.target.value, allocations: [] })} /></Field>
+                {bootstrap
+                  ? <Field label="Payment / Release Date"><input type="date" required value={form.payment_date} onChange={(event) =>
+                    set({ payment_date: event.target.value, allocations: [] })} /></Field>
+                  : <NetworkFieldPlaceholder label="Payment / Release Date" error={bootstrapFailed} compact message="Please wait while we fetch the payment date..." />}
                 <Field label="Disbursement No."><input readOnly value={saved?.number ?? 'Auto-generated on posting'} /></Field>
                 {!isAllocation(form.purpose) && <div className="dis-field-wide">
-                  <Field label="Payment Purpose"><select value={form.purpose} onChange={(event) => changePurpose(event.target.value as Purpose)}>
-                    <Options values={otherPurposes} /></select></Field>
+                  <Field label="Payment Purpose"><Select2 value={form.purpose}
+                    options={Object.entries(otherPurposes).map(([value, label]) => ({ value, label }))}
+                    onChange={(value) => changePurpose(value as Purpose)} placeholder="Select payment purpose"
+                    searchPlaceholder="Search payment purposes..."
+                    triggerClassName="h-[31px] rounded-md px-2.5 py-1 text-xs" /></Field>
                 </div>}
                 <div className="dis-field-wide dis-payee">
-                  <Field label="Payee"><select value={form.payee_key} onChange={(event) => {
-                    set({ payee_key: event.target.value, allocations: [],
-                      details: { ...form.details, source_id: '', purchase_order_id: '', period: '' } })
-                  }}>
-                    <option value="">Select payee</option>
-                    {eligiblePayees.map((person) => <option value={person.key} key={person.key}>{person.name} · {person.code}</option>)}
-                  </select></Field>
-                  {isAllocation(form.purpose) && payee && <button type="button" className="dis-link" onClick={() => {
-                    setSupplierLedger(form.purpose === 'supplier')
-                    setLedger(true)
-                  }}>View Payee Ledger</button>}
+                  {bootstrap
+                    ? <Field label="Payee" action={isAllocation(form.purpose) && payee
+                      ? <button type="button" className="dis-link" onClick={() => {
+                        setSupplierLedger(form.purpose === 'supplier')
+                        setLedger(true)
+                      }}>View Payee Ledger</button>
+                      : undefined}><select value={form.payee_key} onChange={(event) => {
+                      set({ payee_key: event.target.value, allocations: [],
+                        details: { ...form.details, source_id: '', purchase_order_id: '', period: '' } })
+                    }}>
+                      <option value="">Select payee</option>
+                      {eligiblePayees.map((person) => <option value={person.key} key={person.key}>{person.name} · {person.code}</option>)}
+                    </select></Field>
+                    : <NetworkFieldPlaceholder label="Payee" error={bootstrapFailed} compact message="Please wait while we fetch available payees..." />}
                 </div>
-                <Field label="Payee Code"><input readOnly value={payee?.code ?? ''} /></Field>
+                {bootstrap || !form.payee_key
+                  ? <Field label="Payee Code"><input readOnly value={payee?.code ?? ''} /></Field>
+                  : <NetworkFieldPlaceholder label="Payee Code" error={bootstrapFailed} compact message="Please wait while we fetch the payee code..." />}
               </div>
-              <PaymentDetails form={payee ? form : { ...form, payee_key: '' }} payees={bootstrap.payees} context={context} loading={loadingBalances}
-                unavailable={Boolean(result?.error)} update={set} detail={setDetails} sort={sort} setSort={setSort} />
+              {loadingPayee
+                ? <div className="dis-details">
+                  <div className="dis-section-heading"><h2>{form.purpose === 'supplier' ? 'Outstanding Supplier Invoices' : form.purpose === 'expense' ? 'Outstanding Expense Payables' : 'Payment Details'}</h2></div>
+                  <div className="dis-empty" role="status" aria-label="Loading payee details">
+                    <DisbursementSkeletonBlock className="h-8 w-8 rounded-full" />
+                    <DisbursementSkeletonBlock className="h-3 w-40" />
+                  </div>
+                </div>
+                : <PaymentDetails form={payee ? form : { ...form, payee_key: '' }} payees={bootstrap?.payees ?? []} context={context} loading={loadingBalances}
+                  unavailable={Boolean(result?.error)} update={set} detail={setDetails} sort={sort} setSort={setSort} />}
             </section>
-            <section className="dis-panel">
-              <h2>💬 Notes &amp; Attachment</h2>
-              <div className="dis-notes"><div><Field label="Notes"><textarea maxLength={500} rows={3} value={form.notes}
-                onChange={(event) => set({ notes: event.target.value })} /></Field><small>{form.notes.length}/500</small></div>
-                <div className="dis-proof"><Paperclip size={18} aria-hidden="true" />
-                  <Field label={form.attachment?.name || storedAttachment || 'Attach File'}><input type="file" accept="application/pdf,image/png,image/jpeg"
-                    onChange={(event) => void attach(event.target.files?.[0])} /></Field><small>Max 10 MB</small>
+            <section className="dis-panel dis-notes-panel">
+              <h2><img src={messageIcon} alt="" aria-hidden="true" className="size-6 shrink-0 scale-[1.35] object-contain" /> Notes &amp; Attachment</h2>
+              <div className="dis-notes"><div className="dis-note-field"><textarea aria-label="Notes" maxLength={500} rows={2} value={form.notes}
+                onChange={(event) => set({ notes: event.target.value })} /><small>{form.notes.length}/500</small></div>
+                <div className="dis-proof">
+                  <Paperclip size={22} aria-hidden="true" className="scale-[1.35]" />
+                  <div className="dis-proof-meta">
+                    <span>Attachment: [ {form.attachment?.name || storedAttachment || 'File Name'} ]</span>
+                    <small>[Max 10 MB]</small>
+                  </div>
+                  <label className="dis-file-button">Attach File
+                    <input type="file" accept="application/pdf,image/png,image/jpeg"
+                      onChange={(event) => void attach(event.target.files?.[0])} />
+                  </label>
                   {form.attachment && <button type="button" className="dis-link" onClick={() => set({ attachment: undefined })}>Remove new attachment</button>}
                 </div></div>
             </section>
           </div>
           <aside className="dis-column">
             <section className="dis-panel dis-payment">
-              <h2><CreditCard size={20} /> Payment</h2>
+              <h2><img src={cardIcon} alt="" aria-hidden="true" className="size-6 shrink-0 scale-[1.35] object-contain" /> Payment</h2>
               <Field label="Payment Method *"><select required value={form.method} onChange={(event) => {
                 const method = event.target.value
-                set({ method, cash_account_id: bootstrap.accounts.find((item) =>
-                  item.payment_methods.includes(method === 'Check' ? 'Cheque' : method))?.id ?? '' })
+                set({ method, cash_account_id: accountForMethod(bootstrap?.accounts ?? [], method) })
               }}>{methods.map((method) => <option key={method}>{method}</option>)}</select></Field>
-              <Field label="Paid From"><select required value={form.cash_account_id} onChange={(event) => set({ cash_account_id: event.target.value })}>
-                <option value="">Select account</option>{accounts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-              </select></Field>
+              {bootstrap
+                ? <Field label="Paid From"><select required value={form.cash_account_id} onChange={(event) => set({ cash_account_id: event.target.value })}>
+                  <option value="">Select account</option>{accounts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                </select></Field>
+                : <NetworkFieldPlaceholder label="Paid From" error={bootstrapFailed} message="Please wait while we fetch available payment accounts..." />}
               <Field label="Payment Amount"><input className="dis-number" readOnly value={peso(amount)} /></Field>
               <Field label="Payment Reference No."><input maxLength={120} value={form.reference} placeholder="Enter reference no."
                 onChange={(event) => set({ reference: event.target.value })} /></Field>
             </section>
             <section className="dis-panel dis-summary">
-              <h2><Calculator size={20} /> Summary</h2>
-              {!payee || loadingBalances || result?.error
-                ? <p className="dis-empty" role="status">{!payee ? 'No payee selected' : result?.error ? 'Summary unavailable' : 'Fetching payment summary…'}</p>
-                : <dl>{form.purpose === 'owner_withdrawal' && <div className="dis-year">Financial Year {form.payment_date.slice(0, 4)}</div>}
-                  {summaryRows.map(([label, amount]) => <div key={label}><dt>{label}</dt><dd>{peso(amount)}</dd></div>)}</dl>}
+              <h2><img src={calculatorIcon} alt="" aria-hidden="true" className="size-6 shrink-0 scale-[1.35] object-contain" /> Summary</h2>
+              {!payee && !loadingPayee
+                ? <p className="dis-empty" role="status">No payee selected</p>
+                : result?.error
+                  ? <p className="dis-empty" role="status">Summary unavailable</p>
+                  : loadingPayee || loadingBalances
+                    ? <dl className="dis-summary-loading" role="status" aria-label="Loading payment summary">
+                      {summary(form, null).map(([label]) => <div key={label}><dt>{label}</dt><dd><DisbursementSkeletonBlock className="h-3 w-14" /></dd></div>)}
+                    </dl>
+                    : <dl>{form.purpose === 'owner_withdrawal' && <div className="dis-year">Financial Year {form.payment_date.slice(0, 4)}</div>}
+                      {summaryRows.map(([label, amount]) => <div key={label}><dt>{label}</dt><dd>{peso(amount)}</dd></div>)}</dl>}
             </section>
             <section className="dis-panel dis-total"><h2>Total Payment</h2><strong>{peso(amount)}</strong></section>
           </aside>
@@ -248,7 +308,7 @@ function Entry() {
             {busy ? 'Saving…' : 'Save Transaction'}
           </button>
         </footer>
-      </form>}
+      </form>
     {preview && <PaymentDialog className="dis-dialog" title="Disbursement Preview" onClose={() => setPreview(false)}>
       <div className="dis-dialog-body">
         <dl className="dis-preview">

@@ -88,7 +88,7 @@ export function SuppliersPage() {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0c3761]">
+          <h1 className="sb-page-title text-[#0c3761]">
             Suppliers
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">

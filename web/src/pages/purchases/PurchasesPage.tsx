@@ -122,7 +122,7 @@ export function PurchasesPage() {
             />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="sb-page-title text-slate-900">
               Purchases &amp; Suppliers
             </h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">
