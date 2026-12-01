@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { PaymentDialog } from '../../collections/receive-payment/PaymentDialog'
 import { PurchaseDocument } from './PurchaseDocument'
 import {
+  addDays,
   decimal,
   peso,
   PurchaseApiError,
@@ -18,9 +19,12 @@ import './purchase-entry.css'
 
 export function PurchaseHistoryPage() {
   const location = useLocation()
+  const adjusting =
+    new URLSearchParams(location.search).get('adjustments') === '1'
   const isPayables = location.pathname === '/purchases/payables'
   const overdueOnly =
     new URLSearchParams(location.search).get('overdue') === '1'
+  const dueFilter = new URLSearchParams(location.search).get('due')
   const [page, setPage] = useState(1)
   const awaitingDelivery =
     !isPayables &&
@@ -191,6 +195,16 @@ export function PurchaseHistoryPage() {
   const visiblePayables = (overview?.payables || [])
     .filter((p) => !supplier || p.supplier_id === supplier)
     .filter((p) => !overdueOnly || p.due_date < (overview?.today || ''))
+    .filter((p) => {
+      if (!overview || !dueFilter) return true
+      if (dueFilter === 'today') return p.due_date === overview.today
+      if (dueFilter === 'soon')
+        return (
+          p.due_date > overview.today &&
+          p.due_date <= addDays(overview.today, 7)
+        )
+      return true
+    })
     .filter((p) =>
       `${p.purchase_number} ${p.supplier_name} ${p.supplier_invoice_number}`
         .toLowerCase()
@@ -202,11 +216,19 @@ export function PurchaseHistoryPage() {
         {isPayables
           ? overdueOnly
             ? 'Overdue Supplier Payables'
-            : 'Supplier Payables'
-          : 'Purchase History'}
+            : dueFilter === 'today'
+              ? 'Payables Due Today'
+              : dueFilter === 'soon'
+                ? 'Payables Due in the Next 7 Days'
+                : 'Supplier Payables'
+          : adjusting
+            ? 'Credit/Debit Adjustments'
+            : 'Purchase History'}
       </h1>
       <p className="purchase-live-note">
-        Review purchases, supplier invoices, payments, and outstanding balances.
+        {adjusting
+          ? 'Open a purchase to record an adjustment to its supplier balance.'
+          : 'Review purchases, supplier invoices, payments, and outstanding balances.'}
       </p>
       <div className="purchase-register-toolbar">
         <Link to="/purchases">← Purchases &amp; Suppliers</Link>
@@ -333,6 +355,9 @@ export function PurchaseHistoryPage() {
                       <td>{p.due_date}</td>
                       <td>{peso(p.outstanding_cents)}</td>
                       <td>
+                        <Link className="mr-2 underline" to={'/payments/entry?' + new URLSearchParams({
+                          purpose: 'supplier', payee: 'supplier:' + p.supplier_id,
+                        })}>Allocate Payment</Link>
                         <button
                           disabled={busy || !bootstrap}
                           onClick={() => void open(p.purchase_id, true)}
@@ -485,6 +510,7 @@ export function PurchaseHistoryPage() {
         <PurchaseDocument
           key={record.id}
           record={record}
+          startAdjustment={adjusting}
           onClose={() => setRecord(null)}
           onReceived={(updated) => {
             setRecord(updated)

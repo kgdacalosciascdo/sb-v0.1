@@ -73,6 +73,61 @@ class PurchaseApiTest extends TestCase
         $this->getJson($this->url.'/overview')->assertJsonPath('data.outstanding_cents', 954400)->assertJsonPath('data.suppliers.0.outstanding_cents', 954400)->assertJsonCount(1, 'data.payables');
     }
 
+    public function test_order_has_no_financial_effect_until_matching_purchase_is_posted(): void
+    {
+        $order = [
+            'supplier_id' => $this->supplier->id, 'ordered_on' => '2026-10-08',
+            'expected_on' => '2026-10-10', 'items' => $this->items,
+        ];
+        $headers = ['Idempotency-Key' => (string) Str::uuid()];
+        $id = $this->postJson($this->url.'/orders', $order, $headers)->assertCreated()
+            ->assertJsonPath('data.number', 'PO-000001')->assertJsonPath('data.snapshot.totals.total_cents', 1954400)->json('data.id');
+        $this->postJson($this->url.'/orders', $order, $headers)->assertOk()->assertJsonPath('data.id', $id);
+        $this->assertDatabaseCount('purchases', 0);
+        $this->assertDatabaseCount('payable_open_items', 0);
+        $this->assertDatabaseCount('inventory_movements', 0);
+        $purchase = [...$this->payload('later'), 'purchase_order_id' => $id, 'receiving_mode' => 'none'];
+        $mismatch = $purchase;
+        $mismatch['items'][0]['quantity'] = '2';
+        $this->postPurchase($mismatch)->assertUnprocessable();
+        $posted = $this->postPurchase($purchase)->assertCreated()->assertJsonPath('data.purchase_order_number', 'PO-000001')->json('data.id');
+        $this->getJson($this->url.'/orders/'.$id)->assertJsonPath('data.purchase.id', $posted);
+        $purchase['invoice_number'] = 'SECOND-INVOICE';
+        $this->postPurchase($purchase)->assertUnprocessable();
+        $this->assertDatabaseCount('purchases', 1);
+        $this->assertDatabaseCount('inventory_movements', 0);
+    }
+
+    public function test_adjustments_keep_actual_payments_and_stock_separate(): void
+    {
+        $this->travelTo(Carbon::parse('2026-11-25 10:00:00'));
+        $id = $this->postPurchase($this->payload('partial'))->assertCreated()->json('data.id');
+        $url = $this->url.'/'.$id.'/adjustments';
+        $credit = ['kind' => 'credit', 'adjusted_on' => '2026-11-25', 'reference' => 'CN-1', 'reason' => 'Supplier credit', 'amount' => '500.00'];
+        $headers = ['Idempotency-Key' => (string) Str::uuid()];
+        $this->postJson($url, $credit, $headers)->assertOk()
+            ->assertJsonPath('data.adjustment_cents', -50000)->assertJsonPath('data.due_cents', 904400)
+            ->assertJsonPath('data.paid_cents', 1000000)->assertJsonCount(1, 'data.adjustments');
+        $this->postJson($url, $credit, $headers)->assertOk()->assertJsonCount(1, 'data.adjustments');
+        $this->postJson($url, [...$credit, 'amount' => '100.00'], $headers)->assertConflict();
+        $this->postJson($url, [...$credit, 'reference' => 'CN-2', 'amount' => '9500.00'], ['Idempotency-Key' => (string) Str::uuid()])->assertUnprocessable();
+        $this->postJson($url, [...$credit, 'kind' => 'debit', 'reference' => 'DN-1', 'amount' => '44.00'], ['Idempotency-Key' => (string) Str::uuid()])
+            ->assertOk()->assertJsonPath('data.due_cents', 908800)->assertJsonPath('data.paid_cents', 1000000);
+        $this->assertDatabaseCount('inventory_movements', 4);
+        $this->assertDatabaseCount('purchase_cash_movements', 1);
+        $this->postJson($this->url.'/'.$id.'/payments', [
+            'method' => 'Cash', 'cash_account_id' => $this->account->id, 'payment_date' => '2026-11-25', 'amount' => '9088.00',
+        ], ['Idempotency-Key' => (string) Str::uuid()])->assertCreated()
+            ->assertJsonPath('data.due_cents', 0)->assertJsonPath('data.paid_cents', 1908800);
+    }
+
+    public function test_supplier_can_update_name_and_terms(): void
+    {
+        $this->patchJson($this->url.'/suppliers/'.$this->supplier->id, ['name' => 'Updated Supplier', 'terms_days' => 15])
+            ->assertOk()->assertJsonPath('data.name', 'Updated Supplier')->assertJsonPath('data.terms_days', 15);
+        $this->getJson($this->url.'/bootstrap')->assertJsonPath('data.suppliers.0.name', 'Updated Supplier');
+    }
+
     public function test_reference_partial_receipt_and_later_delivery_keep_payables_separate(): void
     {
         $this->travelTo(Carbon::parse('2026-11-25 10:00:00'));

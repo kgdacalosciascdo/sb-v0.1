@@ -1,53 +1,11 @@
 import { ChevronDown, ListFilter, GripVertical } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
 
-interface ActivityItem {
-  id: string
-  date: string
-  activity: string
-  amount: string
-  user: string
-}
+import { Link } from 'react-router-dom'
+import { peso } from '../../purchases/purchase-entry/api'
+import { purposes, type PaymentsOverview } from '../disbursements/api'
 
-const ACTIVITIES: ActivityItem[] = [
-  {
-    id: 'act-1',
-    date: '29 July 2026',
-    activity: 'Supplier payment - Check#8821',
-    amount: '₱18,750',
-    user: 'CAL',
-  },
-  {
-    id: 'act-2',
-    date: '29 July 2026',
-    activity: 'Utility expense paid - Meralco',
-    amount: '₱8,450',
-    user: 'KVL',
-  },
-  {
-    id: 'act-3',
-    date: '29 July 2026',
-    activity: 'Employee cash advance released',
-    amount: '₱5,000',
-    user: 'CAL',
-  },
-  {
-    id: 'act-4',
-    date: '29 July 2026',
-    activity: 'Check voided - Check#8819',
-    amount: '₱1,200',
-    user: 'KVL',
-  },
-  {
-    id: 'act-5',
-    date: '29 July 2026',
-    activity: 'Customer refund payment released',
-    amount: '₱1,000',
-    user: 'CAL',
-  },
-]
-
-export function PaymentsRecentActivityCard() {
+export function PaymentsRecentActivityCard({ overview }: { overview?: PaymentsOverview }) {
   const { isExpanded, isFullHeight, toggle } = useCardCollapse(false)
 
   return (
@@ -104,24 +62,25 @@ export function PaymentsRecentActivityCard() {
                     <th scope="col" className="py-2 pr-2">Date</th>
                     <th scope="col" className="py-2 px-2">Activity</th>
                     <th scope="col" className="py-2 px-2 text-right">Amount</th>
-                    <th scope="col" className="py-2 pl-2 text-right">User</th>
+                    <th scope="col" className="py-2 pl-2 text-right">Payee</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100/70">
-                  {ACTIVITIES.map((item) => (
+                  {!overview?.recent.length && <tr><td colSpan={4} className="py-3">No recent activity available.</td></tr>}
+                  {overview?.recent.map((item) => (
                     <tr key={item.id} className="transition hover:bg-slate-50/60">
                       <td className="py-2.5 pr-2 text-[11px] text-slate-500 whitespace-nowrap">
-                        {item.date}
+                        {item.payment_date}
                       </td>
                       <td className="py-2.5 px-2 text-[11.5px] font-medium text-slate-800">
-                        {item.activity}
+                        <Link to={'/payments/history?record=' + item.id}>{item.number} · {purposes[item.purpose]}</Link>
                       </td>
                       <td className="py-2.5 px-2 text-[11.5px] font-semibold text-slate-900 text-right whitespace-nowrap">
-                        {item.amount}
+                        {peso(item.amount_cents)}
                       </td>
                       <td className="py-2.5 pl-2 text-right">
                         <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
-                          {item.user}
+                          {item.snapshot.payee.name}
                         </span>
                       </td>
                     </tr>

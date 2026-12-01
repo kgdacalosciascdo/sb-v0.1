@@ -19,6 +19,7 @@ export function SuppliersPage() {
     () => new URLSearchParams(location.search).get('add') === '1',
   )
   const [name, setName] = useState('')
+  const [editing, setEditing] = useState<Supplier>()
   const [terms, setTerms] = useState('30')
   const [busy, setBusy] = useState(false)
   const [search, setSearch] = useState('')
@@ -46,12 +47,24 @@ export function SuppliersPage() {
     setBusy(true)
     setError('')
     try {
-      const result = await purchaseRequest<{ data: Supplier }>('suppliers', {
-        method: 'POST',
-        body: JSON.stringify({ name, terms_days: Number(terms) }),
-      })
+      const result = await purchaseRequest<{ data: Supplier }>(
+        editing ? `suppliers/${editing.id}` : 'suppliers',
+        {
+          method: editing ? 'PATCH' : 'POST',
+          body: JSON.stringify({ name, terms_days: Number(terms) }),
+        },
+      )
       setData((d) =>
-        d ? { ...d, suppliers: [...d.suppliers, result.data] } : d,
+        d
+          ? {
+              ...d,
+              suppliers: editing
+                ? d.suppliers.map((item) =>
+                    item.id === editing.id ? result.data : item,
+                  )
+                : [...d.suppliers, result.data],
+            }
+          : d,
       )
       setModal(false)
       setName('')
@@ -75,7 +88,17 @@ export function SuppliersPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button onClick={() => setModal(true)}>+ Add Supplier</button>
+        <button
+          onClick={() => {
+            setEditing(undefined)
+            setError('')
+            setName('')
+            setTerms('30')
+            setModal(true)
+          }}
+        >
+          + Add Supplier
+        </button>
       </div>
       {error && (
         <div role="alert" className="pe-message pe-error">
@@ -115,6 +138,17 @@ export function SuppliersPage() {
                       )}
                     </td>
                     <td>
+                      <button
+                        onClick={() => {
+                          setEditing(s)
+                          setError('')
+                          setName(s.name)
+                          setTerms(String(s.terms_days))
+                          setModal(true)
+                        }}
+                      >
+                        Edit
+                      </button>
                       <Link to={`/purchases/history?supplier=${s.id}`}>
                         Purchase History
                       </Link>
@@ -140,7 +174,7 @@ export function SuppliersPage() {
       {modal && (
         <PaymentDialog
           className="purchase-dialog"
-          title="Add Supplier"
+          title={editing ? 'Edit Supplier' : 'Add Supplier'}
           onClose={() => !busy && setModal(false)}
         >
           <form
@@ -172,7 +206,7 @@ export function SuppliersPage() {
             </label>
             {error && <p role="alert">{error}</p>}
             <button className="primary" disabled={busy}>
-              Add Supplier
+              {editing ? 'Save Supplier' : 'Add Supplier'}
             </button>
           </form>
         </PaymentDialog>

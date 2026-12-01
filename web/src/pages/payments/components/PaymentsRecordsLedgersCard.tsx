@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ChevronDown, LayoutGrid, GripVertical } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
 import penImg from '../../../assets/icons/pen.png'
@@ -19,49 +20,43 @@ const PAYMENT_LEDGERS: LedgerItem[] = [
     id: 'payment-history',
     label: 'Payment History',
     icon: penImg,
-    href: '#payment-history',
+    href: '/payments/history',
   },
   {
     id: 'check-registry',
     label: 'Check Registry',
     icon: otherReceiptsImg,
-    href: '#check-registry',
+    href: '/payments/history?method=Check',
   },
   {
     id: 'supplier-ledgers',
     label: 'Supplier Ledgers',
     icon: penImg,
-    href: '#supplier-ledgers',
+    href: '/purchases/payables',
   },
   {
     id: 'cash-accounts',
     label: 'Cash Accounts',
     icon: cashAccountsImg,
-    href: '#cash-accounts',
+    href: '/cash-accounts',
   },
   {
     id: 'overdue-payables',
     label: 'Overdue Payables',
     icon: overdueImg,
-    href: '#overdue-payables',
+    href: '/purchases/payables?overdue=1',
   },
   {
     id: 'expense-vouchers',
     label: 'Expense Vouchers',
     icon: walletImg,
-    href: '#expense-vouchers',
-  },
-  {
-    id: 'voided-checks',
-    label: 'Voided Checks',
-    icon: penImg,
-    href: '#voided-checks',
+    href: '/payments/history?purpose=expense',
   },
   {
     id: 'withdrawal-slips',
     label: 'Withdrawal Slips',
     icon: cartonImg,
-    href: '#withdrawal-slips',
+    href: '/payments/history?purpose=owner_withdrawal',
   },
 ]
 
@@ -117,9 +112,9 @@ export function PaymentsRecordsLedgersCard() {
           <div className="card-collapse-inner">
             <div className="mt-3 grid grid-cols-4 gap-2.5 py-1">
               {PAYMENT_LEDGERS.map((item) => (
-                <a
+                <Link
                   key={item.id}
-                  href={item.href}
+                  to={item.href}
                   className="group flex flex-col items-center justify-center rounded-lg border border-transparent p-1.5 text-center transition hover:border-sky-200 hover:bg-sky-50/50"
                 >
                   <div className="flex h-16 sm:h-18 w-full items-center justify-center">
@@ -133,7 +128,7 @@ export function PaymentsRecordsLedgersCard() {
                   <span className="mt-1 line-clamp-2 text-[11px] sm:text-[11.5px] font-medium leading-tight text-slate-800 group-hover:text-[#0288d1]">
                     {item.label}
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

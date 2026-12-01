@@ -38,6 +38,7 @@ import {
   type PurchaseForm,
   type PurchaseItem,
   type PurchaseRecord,
+  type PurchaseOrder,
   type Supplier,
 } from './api'
 import './purchase-entry.css'
@@ -65,6 +66,8 @@ function initialForm(mode: PaymentMode): PurchaseForm {
 export function PurchaseEntryPage() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const orderId = params.get('order')
+  const [orderNumber, setOrderNumber] = useState('')
   const [form, setForm] = useState<PurchaseForm>(() =>
     initialForm(params.get('payment') === 'later' ? 'later' : 'full'),
   )
@@ -105,12 +108,57 @@ export function PurchaseEntryPage() {
   } | null>(null)
   useEffect(() => {
     let active = true
-    purchaseRequest<{ data: PurchaseBootstrap }>('bootstrap')
-      .then(({ data: value }) => {
+    Promise.all([
+      purchaseRequest<{ data: PurchaseBootstrap }>('bootstrap'),
+      orderId
+        ? purchaseRequest<{ data: PurchaseOrder }>(
+            `orders/${encodeURIComponent(orderId)}`,
+          )
+        : null,
+    ])
+      .then(([{ data: value }, orderResult]) => {
         if (!active) return
+        const order = orderResult?.data
+        if (order?.purchase)
+          throw new Error(
+            'This order has already been invoiced. Open Purchase History to view it.',
+          )
         setData(value)
+        setOrderNumber(order?.number || '')
         setForm((f) => ({
           ...f,
+          ...(order && {
+            purchase_order_id: order.id,
+            supplier_id: order.supplier_id,
+            purchase_date:
+              f.purchase_date < order.ordered_on
+                ? order.ordered_on
+                : f.purchase_date,
+            payment_mode: 'later' as const,
+            due_date: addDays(
+              f.purchase_date < order.ordered_on
+                ? order.ordered_on
+                : f.purchase_date,
+              order.snapshot.supplier.terms_days,
+            ),
+            items: order.snapshot.totals.lines.map(
+              ({
+                product_id,
+                quantity,
+                unit_cost,
+                discount_percent,
+                tax_id,
+                intended_use,
+              }) => ({
+                product_id,
+                quantity,
+                unit_cost,
+                discount_percent,
+                tax_id,
+                intended_use,
+              }),
+            ),
+          }),
           cash_account_id:
             value.accounts.find((a) =>
               a.payment_methods.includes('Bank Transfer'),
@@ -126,7 +174,7 @@ export function PurchaseEntryPage() {
     return () => {
       active = false
     }
-  }, [])
+  }, [orderId])
   const totals = useMemo(
     () => (data ? calculate(form.items, data) : null),
     [data, form.items],
@@ -259,6 +307,7 @@ export function PurchaseEntryPage() {
       record: {
         id: '',
         purchase_number: '[Assigned when saved]',
+        purchase_order_number: orderNumber || undefined,
         purchase_date: form.purchase_date,
         invoice_number: form.invoice_number,
         due_date: due > 0 ? form.due_date : null,
@@ -327,6 +376,8 @@ export function PurchaseEntryPage() {
           cash_account_id: compatible('Bank Transfer')[0]?.id || '',
         })
         setNotice(`Purchase ${result.data.purchase_number} saved successfully.`)
+        setOrderNumber('')
+        if (orderId) navigate('/purchases/entry', { replace: true })
       } catch (e) {
         if (
           e instanceof PurchaseApiError &&
@@ -389,6 +440,11 @@ export function PurchaseEntryPage() {
         <img src={purchaseIcon} alt="" />
         <div>
           <h1>Purchase</h1>
+          {orderNumber && (
+            <p>
+              From purchase order <strong>{orderNumber}</strong>
+            </p>
+          )}
           <p>
             Record goods, materials, or supplies acquired for your business.
           </p>
@@ -1324,6 +1380,16 @@ export function PurchaseEntryPage() {
                     const result = await purchaseRequest<{
                       data: PurchaseForm
                     }>(`drafts/${d.id}`)
+                    const linkedOrder = result.data.purchase_order_id
+                      ? await purchaseRequest<{ data: PurchaseOrder }>(
+                          `orders/${result.data.purchase_order_id}`,
+                        )
+                      : null
+                    if (linkedOrder?.data.purchase)
+                      throw new Error(
+                        'The purchase order linked to this draft has already been invoiced.',
+                      )
+                    setOrderNumber(linkedOrder?.data.number || '')
                     setForm({
                       ...result.data,
                       supplier_id: result.data.supplier_id || '',

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { PaymentDialog } from '../../collections/receive-payment/PaymentDialog'
+import { PurchaseAdjustmentForm } from './PurchaseAdjustmentForm'
 import {
   intendedUses,
   cents,
@@ -18,17 +19,20 @@ export function PurchaseDocument({
   preview = false,
   onClose,
   onReceived,
+  startAdjustment = false,
 }: {
   record: PurchaseRecord
   preview?: boolean
   onClose: () => void
   onReceived?: (record: PurchaseRecord) => void
+  startAdjustment?: boolean
 }) {
   const [updatedRecord, setUpdatedRecord] = useState<PurchaseRecord | null>(
     null,
   )
   const record = updatedRecord || initialRecord
   const [receiving, setReceiving] = useState(false)
+  const [adjusting, setAdjusting] = useState(startAdjustment)
   const [date, setDate] = useState(today)
   const [quantities, setQuantities] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
@@ -103,6 +107,9 @@ export function PurchaseDocument({
           <h3>{record.company.name}</h3>
           <p>{preview ? 'PREVIEW — NOT SAVED' : 'PURCHASE RECORD'}</p>
           <strong>{record.purchase_number}</strong>
+          {record.purchase_order_number && (
+            <p>Order {record.purchase_order_number}</p>
+          )}
         </header>
         <div className="collection-receipt-meta">
           <div>
@@ -174,6 +181,12 @@ export function PurchaseDocument({
             <dt>Total purchase</dt>
             <dd>{peso(record.total_cents)}</dd>
           </div>
+          {!!record.adjustment_cents && (
+            <div>
+              <dt>Net adjustments</dt>
+              <dd>{peso(record.adjustment_cents)}</dd>
+            </div>
+          )}
           <div>
             <dt>Amount paid</dt>
             <dd>{peso(record.paid_cents)}</dd>
@@ -238,6 +251,33 @@ export function PurchaseDocument({
               ' — does not reduce the amount due until cleared.'}
           </p>
         )}
+        {!!record.adjustments?.length && (
+          <>
+            <h4>Supplier balance adjustments</h4>
+            <ul>
+              {record.adjustments.map((entry) => (
+                <li className="pe-order-line" key={entry.id}>
+                  <span>
+                    <strong>
+                      {entry.kind === 'credit' ? 'Credit' : 'Debit'} ·{' '}
+                      {entry.reference}
+                    </strong>{' '}
+                    · {entry.adjusted_on}
+                    <br />
+                    {entry.reason}
+                  </span>
+                  <span>
+                    {peso(
+                      entry.kind === 'credit'
+                        ? -entry.amount_cents
+                        : entry.amount_cents,
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {record.notes && (
           <p className="collection-receipt-remarks">Notes: {record.notes}</p>
         )}
@@ -266,6 +306,17 @@ export function PurchaseDocument({
             : 'Saved purchase record. Supplier invoice and payment evidence are retained separately.'}
         </footer>
       </article>
+      {adjusting && (
+        <PurchaseAdjustmentForm
+          record={record}
+          onCancel={() => setAdjusting(false)}
+          onSaved={(updated) => {
+            setUpdatedRecord(updated)
+            setAdjusting(false)
+            onReceived?.(updated)
+          }}
+        />
+      )}
       {receiving && (
         <form
           className="rp-customer-form"
@@ -319,7 +370,10 @@ export function PurchaseDocument({
         </form>
       )}
       <div className="collection-dialog-actions">
-        {!preview && outstanding.length > 0 && !receiving && (
+        {!preview && !adjusting && !receiving && (
+          <button onClick={() => setAdjusting(true)}>Add Adjustment</button>
+        )}
+        {!preview && !adjusting && outstanding.length > 0 && !receiving && (
           <button
             onClick={() => {
               setReceiving(true)

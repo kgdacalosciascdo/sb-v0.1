@@ -116,12 +116,25 @@ export function PurchasesLiveOverviewCard() {
 export function PurchasesLiveAttentionCard() {
   const { data, error, loading } = usePurchaseOverview()
   const items = [
-    { label: 'Payables due today', count: data?.due_today_count || 0 },
-    { label: 'Overdue supplier balances', count: data?.overdue_count || 0 },
-    { label: 'Due in the next 7 days', count: data?.due_soon_count || 0 },
+    {
+      label: 'Payables due today',
+      count: data?.due_today_count || 0,
+      to: '/purchases/payables?due=today',
+    },
+    {
+      label: 'Overdue supplier balances',
+      count: data?.overdue_count || 0,
+      to: '/purchases/payables?overdue=1',
+    },
+    {
+      label: 'Due in the next 7 days',
+      count: data?.due_soon_count || 0,
+      to: '/purchases/payables?due=soon',
+    },
     {
       label: 'Pending post-dated checks',
       count: data?.pending_check_count || 0,
+      to: '/purchases/payables',
     },
   ]
   return (
@@ -134,11 +147,7 @@ export function PurchasesLiveAttentionCard() {
         data && (
           <div className="space-y-3">
             {items.map((i) => (
-              <Link
-                key={i.label}
-                to="/purchases/payables"
-                className="flex items-center gap-3"
-              >
+              <Link key={i.label} to={i.to} className="flex items-center gap-3">
                 <span
                   className={`grid size-6 shrink-0 place-items-center rounded-full font-bold ${i.count ? 'bg-orange-100 text-orange-800' : 'bg-slate-100 text-slate-600'}`}
                 >

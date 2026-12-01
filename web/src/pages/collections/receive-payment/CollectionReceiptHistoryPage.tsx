@@ -85,7 +85,7 @@ export function CollectionReceiptHistoryPage() {
                   <th>Date</th>
                   <th>Customer</th>
                   <th>Received</th>
-                  <th>Unapplied</th>
+                  <th>Refundable Credit</th>
                   <th>Receipt</th>
                 </tr>
               </thead>
@@ -96,7 +96,7 @@ export function CollectionReceiptHistoryPage() {
                     <td>{r.receipt_date}</td>
                     <td>{r.customer_name}</td>
                     <td>{peso(r.amount_cents)}</td>
-                    <td>{peso(r.unapplied_cents)}</td>
+                    <td>{peso(r.refundable_cents ?? r.unapplied_cents)}</td>
                     <td>
                       <button
                         disabled={opening}
@@ -104,6 +104,11 @@ export function CollectionReceiptHistoryPage() {
                       >
                         View Receipt / Details
                       </button>
+                      {r.customer_key && (r.refundable_cents ?? 0) > 0 && (
+                        <button onClick={() => navigate('/payments/entry?' + new URLSearchParams({
+                          purpose: 'customer_refund', payee: r.customer_key!, source: r.id,
+                        }))}>Refund Credit</button>
+                      )}
                     </td>
                   </tr>
                 ))}

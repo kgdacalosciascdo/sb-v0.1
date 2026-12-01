@@ -21,6 +21,7 @@ class RecordSupplierPayment
 
         return DB::transaction(function () use ($company, $purchase, $data, $key, $hash): array {
             Company::query()->whereKey($company->id)->lockForUpdate()->firstOrFail();
+            $purchase->refresh();
             $existing = SupplierPayment::query()->where('company_id', $company->id)->where('idempotency_key', $key)->first();
             if ($existing) {
                 abort_unless($existing->purchase_id === $purchase->id && hash_equals($existing->request_hash, $hash), 409, 'This submission key was already used for another payment.');
@@ -38,7 +39,7 @@ class RecordSupplierPayment
             $payable->outstanding_cents -= $amount;
             $payable->status = $payable->outstanding_cents === 0 ? 'settled' : 'partial';
             $payable->save();
-            $purchase->update(['paid_cents' => $purchase->total_cents - $payable->outstanding_cents, 'due_cents' => $payable->outstanding_cents]);
+            $purchase->update(['paid_cents' => $purchase->total_cents + $purchase->adjustment_cents - $payable->outstanding_cents, 'due_cents' => $payable->outstanding_cents]);
             AuditLog::query()->create(['company_id' => $company->id, 'correlation_id' => $key, 'event_type' => 'supplier.payment.posted', 'subject_type' => 'supplier_payment', 'subject_id' => $payment->id, 'metadata' => ['purchase_id' => $purchase->id, 'amount_cents' => $amount], 'occurred_at' => now()]);
 
             return [$payment, false];

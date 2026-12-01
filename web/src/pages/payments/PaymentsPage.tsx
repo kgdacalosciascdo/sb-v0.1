@@ -1,4 +1,5 @@
-import { useState, type DragEvent } from 'react'
+import { useEffect, useState, type DragEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import penIcon from '../../assets/icons/pen.png'
 import { PurchaseSystemPanel } from '../purchases/purchase-entry/PurchaseSystemPanel'
@@ -11,8 +12,9 @@ import { PaymentsRecentActivityCard } from './components/PaymentsRecentActivityC
 import { PaymentsReportsCard } from './components/PaymentsReportsCard'
 import { PaymentsRecordsLedgersCard } from './components/PaymentsRecordsLedgersCard'
 import { usePaymentsCardOrder, type PaymentsCardId } from '../../hooks/usePaymentsCardOrder'
+import { request, type PaymentsOverview } from './disbursements/api'
 
-const CARD_COMPONENTS: Record<PaymentsCardId, React.ComponentType> = {
+const CARD_COMPONENTS: Record<PaymentsCardId, React.ComponentType<{ overview?: PaymentsOverview }>> = {
   'needs-attention': PaymentsNeedsAttentionCard,
   'overview': PaymentsOverviewCard,
   'more-actions': PaymentsMoreActionsCard,
@@ -34,6 +36,17 @@ export function PaymentsPage() {
   } = usePaymentsCardOrder()
 
   const [canDrag, setCanDrag] = useState<PaymentsCardId | null>(null)
+  const [overview, setOverview] = useState<PaymentsOverview>()
+  const [overviewError, setOverviewError] = useState('')
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    request<{ data: PaymentsOverview }>('/overview')
+      .then(({ data }) => { if (active) setOverview(data) })
+      .catch((error: Error) => { if (active) setOverviewError(error.message) })
+    return () => { active = false }
+  }, [retry])
 
   const handleDragStart = (e: DragEvent, id: PaymentsCardId) => {
     e.dataTransfer.setData('text/plain', id)
@@ -103,7 +116,7 @@ export function PaymentsPage() {
           isDragging ? 'is-dragging' : ''
         } ${isDragOver ? 'is-drag-over' : ''}`}
       >
-        <Component />
+        <Component overview={overview} />
       </div>
     )
   }
@@ -146,7 +159,16 @@ export function PaymentsPage() {
         )}
       </header>
 
-      <PurchaseSystemPanel variant="payables" />
+      <nav className="flex flex-wrap gap-3 text-sm font-semibold text-sky-900" aria-label="Payments links">
+        <Link to="/payments/history" className="underline">Disbursement History</Link>
+        <Link to="/payments/sources" className="underline">Payment Source Records</Link>
+      </nav>
+      {!overview && <p role={overviewError ? 'alert' : 'status'} className="text-sm text-slate-700">
+        {overviewError || 'Fetching payment activity…'} {overviewError && <button type="button" className="underline" onClick={() => {
+          setOverviewError('')
+          setRetry((value) => value + 1)
+        }}>Retry</button>}
+      </p>}
 
       {/* Row 1: Primary Action Cards (Pay Supplier, Pay Expense, Other Payments) */}
       <section
@@ -173,6 +195,7 @@ export function PaymentsPage() {
       >
         {row3Cards.map(renderCardSlot)}
       </section>
+      <PurchaseSystemPanel variant="payables" />
     </div>
   )
 }

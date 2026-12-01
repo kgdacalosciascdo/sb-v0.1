@@ -66,6 +66,7 @@ export interface Pdc {
   amount: string
 }
 export interface PurchaseForm {
+  purchase_order_id?: string
   receiving_mode?: ReceivingMode
   draft_id?: string
   supplier_id: string
@@ -103,6 +104,16 @@ export interface Totals {
   total_cents: number
 }
 export interface PurchaseRecord {
+  purchase_order_number?: string
+  adjustment_cents?: number
+  adjustments?: {
+    id: string
+    kind: 'credit' | 'debit'
+    reference: string
+    reason: string
+    adjusted_on: string
+    amount_cents: number
+  }[]
   receiving_mode?: ReceivingMode
   id: string
   purchase_number: string
@@ -154,6 +165,16 @@ export type PurchaseRow = Pick<
   | 'postdated_check'
   | 'receiving_mode'
 >
+
+export interface PurchaseOrder {
+  id: string
+  number: string
+  supplier_id: string
+  ordered_on: string
+  expected_on: string | null
+  snapshot: { supplier: Supplier; totals: Totals; notes: string }
+  purchase?: { id: string; purchase_number: string } | null
+}
 export interface Payable {
   id: string
   purchase_id: string

@@ -17,7 +17,11 @@ import { PurchasesPage } from '../../pages/purchases/PurchasesPage'
 import { PurchaseEntryPage } from '../../pages/purchases/purchase-entry/PurchaseEntryPage'
 import { PurchaseHistoryPage } from '../../pages/purchases/purchase-entry/PurchaseHistoryPage'
 import { SuppliersPage } from '../../pages/purchases/purchase-entry/SuppliersPage'
+import { PurchaseOrdersPage } from '../../pages/purchases/purchase-entry/PurchaseOrdersPage'
 import { PaymentsPage } from '../../pages/payments/PaymentsPage'
+import { DisbursementEntryPage } from '../../pages/payments/disbursements/DisbursementEntryPage'
+import { DisbursementRecordsPage } from '../../pages/payments/disbursements/DisbursementRecordsPage'
+import { DisbursementSourcesPage } from '../../pages/payments/disbursements/DisbursementSourcesPage'
 import { InventoryPage } from '../../pages/inventory/InventoryPage'
 import { CashAccountsPage } from '../../pages/cash-accounts/CashAccountsPage'
 import { ExpensesPage } from '../../pages/expenses/ExpensesPage'
@@ -56,7 +60,11 @@ export function AppRouter() {
             <Route path="/purchases/history" element={<PurchaseHistoryPage />} />
             <Route path="/purchases/payables" element={<PurchaseHistoryPage />} />
             <Route path="/purchases/suppliers" element={<SuppliersPage />} />
+            <Route path="/purchases/orders" element={<PurchaseOrdersPage />} />
             <Route path="/payments" element={<PaymentsPage />} />
+            <Route path="/payments/entry" element={<DisbursementEntryPage />} />
+            <Route path="/payments/history" element={<DisbursementRecordsPage />} />
+            <Route path="/payments/sources" element={<DisbursementSourcesPage />} />
             <Route path="/inventory" element={<InventoryPage />} />
             <Route path="/cash-accounts" element={<CashAccountsPage />} />
             <Route path="/expenses" element={<ExpensesPage />} />

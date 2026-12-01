@@ -1,59 +1,17 @@
 import { AlertTriangle, ChevronDown, ChevronRight, GripVertical } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
 
-interface AttentionItem {
-  id: string
-  count: number
-  badgeColor: string
-  title: string
-  subtitle: string
-  href: string
-}
+import { Link } from 'react-router-dom'
+import { peso } from '../../purchases/purchase-entry/api'
+import type { PaymentsOverview } from '../disbursements/api'
 
-const ATTENTION_ITEMS: AttentionItem[] = [
-  {
-    id: 'overdue-payables-today',
-    count: 5,
-    badgeColor: 'bg-[#e53935] text-white',
-    title: 'Overdue Payables / Due Today',
-    subtitle: '₱6,750 requires follow-up',
-    href: '#overdue-payables-today',
-  },
-  {
-    id: 'checks-due-funding',
-    count: 1,
-    badgeColor: 'bg-[#e53935] text-white',
-    title: 'Checks Due for Funding this week',
-    subtitle: '₱18,750 requires follow-up',
-    href: '#checks-due-funding',
-  },
-  {
-    id: 'failed-rejected-payments',
-    count: 1,
-    badgeColor: 'bg-[#f57c00] text-white',
-    title: 'Failed / Rejected Payments',
-    subtitle: '₱1000 payments is not applied to supplier payables',
-    href: '#failed-rejected-payments',
-  },
-  {
-    id: 'pending-approvals',
-    count: 7,
-    badgeColor: 'bg-[#78909c] text-white',
-    title: 'Long-Pending Payments / Approval',
-    subtitle: '₱300 worth of purchase transaction is voided',
-    href: '#pending-approvals',
-  },
-  {
-    id: 'stale-outstanding-checks',
-    count: 3,
-    badgeColor: 'bg-[#78909c] text-white',
-    title: 'Stale / Outstanding Checks',
-    subtitle: '₱50,580 Due for payment in the next 7 days',
-    href: '#stale-outstanding-checks',
-  },
-]
+const attentionItems = [
+  { id: 'suppliers_due', title: 'Supplier balances due or overdue', href: '/purchases/payables', badgeColor: 'bg-red-700 text-white' },
+  { id: 'expenses_due', title: 'Expense balances due or overdue', href: '/payments/entry?purpose=expense', badgeColor: 'bg-red-700 text-white' },
+  { id: 'unallocated', title: 'Unallocated supplier payments', href: '/payments/history?purpose=supplier', badgeColor: 'bg-amber-700 text-white' },
+] as const
 
-export function PaymentsNeedsAttentionCard() {
+export function PaymentsNeedsAttentionCard({ overview }: { overview?: PaymentsOverview }) {
   const { isExpanded, isFullHeight, toggle } = useCardCollapse(true)
 
   return (
@@ -80,7 +38,7 @@ export function PaymentsNeedsAttentionCard() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-normal text-slate-500">17 items</span>
+            <span className="text-xs font-normal text-slate-500">{overview ? Object.values(overview.attention).reduce((sum, item) => sum + item.count, 0) + ' items' : '—'}</span>
             <button
               type="button"
               onClick={(e) => {
@@ -108,17 +66,17 @@ export function PaymentsNeedsAttentionCard() {
           <div className="card-collapse-inner">
             {/* List of items */}
             <div className="mt-2.5 space-y-1.5">
-              {ATTENTION_ITEMS.map((item) => (
-                <a
+              {overview && attentionItems.map((item) => (
+                <Link
                   key={item.id}
-                  href={item.href}
+                  to={item.href}
                   className="group flex items-start gap-2.5 py-0.5 transition hover:opacity-85"
                 >
                   {/* Circular Count Badge */}
                   <span
                     className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold leading-none shadow-2xs ${item.badgeColor}`}
                   >
-                    {item.count}
+                    {overview.attention[item.id].count}
                   </span>
 
                   <div className="min-w-0 flex-1">
@@ -127,21 +85,21 @@ export function PaymentsNeedsAttentionCard() {
                       <ChevronRight className="size-3 shrink-0 ml-0.5 text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#0288d1] transition" />
                     </div>
                     <p className="text-[10px] text-slate-500 leading-none truncate mt-0.5">
-                      {item.subtitle}
+                      {peso(overview.attention[item.id].amount_cents)}
                     </p>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
 
             {/* Footer link */}
             <div className="mt-2 text-right">
-              <a
-                href="#all-payment-attention"
+              <Link
+                to="/payments/history"
                 className="text-[11px] font-medium text-[#0288d1] transition hover:underline"
               >
                 View all
-              </a>
+              </Link>
             </div>
           </div>
         </div>
