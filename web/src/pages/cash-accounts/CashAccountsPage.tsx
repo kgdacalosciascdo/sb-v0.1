@@ -111,11 +111,7 @@ export function CashAccountsPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-<<<<<<< HEAD
     <div className="workspace-landing">
-=======
-    <div className="w-full space-y-5 pb-6">
->>>>>>> fa417e03290383a8f7904934acbb1779e9c6c568
       {/* Page Header */}
       <header className="workspace-heading animate-cash-accounts-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
