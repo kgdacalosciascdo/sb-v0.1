@@ -39,7 +39,7 @@ export function SalesEntryHeader({ mode, onModeChange }: SalesEntryHeaderProps) 
           />
         </div>
         <div>
-          <h1 className="text-[25px] sm:text-[27px] font-bold tracking-tight text-[#1e293b] leading-tight">
+          <h1 className="sb-page-title text-[#1e293b]">
             {isCredit ? 'Credit Sale' : 'Cash Sale'}
           </h1>
           <p className="text-[12px] text-slate-500 mt-0.5">

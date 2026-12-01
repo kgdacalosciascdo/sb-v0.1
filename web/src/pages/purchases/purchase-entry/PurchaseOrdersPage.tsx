@@ -123,7 +123,7 @@ export function PurchaseOrdersPage() {
   const totals = data && calculate(items, data)
   return (
     <div className="purchase-register">
-      <h1>{creating ? 'New Purchase Order' : 'Purchase Orders'}</h1>
+      <h1 className="sb-page-title">{creating ? 'New Purchase Order' : 'Purchase Orders'}</h1>
       <div className="purchase-register-toolbar">
         <Link to="/purchases">Purchases &amp; Suppliers</Link>
         <Link

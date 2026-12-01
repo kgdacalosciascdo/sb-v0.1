@@ -18,7 +18,7 @@ export function ComingSoonPage() {
           <Construction aria-hidden="true" size={30} />
         </div>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Foundation phase</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink-900">{label}</h1>
+        <h1 className="sb-page-title mt-3 text-ink-900">{label}</h1>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-ink-500">This workspace is reserved for its governed module implementation. It is not part of the initial application foundation.</p>
         <div className="mx-auto mt-7 flex max-w-md items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-left text-xs leading-5 text-brand-900">
           <Info aria-hidden="true" className="mt-0.5 shrink-0" size={16} />

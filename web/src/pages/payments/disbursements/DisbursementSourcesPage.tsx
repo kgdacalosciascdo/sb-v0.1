@@ -48,7 +48,7 @@ export function DisbursementSourcesPage() {
   const subtypes = subtypeChoices[purpose as keyof typeof subtypeChoices]
   return <div className="dis-page">
     <nav aria-label="Breadcrumb"><Link to="/payments">Payments &amp; Disbursements</Link> › Source Records</nav>
-    <header className="dis-heading"><div><h1>Payment Source Records</h1><p>Register additional payees and enter balances from existing source documents.</p></div></header>
+    <header className="dis-heading"><div><h1 className="sb-page-title">Payment Source Records</h1><p className="sb-page-description">Register additional payees and enter balances from existing source documents.</p></div></header>
     {notice && <p role="status">{notice}</p>}
     {error && <div className="dis-error" role="alert">{error} {!data && <button onClick={() => setReload(reload + 1)}>Retry</button>}</div>}
     {!data && !error && <p role="status">Fetching payment options…</p>}

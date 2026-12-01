@@ -10,7 +10,7 @@ import { MastermindCard } from './components/MastermindCard'
 
 export function HomePage() {
   return (
-    <div className="w-full space-y-3.5 pb-2 lg:max-w-[83%] xl:max-w-[81%] 2xl:max-w-[1300px]">
+    <div className="w-full space-y-5 pb-6 lg:max-w-[83%] xl:max-w-[81%] 2xl:max-w-[1300px]">
       {/* Page Header */}
       <header className="animate-home-header flex items-center gap-3 pt-0.5">
         <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
@@ -22,7 +22,7 @@ export function HomePage() {
           />
         </div>
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="sb-page-title text-slate-900">
             Welcome to SimpleBIZ
           </h1>
           <p className="text-xs text-slate-600 sm:text-[13px]">
