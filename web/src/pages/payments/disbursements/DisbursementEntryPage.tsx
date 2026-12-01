@@ -10,7 +10,7 @@ import { PaymentDialog } from '../../collections/receive-payment/PaymentDialog'
 import { cents, decimal, peso } from '../../purchases/purchase-entry/api'
 import { DisbursementError, endpoint, isPurpose, methods, payeeKinds, purposes, request,
   type Bootstrap, type Context, type Form, type Purpose, type SavedDisbursement } from './api'
-import { Field, Options, PaymentDetails } from './DisbursementDetails'
+import { Field, PaymentDetails } from './DisbursementDetails'
 import { DisbursementSkeletonBlock, NetworkFieldPlaceholder } from './DisbursementSkeleton'
 import { eligibleSources, isAllocation, paymentAmount, summary } from './paymentCalculations'
 import './disbursements.css'
