@@ -4,17 +4,18 @@ import cartonIcon from '../../assets/icons/carton.png'
 import './inventory.css'
 import { InventoryActionCards } from './components/InventoryActionCards'
 import { InventoryNeedsAttentionCard } from './components/InventoryNeedsAttentionCard'
-import { PurchaseSystemPanel } from '../purchases/purchase-entry/PurchaseSystemPanel'
+import { InventoryOverviewCard } from './components/InventoryOverviewCard'
 import { InventoryMoreActionsCard } from './components/InventoryMoreActionsCard'
+import { InventoryRecentMovementsCard } from './components/InventoryRecentMovementsCard'
 import { InventoryReportsCard } from './components/InventoryReportsCard'
 import { InventoryRecordsLedgersCard } from './components/InventoryRecordsLedgersCard'
 import { useInventoryCardOrder, type InventoryCardId } from '../../hooks/useInventoryCardOrder'
 
 const CARD_COMPONENTS: Record<InventoryCardId, React.ComponentType> = {
   'needs-attention': InventoryNeedsAttentionCard,
-  'overview': () => <PurchaseSystemPanel variant="stock" />,
+  'overview': InventoryOverviewCard,
   'more-actions': InventoryMoreActionsCard,
-  'recent-activity': () => <PurchaseSystemPanel variant="stock-recent" />,
+  'recent-activity': InventoryRecentMovementsCard,
   'reports': InventoryReportsCard,
   'records-ledgers': InventoryRecordsLedgersCard,
 }
@@ -113,13 +114,15 @@ export function InventoryPage() {
     <div className="w-full space-y-3.5 pb-4">
       {/* Page Header */}
       <header className="animate-inventory-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2.5">
-          <img
-            src={cartonIcon}
-            alt=""
-            aria-hidden="true"
-            className="size-8 shrink-0 object-contain sm:size-9"
-          />
+        <div className="flex items-center gap-3">
+          <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
+            <img
+              src={cartonIcon}
+              alt=""
+              aria-hidden="true"
+              className="size-11 shrink-0 object-contain drop-shadow-xs sm:size-12 scale-[1.6]"
+            />
+          </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
               Inventory Management

@@ -4,17 +4,18 @@ import cashAccountsIcon from '../../assets/icons/cash-accounts.png'
 import './cash-accounts.css'
 import { CashAccountsActionCards } from './components/CashAccountsActionCards'
 import { CashAccountsNeedsAttentionCard } from './components/CashAccountsNeedsAttentionCard'
-import { PurchaseSystemPanel } from '../purchases/purchase-entry/PurchaseSystemPanel'
+import { CashAccountsOverviewCard } from './components/CashAccountsOverviewCard'
 import { CashAccountsMoreActionsCard } from './components/CashAccountsMoreActionsCard'
+import { CashAccountsRecentActivityCard } from './components/CashAccountsRecentActivityCard'
 import { CashAccountsReportsCard } from './components/CashAccountsReportsCard'
 import { CashAccountsRecordsLedgersCard } from './components/CashAccountsRecordsLedgersCard'
 import { useCashAccountsCardOrder, type CashAccountsCardId } from '../../hooks/useCashAccountsCardOrder'
 
 const CARD_COMPONENTS: Record<CashAccountsCardId, React.ComponentType> = {
   'needs-attention': CashAccountsNeedsAttentionCard,
-  'overview': () => <PurchaseSystemPanel variant="cash" />,
+  'overview': CashAccountsOverviewCard,
   'more-actions': CashAccountsMoreActionsCard,
-  'recent-activity': () => <PurchaseSystemPanel variant="cash-recent" />,
+  'recent-activity': CashAccountsRecentActivityCard,
   'reports': CashAccountsReportsCard,
   'records-ledgers': CashAccountsRecordsLedgersCard,
 }
@@ -113,13 +114,15 @@ export function CashAccountsPage() {
     <div className="w-full space-y-3.5 pb-4">
       {/* Page Header */}
       <header className="animate-cash-accounts-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2.5">
-          <img
-            src={cashAccountsIcon}
-            alt=""
-            aria-hidden="true"
-            className="size-8 shrink-0 object-contain sm:size-9"
-          />
+        <div className="flex items-center gap-3">
+          <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
+            <img
+              src={cashAccountsIcon}
+              alt=""
+              aria-hidden="true"
+              className="size-11 shrink-0 object-contain drop-shadow-xs sm:size-12 scale-[1.6]"
+            />
+          </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
               Cash Accounts
