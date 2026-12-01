@@ -396,6 +396,12 @@ Reduce Sidebar text and vertical spacing so the full navigation is less likely t
 - `docs/jhonel.md` was read for coordination and remains unmodified.
 - This touches the shared Sidebar styling and should be reviewed alongside other shell changes.
 
+## 2026-12-01 — Module 5 Disbursements
+
+- Added the Disbursements entry, drafts, vouchers, source records, and live landing data. Purchase payables, receipt credit refunds, and Cash Accounts share the posting results.
+- See [the Module 5 handoff](kyle-md/disbursements.md) for posting rules and the Supabase migration.
+- Reviewed `docs/jhonel.md` and `docs/jhonel-md/payments.md` for coordination. Both files remain unmodified. Coordinate shared route and Purchase file changes before merging.
+
 ## 2026-09-04 — Collapsed Sidebar Icon Contrast Fix
 
 ### Objective

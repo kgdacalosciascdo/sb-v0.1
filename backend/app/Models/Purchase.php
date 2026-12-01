@@ -19,6 +19,6 @@ class Purchase extends Model
 
     protected function casts(): array
     {
-        return ['snapshot' => 'array', 'purchase_date' => 'immutable_date', 'due_date' => 'immutable_date', 'total_cents' => 'integer', 'paid_cents' => 'integer', 'due_cents' => 'integer'];
+        return ['snapshot' => 'array', 'purchase_date' => 'immutable_date', 'due_date' => 'immutable_date', 'total_cents' => 'integer', 'paid_cents' => 'integer', 'due_cents' => 'integer', 'adjustment_cents' => 'integer'];
     }
 }

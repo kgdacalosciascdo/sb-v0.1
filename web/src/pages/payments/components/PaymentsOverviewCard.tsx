@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import type { PaymentsOverview } from '../disbursements/api'
 import { ChevronDown, GripVertical, LayoutList } from 'lucide-react'
 import { useCountUp } from '../../../hooks/useCountUp'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
@@ -25,10 +27,9 @@ function AnimatedNumber({
 interface OverviewMetric {
   id: string
   label: string
-  amount: number
+  key: keyof PaymentsOverview['monthly']
   dotColor: string
   barBgColor: string
-  barWidthPercent: number
   delay: number
 }
 
@@ -36,42 +37,38 @@ const METRICS: OverviewMetric[] = [
   {
     id: 'disbursements-month',
     label: 'Disbursements This Month',
-    amount: 493583,
+    key: 'total',
     dotColor: 'bg-[#1976d2]',
     barBgColor: 'bg-[#1976d2]',
-    barWidthPercent: 72,
     delay: 100,
   },
   {
     id: 'supplier-payments-month',
     label: 'Supplier Payments This Month',
-    amount: 176200,
+    key: 'supplier',
     dotColor: 'bg-[#e53935]',
     barBgColor: 'bg-[#e53935]',
-    barWidthPercent: 28,
     delay: 250,
   },
   {
     id: 'expense-payments-month',
     label: 'Expense Payments This Month',
-    amount: 84300,
+    key: 'expense',
     dotColor: 'bg-[#fb8c00]',
     barBgColor: 'bg-[#fb8c00]',
-    barWidthPercent: 16,
     delay: 400,
   },
   {
     id: 'other-payments-month',
     label: 'Other Payments This Month',
-    amount: 312900,
+    key: 'other',
     dotColor: 'bg-[#388e3c]',
     barBgColor: 'bg-[#388e3c]',
-    barWidthPercent: 50,
     delay: 550,
   },
 ]
 
-export function PaymentsOverviewCard() {
+export function PaymentsOverviewCard({ overview }: { overview?: PaymentsOverview }) {
   const { isExpanded, isFullHeight, toggle } = useCardCollapse(true)
   const [isAnimated, setIsAnimated] = useState(false)
 
@@ -129,7 +126,8 @@ export function PaymentsOverviewCard() {
           <div className="card-collapse-inner">
             {/* Horizontal Bar Graph Section */}
             <div className="mt-3.5 flex flex-col gap-2.5 sm:gap-3">
-              {METRICS.map((metric) => (
+              {!overview && <p className="text-xs text-slate-600">Monthly totals will appear when payment data is available.</p>}
+              {overview && METRICS.map((metric) => (
                 <div
                   key={metric.id}
                   className="flex items-center gap-2 text-xs"
@@ -146,14 +144,14 @@ export function PaymentsOverviewCard() {
                   <div className="flex-1 min-w-0 flex items-center">
                     <div
                       style={{
-                        width: isAnimated ? `${metric.barWidthPercent}%` : '0%',
+                        width: isAnimated ? `${74 * overview.monthly[metric.key] / Math.max(1, overview.monthly.total)}%` : '0%',
                         transition: `width 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${metric.delay / 1000}s`,
                       }}
                       className={`h-5 sm:h-5.5 rounded-xs shrink-0 ${metric.barBgColor}`}
                     />
                     <span className="ml-2 shrink-0 text-[11px] font-medium text-slate-600">
                       <AnimatedNumber
-                        target={metric.amount}
+                        target={overview.monthly[metric.key] / 100}
                         delay={metric.delay}
                         duration={800}
                         isCurrency
@@ -166,7 +164,7 @@ export function PaymentsOverviewCard() {
             </div>
 
             {/* Bottom Summary Callout & View Report */}
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            {overview && <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 {/* 3-bar trend graphic */}
                 <svg
@@ -201,22 +199,19 @@ export function PaymentsOverviewCard() {
                   </div>
                   <div className="flex items-baseline gap-2 mt-0.5">
                     <span className="text-[16px] sm:text-[17px] font-bold text-slate-900 tracking-tight leading-none">
-                      <AnimatedNumber target={493583} delay={300} duration={1000} isCurrency prefix="₱" />
-                    </span>
-                    <span className="text-[10px] text-slate-500 font-normal">
-                      12.6% increase vs last month
+                      <AnimatedNumber target={(overview?.monthly.total ?? 0) / 100} delay={300} duration={1000} isCurrency prefix="₱" />
                     </span>
                   </div>
                 </div>
               </div>
 
-              <a
-                href="#disbursements-report"
+              <Link
+                to="/payments/history"
                 className="text-[11px] font-medium text-[#1976d2] transition hover:underline whitespace-nowrap"
               >
-                View report
-              </a>
-            </div>
+                View history
+              </Link>
+            </div>}
           </div>
         </div>
       </div>

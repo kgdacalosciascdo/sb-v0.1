@@ -131,7 +131,9 @@ class ReceiveCustomerPayment
         $snapshot = $receipt->snapshot;
         $snapshot['attachments'] = array_map(fn (array $a, int $i): array => ['index' => $i, 'name' => $a['name'], 'mime' => $a['mime']], $snapshot['attachments'], array_keys($snapshot['attachments']));
 
-        return ['id' => $receipt->id, 'receipt_number' => $receipt->receipt_number, 'receipt_date' => $receipt->receipt_date->toDateString(), 'amount_cents' => $receipt->amount_cents, 'applied_cents' => $receipt->applied_cents, 'unapplied_cents' => $receipt->unapplied_cents, 'created_at' => $receipt->created_at->toISOString(), ...$snapshot];
+        $refunded = $receipt->unapplied_cents > 0 ? (int) $receipt->refunds()->sum('amount_cents') : 0;
+
+        return ['id' => $receipt->id, 'receipt_number' => $receipt->receipt_number, 'receipt_date' => $receipt->receipt_date->toDateString(), 'amount_cents' => $receipt->amount_cents, 'applied_cents' => $receipt->applied_cents, 'unapplied_cents' => $receipt->unapplied_cents, 'refundable_cents' => $receipt->unapplied_cents - $refunded, 'created_at' => $receipt->created_at->toISOString(), ...$snapshot];
     }
 
     private function ensure(bool $condition, string $field, string $message): void

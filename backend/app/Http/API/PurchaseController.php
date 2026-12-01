@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePurchaseRequest;
 use App\Models\CashAccount;
 use App\Models\Company;
+use App\Models\Disbursement;
 use App\Models\ProductService;
 use App\Models\Purchase;
 use App\Models\PurchaseDraft;
@@ -13,6 +14,7 @@ use App\Models\PurchasePostdatedCheck;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
 use App\Models\TaxCode;
+use App\Services\AdjustPurchasePayable;
 use App\Services\PostPurchase;
 use App\Services\ReceivePurchasedItems;
 use App\Services\RecordSupplierPayment;
@@ -94,6 +96,31 @@ class PurchaseController extends Controller
         return response()->json(['data' => $posting->serialize($record)]);
     }
 
+    public function adjust(Request $request, string $purchase, AdjustPurchasePayable $adjustments, PostPurchase $posting): JsonResponse
+    {
+        $company = $request->attributes->get('company');
+        $today = CarbonImmutable::now($company->timezone)->toDateString();
+        $data = $request->validate([
+            'kind' => ['required', Rule::in(['credit', 'debit'])],
+            'amount' => ['required', 'numeric', 'gt:0', 'max:99999999.99', 'decimal:0,2'],
+            'reference' => ['required', 'string', 'max:120'],
+            'reason' => ['required', 'string', 'max:250'],
+            'adjusted_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.$today],
+        ]);
+        $record = $adjustments->handle($company, $this->purchase($request, $purchase), $data, $this->key($request));
+
+        return response()->json(['data' => $posting->serialize($record)]);
+    }
+
+    public function updateSupplier(Request $request, string $supplier): JsonResponse
+    {
+        $data = $request->validate(['name' => ['required', 'string', 'max:160'], 'terms_days' => ['required', 'integer', 'between:0,365']]);
+        $row = Supplier::query()->where('company_id', $request->attributes->get('company')->id)->where('is_active', true)->findOrFail($supplier);
+        $row->update($data);
+
+        return response()->json(['data' => $row->only(['id', 'name', 'code', 'terms_days'])]);
+    }
+
     public function expenses(Request $request): JsonResponse
     {
         $rows = DB::table('purchase_expense_movements as m')
@@ -135,10 +162,25 @@ class PurchaseController extends Controller
         $companyId = $request->attributes->get('company')->id;
         $incoming = DB::table('cash_account_movements')->where('company_id', $companyId)->selectRaw('cash_account_id, SUM(amount_cents) as amount')->groupBy('cash_account_id')->pluck('amount', 'cash_account_id');
         $outgoing = DB::table('purchase_cash_movements')->where('company_id', $companyId)->selectRaw('cash_account_id, SUM(amount_cents) as amount')->groupBy('cash_account_id')->pluck('amount', 'cash_account_id');
-        $accounts = CashAccount::query()->where('company_id', $companyId)->get(['id', 'name'])->map(fn ($a): array => ['id' => $a->id, 'name' => $a->name, 'received_cents' => (int) ($incoming[$a->id] ?? 0), 'paid_cents' => (int) ($outgoing[$a->id] ?? 0), 'net_cents' => (int) ($incoming[$a->id] ?? 0) - (int) ($outgoing[$a->id] ?? 0)]);
+        $disbursements = DB::table('disbursements')->where('company_id', $companyId)->where('status', 'posted')
+            ->selectRaw('cash_account_id, SUM(cash_out_cents) as amount')->groupBy('cash_account_id')->pluck('amount', 'cash_account_id');
+        $accounts = CashAccount::query()->where('company_id', $companyId)->get(['id', 'name'])->map(function ($account) use ($incoming, $outgoing, $disbursements): array {
+            $received = (int) ($incoming[$account->id] ?? 0);
+            $paid = (int) ($outgoing[$account->id] ?? 0) + (int) ($disbursements[$account->id] ?? 0);
+
+            return ['id' => $account->id, 'name' => $account->name, 'received_cents' => $received, 'paid_cents' => $paid, 'net_cents' => $received - $paid];
+        });
         $payments = DB::table('supplier_payments as s')->join('purchases as p', 'p.id', '=', 's.purchase_id')->join('cash_accounts as a', 'a.id', '=', 's.cash_account_id')->where('s.company_id', $companyId)->orderByDesc('s.created_at')->limit(25)->get(['s.id', 's.method', 's.reference', 's.payment_date', 's.amount_cents', 'a.name as account_name', 'p.purchase_number', 'p.id as purchase_id']);
 
-        return response()->json(['data' => ['accounts' => $accounts, 'payments' => $payments]]);
+        $otherPayments = Disbursement::query()->where('company_id', $companyId)->where('status', 'posted')
+            ->where('cash_out_cents', '>', 0)->latest()->limit(25)->get()->map(fn ($record): array => [
+                'id' => $record->id, 'disbursement_number' => $record->number,
+                'payment_date' => $record->payment_date, 'amount_cents' => (int) $record->cash_out_cents,
+                'method' => $record->snapshot['method'], 'reference' => $record->snapshot['reference'],
+                'account_name' => $record->snapshot['account_name'],
+            ]);
+
+        return response()->json(['data' => ['accounts' => $accounts, 'payments' => $payments, 'disbursements' => $otherPayments]]);
     }
 
     public function payment(Request $request, string $purchase, RecordSupplierPayment $service, PostPurchase $posting): JsonResponse

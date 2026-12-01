@@ -27,7 +27,7 @@ const ACTION_CARDS: ActionCardConfig[] = [
     borderClass: 'border-[#9b4d5a]',
     textColor: 'text-white',
     subtextColor: 'text-white/95',
-    route: '/purchases/payables',
+    route: '/payments/entry?purpose=supplier',
   },
   {
     id: 'pay-expense',
@@ -39,7 +39,7 @@ const ACTION_CARDS: ActionCardConfig[] = [
     borderClass: 'border-[#9b4d5a]',
     textColor: 'text-white',
     subtextColor: 'text-white/95',
-    route: '#pay-expense',
+    route: '/payments/entry?purpose=expense',
   },
   {
     id: 'other-payments',
@@ -51,7 +51,7 @@ const ACTION_CARDS: ActionCardConfig[] = [
     borderClass: 'border-[#9b4d5a]',
     textColor: 'text-white',
     subtextColor: 'text-white/95',
-    route: '#other-payments',
+    route: '/payments/entry',
   },
 ]
 

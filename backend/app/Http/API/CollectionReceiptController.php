@@ -35,9 +35,14 @@ class CollectionReceiptController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $rows = CollectionReceipt::query()->where('company_id', $request->attributes->get('company')->id)->latest()->paginate(25);
+        $rows = CollectionReceipt::query()->where('company_id', $request->attributes->get('company')->id)->withSum('refunds', 'amount_cents')->latest()->paginate(25);
 
-        return response()->json(['data' => $rows->getCollection()->map(fn ($r): array => ['id' => $r->id, 'receipt_number' => $r->receipt_number, 'receipt_date' => $r->receipt_date->toDateString(), 'customer_name' => $r->snapshot['customer']['name'], 'amount_cents' => $r->amount_cents, 'unapplied_cents' => $r->unapplied_cents]), 'meta' => ['page' => $rows->currentPage(), 'last_page' => $rows->lastPage(), 'total' => $rows->total()]]);
+        return response()->json(['data' => $rows->getCollection()->map(fn ($r): array => [
+            'id' => $r->id, 'receipt_number' => $r->receipt_number, 'receipt_date' => $r->receipt_date->toDateString(),
+            'customer_name' => $r->snapshot['customer']['name'], 'customer_key' => $r->customer_key,
+            'amount_cents' => $r->amount_cents, 'unapplied_cents' => $r->unapplied_cents,
+            'refundable_cents' => $r->unapplied_cents - (int) $r->refunds_sum_amount_cents,
+        ]), 'meta' => ['page' => $rows->currentPage(), 'last_page' => $rows->lastPage(), 'total' => $rows->total()]]);
     }
 
     public function show(Request $request, string $receipt, ReceiveCustomerPayment $service): JsonResponse

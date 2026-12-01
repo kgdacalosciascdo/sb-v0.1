@@ -1,4 +1,8 @@
 import { useRef, useState } from 'react'
+<<<<<<< HEAD
+import { PaymentDialog } from '../../collections/receive-payment/PaymentDialog'
+import { PurchaseAdjustmentForm } from './PurchaseAdjustmentForm'
+=======
 import {
   Building2,
   FileText,
@@ -7,6 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import { PurchaseDialog } from './PurchaseDialog'
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
 import {
   intendedUses,
   peso,
@@ -112,17 +117,20 @@ export function PurchaseDocument({
   preview = false,
   onClose,
   onReceived,
+  startAdjustment = false,
 }: {
   record: PurchaseRecord
   preview?: boolean
   onClose: () => void
   onReceived?: (record: PurchaseRecord) => void
+  startAdjustment?: boolean
 }) {
   const [updatedRecord, setUpdatedRecord] = useState<PurchaseRecord | null>(
     null,
   )
   const record = updatedRecord || initialRecord
   const [receiving, setReceiving] = useState(false)
+  const [adjusting, setAdjusting] = useState(startAdjustment)
   const [date, setDate] = useState(today)
   const [quantities, setQuantities] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
@@ -193,6 +201,22 @@ export function PurchaseDocument({
         if (!busy) onClose()
       }}
     >
+<<<<<<< HEAD
+      <article className="collection-receipt purchase-document">
+        <header>
+          <h3>{record.company.name}</h3>
+          <p>{preview ? 'PREVIEW — NOT SAVED' : 'PURCHASE RECORD'}</p>
+          <strong>{record.purchase_number}</strong>
+          {record.purchase_order_number && (
+            <p>Order {record.purchase_order_number}</p>
+          )}
+        </header>
+        <div className="collection-receipt-meta">
+          <div>
+            <small>Supplier</small>
+            <strong>{record.supplier.name}</strong>
+            <span>Invoice: {record.invoice_number}</span>
+=======
       {/* On-screen Desktop Window (hidden when printing) */}
       <div className="flex flex-col bg-white text-[#0c3761] select-none text-[12.5px] leading-relaxed print:hidden">
         {/* Title Bar */}
@@ -217,6 +241,7 @@ export function PurchaseDocument({
         <div className="bg-gradient-to-r from-white via-[#f3f9fe] to-[#cbe7f8] px-5 sm:px-6 py-4 border-b border-[#e1eff8] flex items-center gap-4">
           <div className="size-14 sm:size-16 rounded-xl bg-gradient-to-br from-[#e0f2fe] via-[#bae6fd] to-[#7dd3fc] border border-[#7dd3fc] shadow-sm flex items-center justify-center shrink-0">
             <Building2 className="size-8 sm:size-9 text-[#0288d1] drop-shadow-xs" />
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           </div>
           <div>
             <h3 className="text-[20px] sm:text-[22px] font-extrabold text-[#0c3761] tracking-tight leading-tight">
@@ -230,6 +255,241 @@ export function PurchaseDocument({
             </p>
           </div>
         </div>
+<<<<<<< HEAD
+        <p>
+          <strong>Receiving:</strong>{' '}
+          {receivingLabels[record.receiving_mode || 'all']}
+        </p>
+        <div className="purchase-document-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Received</th>
+                <th>Intended Use</th>
+                <th>Unit Cost</th>
+                <th>Discount</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {record.totals.lines.map((l, i) => (
+                <tr key={i}>
+                  <td>
+                    <strong>{l.name}</strong>
+                    <small>
+                      {l.code} · {l.unit}
+                    </small>
+                  </td>
+                  <td>{l.quantity}</td>
+                  <td>{l.received_quantity ?? l.quantity}</td>
+                  <td>{intendedUses[l.intended_use || 'sale']}</td>
+                  <td>{peso(centsValue(l.unit_cost))}</td>
+                  <td>{l.discount_percent}%</td>
+                  <td>{peso(l.net_cents)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <dl>
+          <div>
+            <dt>Total before discount</dt>
+            <dd>{peso(record.totals.gross_cents)}</dd>
+          </div>
+          <div>
+            <dt>Line discounts</dt>
+            <dd>{peso(record.totals.discount_cents)}</dd>
+          </div>
+          <div>
+            <dt>Subtotal</dt>
+            <dd>{peso(record.totals.subtotal_cents)}</dd>
+          </div>
+          <div>
+            <dt>Tax</dt>
+            <dd>{peso(record.totals.tax_cents)}</dd>
+          </div>
+          <div>
+            <dt>Total purchase</dt>
+            <dd>{peso(record.total_cents)}</dd>
+          </div>
+          {!!record.adjustment_cents && (
+            <div>
+              <dt>Net adjustments</dt>
+              <dd>{peso(record.adjustment_cents)}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Amount paid</dt>
+            <dd>{peso(record.paid_cents)}</dd>
+          </div>
+          <div>
+            <dt>Amount due</dt>
+            <dd>{peso(record.due_cents)}</dd>
+          </div>
+        </dl>
+        {record.payment.method && (
+          <p>
+            Initial payment: <strong>{record.payment.method}</strong>
+            {record.payment.reference ? ` · ${record.payment.reference}` : ''}
+            {record.payment.check_date
+              ? ` · Check date: ${record.payment.check_date}`
+              : ''}
+          </p>
+        )}
+        {!!record.payments.length && (
+          <>
+            <h4>Supplier payments</h4>
+            <div className="purchase-document-scroll purchase-payment-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Method / Reference</th>
+                    <th>Paid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {record.payments.map((p) => (
+                    <tr key={p.id}>
+                      <td>{p.payment_date}</td>
+                      <td>
+                        {p.method}
+                        <small>{p.reference}</small>
+                      </td>
+                      <td>{peso(p.amount_cents)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {(record.postdated_check || record.payment.pdc) && (
+          <p className="purchase-pdc-note">
+            Post-dated check:{' '}
+            {record.postdated_check?.check_number ||
+              record.payment.pdc?.check_number}{' '}
+            ·{' '}
+            {record.postdated_check?.check_date ||
+              record.payment.pdc?.check_date}{' '}
+            · {record.postdated_check?.status || 'Pending'}
+            {' · '}
+            {peso(
+              record.postdated_check?.amount_cents ??
+                cents(record.payment.pdc?.amount || '0'),
+            )}
+            {record.postdated_check?.status !== 'cleared' &&
+              ' — does not reduce the amount due until cleared.'}
+          </p>
+        )}
+        {!!record.adjustments?.length && (
+          <>
+            <h4>Supplier balance adjustments</h4>
+            <ul>
+              {record.adjustments.map((entry) => (
+                <li className="pe-order-line" key={entry.id}>
+                  <span>
+                    <strong>
+                      {entry.kind === 'credit' ? 'Credit' : 'Debit'} ·{' '}
+                      {entry.reference}
+                    </strong>{' '}
+                    · {entry.adjusted_on}
+                    <br />
+                    {entry.reason}
+                  </span>
+                  <span>
+                    {peso(
+                      entry.kind === 'credit'
+                        ? -entry.amount_cents
+                        : entry.amount_cents,
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {record.notes && (
+          <p className="collection-receipt-remarks">Notes: {record.notes}</p>
+        )}
+        {!!record.attachments.length && (
+          <div className="collection-receipt-files">
+            <h4>Attachment</h4>
+            {record.attachments.map((a) =>
+              preview ? (
+                <span key={a.index}>{a.name}</span>
+              ) : (
+                <a
+                  key={a.index}
+                  href={`${purchasesEndpoint}/${record.id}/attachments/${a.index}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {a.name}
+                </a>
+              ),
+            )}
+          </div>
+        )}
+        <footer>
+          {preview
+            ? 'Preview only. No transaction has been saved.'
+            : 'Saved purchase record. Supplier invoice and payment evidence are retained separately.'}
+        </footer>
+      </article>
+      {adjusting && (
+        <PurchaseAdjustmentForm
+          record={record}
+          onCancel={() => setAdjusting(false)}
+          onSaved={(updated) => {
+            setUpdatedRecord(updated)
+            setAdjusting(false)
+            onReceived?.(updated)
+          }}
+        />
+      )}
+      {receiving && (
+        <form
+          className="rp-customer-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void receive()
+          }}
+        >
+          <h3>Record Delivery</h3>
+          {error && <p role="alert">{error}</p>}
+          <fieldset disabled={busy || retrying} className="pe-line-form">
+            <label>
+              Receiving date
+              <input
+                type="date"
+                required
+                min={record.purchase_date}
+                max={today()}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            </label>
+            {outstanding.map((line) => (
+              <label key={line.id}>
+                {line.name} ({line.remaining} outstanding)
+                <input
+                  type="number"
+                  min="0"
+                  max={line.remaining}
+                  step="0.0001"
+                  value={quantities[line.id] || ''}
+                  onChange={(e) =>
+                    setQuantities({ ...quantities, [line.id]: e.target.value })
+                  }
+                />
+              </label>
+            ))}
+          </fieldset>
+          <div className="collection-dialog-actions">
+=======
 
         {/* Document Body */}
         <div className="p-5 sm:p-6 space-y-3.5">
@@ -481,6 +741,7 @@ export function PurchaseDocument({
         {/* Window Bottom Shelf with Close and Print buttons */}
         <div className="h-13 w-full border-t border-[#d8e3ed] bg-gradient-to-b from-[#f2f5f8] to-[#e4e9ef] px-5 py-2.5 flex items-center justify-end gap-2.5">
           {!preview && outstanding.length > 0 && !receiving && (
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
             <button
               type="button"
               className="px-4 py-1.5 rounded-[4px] border border-[#9fd0e2] bg-white hover:bg-slate-50 text-xs font-semibold text-[#0c3761] shadow-2xs transition cursor-pointer mr-auto"
@@ -491,7 +752,21 @@ export function PurchaseDocument({
             >
               Record Delivery
             </button>
+<<<<<<< HEAD
+            <button className="primary" disabled={busy}>
+              {busy ? 'Saving…' : retrying ? 'Retry Delivery' : 'Save Delivery'}
+            </button>
+          </div>
+        </form>
+      )}
+      <div className="collection-dialog-actions">
+        {!preview && !adjusting && !receiving && (
+          <button onClick={() => setAdjusting(true)}>Add Adjustment</button>
+        )}
+        {!preview && !adjusting && outstanding.length > 0 && !receiving && (
+=======
           )}
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           <button
             type="button"
             disabled={busy}

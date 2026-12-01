@@ -145,14 +145,12 @@ export function PurchasesPage() {
         )}
       </header>
 
-      {/* Row 1: Primary Action Cards (Cash Purchase, Credit Purchase, Pay Supplier) */}
+      {/* Row 1: Primary purchase actions */}
       <section
-        className="animate-purchases-row-1 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_minmax(0,1fr)]"
+        className="animate-purchases-row-1"
         aria-label="Purchases Primary Action Cards"
       >
-        <div className="min-w-0 xl:col-span-2">
-          <PurchasesActionCards />
-        </div>
+        <PurchasesActionCards />
       </section>
 
       {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}

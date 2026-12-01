@@ -12,27 +12,27 @@ interface ReportItem {
 const PURCHASE_REPORTS: ReportItem[] = [
   {
     id: 'purchases-summary',
-    title: 'Purchases Summary Report',
-    description: 'Breakdown of cash and credit purchase orders and bills',
-    href: '#purchases-summary-report',
+    title: 'Purchase History',
+    description: 'Review posted purchase invoices and payment status',
+    href: '/purchases/history',
   },
   {
     id: 'ap-aging',
-    title: 'Accounts Payable Aging',
-    description: 'Outstanding supplier balances by payment due bracket',
-    href: '#ap-aging-report',
+    title: 'Overdue Payables',
+    description: 'Review outstanding supplier balances past their due date',
+    href: '/purchases/payables?overdue=1',
   },
   {
     id: 'supplier-ledger',
-    title: 'Supplier Ledger & Statements',
-    description: 'Itemized purchase orders, invoices, and payments',
-    href: '#supplier-ledger',
+    title: 'Supplier Balances',
+    description: 'See outstanding balances and open a supplier’s purchase history',
+    href: '/purchases/suppliers',
   },
   {
     id: 'disbursement-summary',
-    title: 'Disbursement & Settlement Summary',
-    description: 'Disbursements and bank settlements by payment method',
-    href: '#disbursement-summary-report',
+    title: 'Supplier Payments',
+    description: 'Review payment activity and account outflows',
+    href: '/cash-accounts',
   },
 ]
 
@@ -115,7 +115,7 @@ export function PurchasesReportsCard() {
             {/* Footer link */}
             <div className="mt-2 text-right">
               <a
-                href="#all-purchase-reports"
+                href="/purchases/history"
                 className="text-[11px] font-medium text-[#0288d1] transition hover:underline"
               >
                 View all reports

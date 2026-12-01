@@ -37,6 +37,15 @@ interface Cash {
     account_name: string
     purchase_number: string
   }[]
+  disbursements?: {
+    id: string
+    method: string
+    reference: string
+    payment_date: string
+    amount_cents: number
+    account_name: string
+    disbursement_number: string
+  }[]
 }
 export function PurchaseSystemPanel({
   variant = 'summary',
@@ -220,7 +229,7 @@ export function PurchaseSystemPanel({
       {variant === 'cash' && cash && (
         <>
           <p className="purchase-live-note">
-            Collections received and supplier payments recorded, excluding
+            Collections received and disbursements recorded, excluding
             opening balances.
           </p>
           <div className="purchase-live-scroll">
@@ -252,18 +261,22 @@ export function PurchaseSystemPanel({
           <table>
             <thead>
               <tr>
-                <th>Date / Purchase</th>
+                <th>Date / Reference</th>
                 <th>Account / Method</th>
                 <th>Paid</th>
               </tr>
             </thead>
             <tbody>
-              {cash.payments.map((p) => (
+              {[...cash.payments.map((payment) => ({
+                ...payment, number: payment.purchase_number, href: '/purchases/history',
+              })), ...(cash.disbursements ?? []).map((payment) => ({
+                ...payment, number: payment.disbursement_number, href: '/payments/history?record=' + payment.id,
+              }))].sort((a, b) => b.payment_date.localeCompare(a.payment_date)).slice(0, 25).map((p) => (
                 <tr key={p.id}>
                   <td>
                     {p.payment_date}
-                    <Link className="block" to="/purchases/history">
-                      {p.purchase_number}
+                    <Link className="block" to={p.href}>
+                      {p.number}
                     </Link>
                   </td>
                   <td>
@@ -275,9 +288,9 @@ export function PurchaseSystemPanel({
                   <td>{peso(p.amount_cents)}</td>
                 </tr>
               ))}
-              {!cash.payments.length && (
+              {!cash.payments.length && !cash.disbursements?.length && (
                 <tr>
-                  <td colSpan={3}>No supplier payments yet.</td>
+                  <td colSpan={3}>No outgoing payments yet.</td>
                 </tr>
               )}
             </tbody>

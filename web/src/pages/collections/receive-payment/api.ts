@@ -55,6 +55,7 @@ export interface Receipt {
   amount_cents: number
   applied_cents: number
   unapplied_cents: number
+  refundable_cents?: number
   company: PaymentBootstrap['company']
   customer: PaymentCustomer
   tenders: (Omit<Tender, 'amount'> & {
@@ -70,8 +71,10 @@ export interface ReceiptRow {
   receipt_number: string
   receipt_date: string
   customer_name: string
+  customer_key?: string
   amount_cents: number
   unapplied_cents: number
+  refundable_cents?: number
 }
 export interface DraftRow {
   id: string

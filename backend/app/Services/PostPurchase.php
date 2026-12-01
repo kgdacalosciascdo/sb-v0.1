@@ -10,6 +10,7 @@ use App\Models\ProductService;
 use App\Models\Purchase;
 use App\Models\PurchaseDraft;
 use App\Models\PurchaseLine;
+use App\Models\PurchaseOrder;
 use App\Models\PurchasePostdatedCheck;
 use App\Models\Supplier;
 use App\Models\TaxCode;
@@ -69,6 +70,14 @@ class PostPurchase
             $invoiceKey = mb_strtoupper(trim($data['invoice_number']));
             $this->ensure(! Purchase::query()->where('company_id', $company->id)->where('supplier_id', $supplier->id)->where('invoice_key', $invoiceKey)->exists(), 'invoice_number', 'This supplier invoice has already been recorded.');
             $totals = $this->totals($company, $data['items']);
+            $order = null;
+            if (! empty($data['purchase_order_id'])) {
+                $order = PurchaseOrder::query()->where('company_id', $company->id)->find($data['purchase_order_id']);
+                $this->ensure($order && $order->supplier_id === $supplier->id, 'purchase_order_id', 'Choose a purchase order for this supplier.');
+                $this->ensure(! $order->purchase()->exists(), 'purchase_order_id', 'This order has already been converted to a purchase.');
+                $this->ensure($data['purchase_date'] >= $order->ordered_on, 'purchase_date', 'The purchase date cannot precede the order.');
+                $this->ensure($this->quantities($totals['lines']) === $this->quantities($order->snapshot['totals']['lines']), 'items', 'Invoice items and ordered quantities must match the purchase order.');
+            }
             $receivingMode = $data['receiving_mode'] ?? 'all';
             $received = [];
             $orderedTotal = 0;
@@ -109,6 +118,9 @@ class PostPurchase
                 }
             }
             PayableOpenItem::query()->create(['company_id' => $company->id, 'supplier_id' => $supplier->id, 'purchase_id' => $purchase->id, 'due_date' => $due > 0 ? $data['due_date'] : $data['purchase_date'], 'original_cents' => $total, 'outstanding_cents' => $total, 'status' => 'open']);
+            if ($order) {
+                $purchase->update(['purchase_order_id' => $order->id, 'snapshot' => [...$purchase->snapshot, 'purchase_order_number' => $order->number]]);
+            }
             if ($paid > 0) {
                 app(RecordSupplierPayment::class)->handle($company, $purchase, ['method' => $data['payment_method'] ?? '', 'cash_account_id' => $data['cash_account_id'] ?? '', 'reference' => $data['reference'] ?? '', 'payment_date' => $data['purchase_date'], 'amount' => $data['amount_paid']], $key);
             }
@@ -126,6 +138,8 @@ class PostPurchase
     {
         $snapshot = $purchase->snapshot;
         if ($includeReceiving) {
+            $snapshot['adjustments'] = DB::table('purchase_adjustments')->where('purchase_id', $purchase->id)
+                ->orderBy('adjusted_on')->orderBy('id')->get(['id', 'kind', 'reference', 'reason', 'adjusted_on', 'amount_cents']);
             $lines = PurchaseLine::query()->where('purchase_id', $purchase->id)->orderBy('line_number')->get();
             $anyReceived = false;
             $anyOutstanding = false;
@@ -143,7 +157,7 @@ class PostPurchase
         $outstanding = PayableOpenItem::query()->where('purchase_id', $purchase->id)->value('outstanding_cents') ?? $purchase->due_cents;
         $check = PurchasePostdatedCheck::query()->where('purchase_id', $purchase->id)->first();
 
-        return ['id' => $purchase->id, 'purchase_number' => $purchase->purchase_number, 'purchase_date' => $purchase->purchase_date->toDateString(), 'invoice_number' => $purchase->supplier_invoice_number, 'due_date' => $purchase->due_date?->toDateString(), 'total_cents' => $purchase->total_cents, 'paid_cents' => $purchase->total_cents - (int) $outstanding, 'due_cents' => (int) $outstanding, 'payments' => $purchase->exists ? DB::table('supplier_payments')->where('purchase_id', $purchase->id)->get(['id', 'method', 'reference', 'payment_date', 'amount_cents']) : [], 'postdated_check' => $check ? ['id' => $check->id, 'check_date' => $check->check_date->toDateString(), 'check_number' => $check->check_number, 'amount_cents' => $check->amount_cents, 'status' => $check->status] : null, ...$snapshot];
+        return ['id' => $purchase->id, 'purchase_number' => $purchase->purchase_number, 'purchase_date' => $purchase->purchase_date->toDateString(), 'invoice_number' => $purchase->supplier_invoice_number, 'due_date' => $purchase->due_date?->toDateString(), 'total_cents' => $purchase->total_cents, 'adjustment_cents' => (int) $purchase->adjustment_cents, 'paid_cents' => $purchase->total_cents + (int) $purchase->adjustment_cents - (int) $outstanding, 'due_cents' => (int) $outstanding, 'payments' => $purchase->exists ? DB::table('supplier_payments')->where('purchase_id', $purchase->id)->get(['id', 'method', 'reference', 'payment_date', 'amount_cents']) : [], 'postdated_check' => $check ? ['id' => $check->id, 'check_date' => $check->check_date->toDateString(), 'check_number' => $check->check_number, 'amount_cents' => $check->amount_cents, 'status' => $check->status] : null, ...$snapshot];
     }
 
     private function ensure(bool $condition, string $field, string $message): void
@@ -151,5 +165,17 @@ class PostPurchase
         if (! $condition) {
             throw ValidationException::withMessages([$field => $message]);
         }
+    }
+
+    private function quantities(array $lines): array
+    {
+        $result = [];
+        foreach ($lines as $line) {
+            $id = $line['product_id'];
+            $result[$id] = ($result[$id] ?? 0) + Money::quantity($line['quantity']);
+        }
+        ksort($result);
+
+        return $result;
     }
 }

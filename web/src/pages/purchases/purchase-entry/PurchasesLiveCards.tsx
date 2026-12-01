@@ -170,6 +170,24 @@ export function PurchasesLiveOverviewCard() {
 export function PurchasesLiveAttentionCard() {
   const { data, error, loading } = usePurchaseOverview()
   const items = [
+<<<<<<< HEAD
+    {
+      label: 'Payables due today',
+      count: data?.due_today_count || 0,
+      to: '/purchases/payables?due=today',
+    },
+    {
+      label: 'Overdue supplier balances',
+      count: data?.overdue_count || 0,
+      to: '/purchases/payables?overdue=1',
+    },
+    {
+      label: 'Due in the next 7 days',
+      count: data?.due_soon_count || 0,
+      to: '/purchases/payables?due=soon',
+    },
+=======
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
     {
       id: 'payables-due-today',
       label: 'Payables due today',
@@ -192,7 +210,11 @@ export function PurchasesLiveAttentionCard() {
       id: 'pending-checks',
       label: 'Pending post-dated checks',
       count: data?.pending_check_count || 0,
+<<<<<<< HEAD
+      to: '/purchases/payables',
+=======
       urgent: false,
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
     },
   ]
 
@@ -220,6 +242,13 @@ export function PurchasesLiveAttentionCard() {
       ) : (
         !error &&
         data && (
+<<<<<<< HEAD
+          <div className="space-y-3">
+            {items.map((i) => (
+              <Link key={i.label} to={i.to} className="flex items-center gap-3">
+                <span
+                  className={`grid size-6 shrink-0 place-items-center rounded-full font-bold ${i.count ? 'bg-orange-100 text-orange-800' : 'bg-slate-100 text-slate-600'}`}
+=======
           <div>
             <div className="space-y-1.5">
               {items.map((i) => (
@@ -227,6 +256,7 @@ export function PurchasesLiveAttentionCard() {
                   key={i.id}
                   to="/purchases/payables"
                   className="group flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import cashPurchaseImg from '../../../assets/icons/cash-purchase.png'
-import creditPurchaseImg from '../../../assets/icons/credit-purchase.png'
+import orderImg from '../../../assets/icons/purchase-order.png'
+import suppliersImg from '../../../assets/icons/simplebiz-purchases-truck-transparent.webp'
 import paySupplierImg from '../../../assets/icons/pay-supplier.png'
 
 interface ActionCardConfig {
@@ -19,9 +20,9 @@ interface ActionCardConfig {
 const ACTION_CARDS: ActionCardConfig[] = [
   {
     id: 'cash-purchase',
-    title: 'Cash Purchase',
-    description: 'Record purchase paid in cash.',
-    buttonText: 'New Cash Purchase',
+    title: 'Purchase Entry',
+    description: 'Record a new purchase.',
+    buttonText: 'New Purchase',
     icon: cashPurchaseImg,
     bgClass: 'bg-[#fde599]',
     borderClass: 'border-[#f59e0b]',
@@ -30,16 +31,28 @@ const ACTION_CARDS: ActionCardConfig[] = [
     route: '/purchases/entry?payment=full',
   },
   {
-    id: 'credit-purchase',
-    title: 'Credit Purchase',
-    description: 'Record purchase bought in credit.',
-    buttonText: 'New Credit Purchase',
-    icon: creditPurchaseImg,
+    id: 'purchase-order',
+    title: 'Purchase Order',
+    description: 'Order goods from suppliers.',
+    buttonText: 'New Order',
+    icon: orderImg,
     bgClass: 'bg-[#fde599]',
     borderClass: 'border-[#f59e0b]',
     textColor: 'text-slate-900',
     subtextColor: 'text-slate-700',
-    route: '/purchases/entry?payment=later',
+    route: '/purchases/orders?new=1',
+  },
+  {
+    id: 'suppliers',
+    title: 'Suppliers',
+    description: 'Manage supplier records.',
+    buttonText: 'Manage Supplier',
+    icon: suppliersImg,
+    bgClass: 'bg-[#fde599]',
+    borderClass: 'border-[#f59e0b]',
+    textColor: 'text-slate-900',
+    subtextColor: 'text-slate-700',
+    route: '/purchases/suppliers',
   },
   {
     id: 'pay-supplier',
@@ -47,11 +60,11 @@ const ACTION_CARDS: ActionCardConfig[] = [
     description: 'Pay outstanding supplier balances.',
     buttonText: 'Pay Supplier',
     icon: paySupplierImg,
-    bgClass: 'bg-[#fde599]',
-    borderClass: 'border-[#f59e0b]',
-    textColor: 'text-slate-900',
-    subtextColor: 'text-slate-700',
-    route: '/purchases/payables',
+    bgClass: 'bg-[#a85f71]',
+    borderClass: 'border-[#8c4b5a]',
+    textColor: 'text-white',
+    subtextColor: 'text-white',
+    route: '/payments/entry?purpose=supplier',
   },
 ]
 
@@ -59,7 +72,7 @@ export function PurchasesActionCards() {
   const navigate = useNavigate()
 
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {ACTION_CARDS.map((card) => (
         <div
           key={card.id}

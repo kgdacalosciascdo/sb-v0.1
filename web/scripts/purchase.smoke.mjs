@@ -63,6 +63,7 @@ const bootstrap = {
 }
 let record = null
 let draft = null
+let order = null
 let posts = 0
 let failNext = true
 let retryKey = ''
@@ -91,6 +92,37 @@ await context.route('**/api/v1/demo/purchases**', async (route) => {
     if (bootstrapGate) await bootstrapGate
     return send(bootstrap)
   }
+  if (path === 'orders' && req.method() === 'POST') {
+    const body = req.postDataJSON()
+    assert.equal(body.supplier_id, supplier.id)
+    assert.equal(body.items[0].product_id, products[0].id)
+    assert.match(req.headers()['idempotency-key'], /^[0-9a-f-]{36}$/)
+    order = {
+      ...body,
+      id: id(92),
+      number: 'PO-000001',
+      purchase: null,
+      snapshot: {
+        supplier,
+        notes: body.notes,
+        totals: {
+          total_cents: 952000,
+          lines: [
+            {
+              ...body.items[0],
+              name: products[0].name,
+              unit: products[0].unit,
+              net_cents: 850000,
+            },
+          ],
+        },
+      },
+    }
+    return send(order, 201)
+  }
+  if (path === 'orders')
+    return send(order ? [order] : [], 200, { last_page: 1 })
+  if (path === `orders/${id(92)}`) return send(order)
   if (path === 'suppliers' && req.method() === 'POST') {
     const added = { ...req.postDataJSON(), id: id(3), code: 'SUP-002' }
     bootstrap.suppliers.push(added)
@@ -274,12 +306,31 @@ await context.route('**/api/v1/demo/purchases**', async (route) => {
     record.totals.lines[0].received_quantity = '1'
     return send(record)
   }
+  if (path === `${id(99)}/adjustments`) {
+    const body = req.postDataJSON()
+    assert.equal(body.kind, 'credit')
+    assert.equal(body.amount, '100')
+    assert.match(req.headers()['idempotency-key'], /^[0-9a-f-]{36}$/)
+    record.adjustment_cents = -10000
+    record.due_cents -= 10000
+    record.adjustments = [
+      {
+        id: id(93),
+        kind: 'credit',
+        reference: body.reference,
+        reason: body.reason,
+        adjusted_on: body.adjusted_on,
+        amount_cents: 10000,
+      },
+    ]
+    return send(record)
+  }
   if (path === `${id(99)}/payments`) {
     const body = req.postDataJSON()
-    assert.equal(body.amount, '9544.00')
+    assert.equal(body.amount, '9444.00')
     record = {
       ...record,
-      paid_cents: 1954400,
+      paid_cents: 1944400,
       due_cents: 0,
       payments: [
         ...record.payments,
@@ -288,7 +339,7 @@ await context.route('**/api/v1/demo/purchases**', async (route) => {
           method: body.method,
           reference: body.reference,
           payment_date: body.payment_date,
-          amount_cents: 954400,
+          amount_cents: 944400,
         },
       ],
     }
@@ -327,10 +378,18 @@ try {
         const frame = await dialog.boundingBox()
         const field = await itemField.boundingBox()
         assert.ok(field.x - frame.x >= 16, 'Fields need a left gutter')
-        assert.ok(frame.x + frame.width - field.x - field.width >= 16, 'Fields need a right gutter')
+        assert.ok(
+          frame.x + frame.width - field.x - field.width >= 16,
+          'Fields need a right gutter',
+        )
         assert.ok(field.height >= 42, 'Item controls need a readable height')
-        assert.ok(frame.x >= 0 && frame.x + frame.width <= viewport.width, 'Dialog must fit the viewport')
-        await page.screenshot({ path: join(output, `line-item-${viewport.width}.png`) })
+        assert.ok(
+          frame.x >= 0 && frame.x + frame.width <= viewport.width,
+          'Dialog must fit the viewport',
+        )
+        await page.screenshot({
+          path: join(output, `line-item-${viewport.width}.png`),
+        })
       }
       await page.setViewportSize(desktopViewport)
     }
@@ -430,7 +489,9 @@ try {
   await page
     .getByRole('button', { name: 'Record Delivery', exact: true })
     .click()
-  await page.getByRole('heading', { name: 'Record Delivery' }).scrollIntoViewIfNeeded()
+  await page
+    .getByRole('heading', { name: 'Record Delivery' })
+    .scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(output, 'delivery-mobile.png') })
   await page
     .getByLabel('Printer - LaserJet Pro (1 outstanding)', { exact: true })
@@ -532,15 +593,31 @@ try {
     .first()
     .waitFor()
   await page.goto(`${url}/purchases/history`)
-  await page.getByRole('button', { name: 'Details / Receipt', exact: true }).waitFor()
+  await page
+    .getByRole('button', { name: 'Details / Receipt', exact: true })
+    .waitFor()
   assert.ok(
-    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
     'Purchase history must keep its horizontal scrolling inside the table on mobile',
   )
   await page
     .getByRole('button', { name: 'Details / Receipt', exact: true })
     .click()
   assert.match(await page.getByRole('dialog').innerText(), /PUR-000001/)
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).click()
+  await page.goto(`${url}/purchases/history?adjustments=1`)
+  await page
+    .getByRole('button', { name: 'Details / Receipt', exact: true })
+    .click()
+  await page.getByLabel('Adjustment amount').fill('100')
+  await page.getByLabel('Reference', { exact: true }).fill('CN-TEST')
+  await page.getByLabel('Reason', { exact: true }).fill('Supplier credit note')
+  await page
+    .getByRole('button', { name: 'Save Adjustment', exact: true })
+    .click()
+  await page.getByText('Credit · CN-TEST').waitFor()
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click()
   await page.getByRole('button', { name: 'Pay Supplier', exact: true }).click()
   await page.getByLabel('Supplier payment reference').waitFor()
@@ -556,6 +633,30 @@ try {
   assert.equal(record.due_cents, 0)
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click()
   await page.setViewportSize({ width: 1536, height: 980 })
+  await page.goto(`${url}/purchases`)
+  await page.getByRole('button', { name: 'New Order', exact: true }).click()
+  await page.getByLabel('Supplier', { exact: true }).selectOption(supplier.id)
+  await page.getByRole('button', { name: 'Add Item', exact: false }).click()
+  await page
+    .getByRole('dialog')
+    .getByLabel('Item ID')
+    .selectOption(products[0].id)
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Add Item', exact: true })
+    .click()
+  await page.getByRole('button', { name: 'Save Order', exact: true }).click()
+  await page.getByRole('link', { name: 'Record Purchase from Order' }).click()
+  await page.getByText('From purchase order').waitFor()
+  assert.equal(
+    await page.getByLabel('Supplier', { exact: true }).inputValue(),
+    supplier.id,
+  )
+  assert.equal(
+    await page.getByLabel('Purchase payment status').inputValue(),
+    'later',
+  )
+  await page.getByRole('cell', { name: /Printer - LaserJet Pro/ }).waitFor()
   for (const [path, heading] of [
     ['dashboard', 'Purchases & Supplier Balances'],
     ['inventory', 'Stock Received from Purchases'],
@@ -584,6 +685,8 @@ try {
     JSON.stringify({
       result: 'passed',
       checks: [
+        'purchase order creation and purchase-entry prefill',
+        'supplier credit adjustment and settlement',
         'line item dialogs, intended use, and receiving columns',
         'later delivery against a saved purchase',
         'reference totals',

@@ -92,6 +92,9 @@ export function PaymentReceipt({
             <dt>Unapplied customer credit</dt>
             <dd>{peso(receipt.unapplied_cents)}</dd>
           </div>
+          {receipt.refundable_cents !== undefined && receipt.refundable_cents !== receipt.unapplied_cents && (
+            <div><dt>Remaining refundable credit</dt><dd>{peso(receipt.refundable_cents)}</dd></div>
+          )}
         </dl>
         {receipt.remarks && (
           <p className="collection-receipt-remarks">

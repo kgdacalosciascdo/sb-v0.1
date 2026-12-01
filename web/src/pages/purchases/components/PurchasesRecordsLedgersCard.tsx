@@ -25,7 +25,7 @@ const PURCHASE_LEDGERS: LedgerItem[] = [
     id: 'purchase-orders',
     label: 'Purchase Orders',
     icon: cartonImg,
-    href: '#purchase-orders',
+    href: '/purchases/orders',
   },
   {
     id: 'supplier-ledgers',
@@ -61,7 +61,7 @@ const PURCHASE_LEDGERS: LedgerItem[] = [
     id: 'debit-memos',
     label: 'Debit Memos',
     icon: walletImg,
-    href: '#debit-memos',
+    href: '/purchases/history?adjustments=1',
   },
 ]
 

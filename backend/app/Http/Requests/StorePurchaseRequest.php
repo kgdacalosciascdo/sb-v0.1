@@ -19,6 +19,7 @@ class StorePurchaseRequest extends FormRequest
 
         return [
             'draft_id' => ['nullable', 'uuid'],
+            'purchase_order_id' => ['sometimes', 'nullable', 'uuid'],
             'supplier_id' => [$draft ? 'nullable' : 'required', 'uuid'],
             'purchase_date' => ['required', 'date_format:Y-m-d'],
             'invoice_number' => [$draft ? 'nullable' : 'required', 'string', 'max:120', 'regex:/\S/u'],

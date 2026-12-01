@@ -19,6 +19,7 @@ export function SuppliersPage() {
     () => new URLSearchParams(location.search).get('add') === '1',
   )
   const [name, setName] = useState('')
+  const [editing, setEditing] = useState<Supplier>()
   const [terms, setTerms] = useState('30')
   const [busy, setBusy] = useState(false)
   const [search, setSearch] = useState('')
@@ -46,12 +47,24 @@ export function SuppliersPage() {
     setBusy(true)
     setError('')
     try {
-      const result = await purchaseRequest<{ data: Supplier }>('suppliers', {
-        method: 'POST',
-        body: JSON.stringify({ name, terms_days: Number(terms) }),
-      })
+      const result = await purchaseRequest<{ data: Supplier }>(
+        editing ? `suppliers/${editing.id}` : 'suppliers',
+        {
+          method: editing ? 'PATCH' : 'POST',
+          body: JSON.stringify({ name, terms_days: Number(terms) }),
+        },
+      )
       setData((d) =>
-        d ? { ...d, suppliers: [...d.suppliers, result.data] } : d,
+        d
+          ? {
+              ...d,
+              suppliers: editing
+                ? d.suppliers.map((item) =>
+                    item.id === editing.id ? result.data : item,
+                  )
+                : [...d.suppliers, result.data],
+            }
+          : d,
       )
       setModal(false)
       setName('')
@@ -62,6 +75,32 @@ export function SuppliersPage() {
     }
   }
   return (
+<<<<<<< HEAD
+    <div className="purchase-register">
+      <h1>Suppliers</h1>
+      <p className="purchase-live-note">
+        Manage purchasing contacts, payment terms, and outstanding balances.
+      </p>
+      <div className="purchase-register-toolbar">
+        <Link to="/purchases">← Purchases &amp; Suppliers</Link>
+        <input
+          aria-label="Search suppliers"
+          placeholder="Search suppliers…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <button
+          onClick={() => {
+            setEditing(undefined)
+            setError('')
+            setName('')
+            setTerms('30')
+            setModal(true)
+          }}
+        >
+          + Add Supplier
+        </button>
+=======
     <div className="space-y-4 pb-12 animate-in fade-in duration-200 text-[#0c3761] text-[13px] leading-relaxed">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-1.5 text-xs text-slate-500 font-medium" aria-label="Breadcrumb">
@@ -107,6 +146,7 @@ export function SuppliersPage() {
         <span className="text-xs font-semibold text-[#0c3761]">
           {data ? `${data.suppliers.length} supplier${data.suppliers.length === 1 ? '' : 's'}` : 'Loading…'}
         </span>
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
       </div>
 
       {error && (
@@ -151,11 +191,27 @@ export function SuppliersPage() {
                           ?.outstanding_cents || 0,
                       )}
                     </td>
+<<<<<<< HEAD
+                    <td>
+                      <button
+                        onClick={() => {
+                          setEditing(s)
+                          setError('')
+                          setName(s.name)
+                          setTerms(String(s.terms_days))
+                          setModal(true)
+                        }}
+                      >
+                        Edit
+                      </button>
+                      <Link to={`/purchases/history?supplier=${s.id}`}>
+=======
                     <td className="py-3 px-4 text-center">
                       <Link
                         to={`/purchases/history?supplier=${s.id}`}
                         className="px-3 py-1.5 rounded-md border border-[#9fd0e2] bg-white hover:bg-slate-50 text-[#0c3761] font-semibold text-xs shadow-2xs transition inline-block"
                       >
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
                         Purchase History
                       </Link>
                     </td>
@@ -180,10 +236,16 @@ export function SuppliersPage() {
         </div>
       </section>
       {modal && (
+<<<<<<< HEAD
+        <PaymentDialog
+          className="purchase-dialog"
+          title={editing ? 'Edit Supplier' : 'Add Supplier'}
+=======
         <PurchaseDialog
           className="w-[min(380px,calc(100vw-24px))] bg-[#e0f6fd] border-2 border-[#64a1bf] rounded-xl shadow-2xl"
           title="Add Supplier"
           hideHeader
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           onClose={() => !busy && setModal(false)}
         >
           <form
@@ -234,6 +296,13 @@ export function SuppliersPage() {
                 onChange={(e) => setTerms(e.target.value)}
                 className="w-full rounded-lg border border-[#8ec7df] bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:border-[#087ae6] focus:outline-none focus:ring-1 focus:ring-[#087ae6]"
               />
+<<<<<<< HEAD
+            </label>
+            {error && <p role="alert">{error}</p>}
+            <button className="primary" disabled={busy}>
+              {editing ? 'Save Supplier' : 'Add Supplier'}
+            </button>
+=======
             </div>
             {error && <p role="alert" className="text-xs text-rose-600 font-semibold">{error}</p>}
             <div className="flex items-center justify-end gap-3 pt-4">
@@ -252,6 +321,7 @@ export function SuppliersPage() {
                 + Add Supplier
               </button>
             </div>
+>>>>>>> 4dcf06b683f6bbd776fe02801225d17197f68a55
           </form>
         </PurchaseDialog>
       )}

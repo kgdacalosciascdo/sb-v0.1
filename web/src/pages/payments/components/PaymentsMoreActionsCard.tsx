@@ -1,4 +1,5 @@
-import { ChevronDown, GripVertical, Lock, FileText, Undo2, Users, ArrowDownToLine, Layers } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ChevronDown, GripVertical, FileText, Undo2, Users, ArrowDownToLine, Layers } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
 
 export function PaymentsMoreActionsCard() {
@@ -52,60 +53,57 @@ export function PaymentsMoreActionsCard() {
         >
           <div className="card-collapse-inner">
             <div className="mt-3 flex flex-col gap-2">
-              {/* 1. Check Management */}
-              <a
-                href="#check-management"
-                className="group flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
+              {/* 1. Check Register */}
+              <Link
+                to="/payments/history?method=Check"
+                className="group flex items-center justify-between rounded-lg border border-slate-200 bg-sky-50 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <FileText className="size-4 text-slate-400 shrink-0" />
-                  <span className="truncate">Check Management</span>
+                  <span className="truncate">Check Register</span>
                 </div>
-                <Lock className="size-3.5 text-slate-400 shrink-0" />
-              </a>
+              </Link>
 
               {/* 2. Customer Refund */}
-              <a
-                href="#customer-refund"
-                className="group flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
+              <Link
+                to="/payments/entry?purpose=customer_refund"
+                className="group flex items-center justify-between rounded-lg border border-slate-200 bg-sky-50 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Undo2 className="size-4 text-slate-400 shrink-0" />
                   <span className="truncate">Customer Refund</span>
                 </div>
-                <Lock className="size-3.5 text-slate-400 shrink-0" />
-              </a>
+              </Link>
 
               {/* 3. Employee Cash Advance */}
-              <a
-                href="#employee-cash-advance"
-                className="group flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
+              <Link
+                to="/payments/entry?purpose=employee_advance"
+                className="group flex items-center justify-between rounded-lg border border-slate-200 bg-sky-50 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-100"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Users className="size-4 text-slate-400 shrink-0" />
                   <span className="truncate">Employee Cash Advance</span>
                 </div>
-                <Lock className="size-3.5 text-slate-400 shrink-0" />
-              </a>
+              </Link>
 
               {/* 4. Owner Withdrawal */}
-              <a
-                href="#owner-withdrawal"
+              <Link
+                to="/payments/entry?purpose=owner_withdrawal"
                 className="group flex items-center gap-2.5 rounded-lg border border-sky-200 bg-sky-100/75 px-3 py-2 text-xs font-semibold text-sky-950 shadow-2xs transition hover:bg-sky-200 hover:border-sky-300 active:scale-[0.99]"
               >
                 <ArrowDownToLine className="size-4 text-sky-700 shrink-0" />
                 <span className="truncate">Owner Withdrawal</span>
-              </a>
+              </Link>
             </div>
 
             {/* Footer link */}
             <div className="mt-2 text-right">
-              <a
-                href="#all-payment-actions"
+              <Link
+                to="/payments/entry"
                 className="text-[11px] font-medium text-[#0288d1] transition hover:underline"
               >
                 View all
-              </a>
+              </Link>
             </div>
           </div>
         </div>

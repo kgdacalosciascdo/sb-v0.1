@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ChevronDown, GripVertical, FileSpreadsheet, ChevronRight } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
 import { ReportsIcon } from '../../../components/common/ReportsIcon'
@@ -14,25 +15,25 @@ const PAYMENT_REPORTS: ReportItem[] = [
     id: 'disbursements-summary',
     title: 'Disbursements Summary Report',
     description: 'Breakdown of supplier, expense, and other disbursements',
-    href: '#disbursements-summary-report',
+    href: '/payments/history',
   },
   {
     id: 'check-register',
     title: 'Check Register & Issuance Report',
     description: 'Issued, cleared, stale, and voided bank checks',
-    href: '#check-register-report',
+    href: '/payments/history?method=Check',
   },
   {
     id: 'supplier-settlement',
     title: 'Supplier Settlement Report',
     description: 'Vouchers, invoices paid, and payment reference numbers',
-    href: '#supplier-settlement-report',
+    href: '/purchases/payables',
   },
   {
     id: 'outflow-summary',
     title: 'Cash & Bank Outflow Summary',
     description: 'Total funds disbursed across all cash accounts',
-    href: '#outflow-summary-report',
+    href: '/cash-accounts',
   },
 ]
 
@@ -88,9 +89,9 @@ export function PaymentsReportsCard() {
           <div className="card-collapse-inner">
             <div className="mt-2.5 flex flex-col gap-1.5">
               {PAYMENT_REPORTS.map((report) => (
-                <a
+                <Link
                   key={report.id}
-                  href={report.href}
+                  to={report.href}
                   className="group flex items-center justify-between rounded-lg border border-slate-100 p-2 transition hover:border-sky-200 hover:bg-sky-50/50"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -108,18 +109,18 @@ export function PaymentsReportsCard() {
                   </div>
 
                   <ChevronRight className="size-3.5 shrink-0 text-slate-400 group-hover:text-[#0288d1] group-hover:translate-x-0.5 transition" />
-                </a>
+                </Link>
               ))}
             </div>
 
             {/* Footer link */}
             <div className="mt-2 text-right">
-              <a
-                href="#all-payment-reports"
+              <Link
+                to="/payments/history"
                 className="text-[11px] font-medium text-[#0288d1] transition hover:underline"
               >
                 View all reports
-              </a>
+              </Link>
             </div>
           </div>
         </div>
