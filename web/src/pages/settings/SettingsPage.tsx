@@ -93,13 +93,8 @@ export function SettingsPage() {
   const showRecentChanges = useMediaQuery('(min-width: 48rem) and (min-height: 46.5rem)')
 
   return (
-<<<<<<< HEAD
     <div className="workspace-landing workspace-settings">
       <header className="workspace-heading animate-settings-header flex items-center gap-3 pt-0.5">
-=======
-    <div className="w-full space-y-5 pb-6">
-      <header className="animate-settings-header flex items-center gap-3 pt-0.5">
->>>>>>> fa417e03290383a8f7904934acbb1779e9c6c568
         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 sm:size-12">
           <Settings aria-hidden="true" className="size-6 sm:size-7" strokeWidth={2} />
         </div>

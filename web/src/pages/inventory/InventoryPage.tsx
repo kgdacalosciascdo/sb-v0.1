@@ -111,11 +111,7 @@ export function InventoryPage() {
   const row3Cards = cardOrder.slice(3, 6)
 
   return (
-<<<<<<< HEAD
     <div className="workspace-landing">
-=======
-    <div className="w-full space-y-5 pb-6">
->>>>>>> fa417e03290383a8f7904934acbb1779e9c6c568
       {/* Page Header */}
       <header className="workspace-heading animate-inventory-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
@@ -128,13 +124,8 @@ export function InventoryPage() {
             />
           </div>
           <div>
-<<<<<<< HEAD
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-              Inventory
-=======
             <h1 className="sb-page-title text-slate-900">
               Inventory Management
->>>>>>> fa417e03290383a8f7904934acbb1779e9c6c568
             </h1>
             <p className="text-xs text-slate-600 sm:text-[13px]">
               Know what's in stock, track movements, and keep quantities accurate.

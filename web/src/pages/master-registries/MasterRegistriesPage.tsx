@@ -129,13 +129,8 @@ export function MasterRegistriesPage() {
   const showQuickActions = useMediaQuery('(min-width: 48rem) and (min-height: 46.5rem)')
 
   return (
-<<<<<<< HEAD
     <div className="workspace-landing workspace-master-registries">
       <header className="workspace-heading animate-master-registries-header flex items-center gap-3 pt-0.5">
-=======
-    <div className="w-full space-y-5 pb-6">
-      <header className="animate-master-registries-header flex items-center gap-3 pt-0.5">
->>>>>>> fa417e03290383a8f7904934acbb1779e9c6c568
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-600 sm:size-12">
           <LayoutGrid aria-hidden="true" className="size-6 sm:size-7" />
         </span>
