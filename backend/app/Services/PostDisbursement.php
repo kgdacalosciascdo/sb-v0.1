@@ -28,6 +28,7 @@ class PostDisbursement
         'supplier_advance' => ['supplier'],
         'employee_advance' => ['employee'],
         'employee_loan' => ['employee'],
+        'employee_benefit' => ['employee'],
         'deposit' => ['supplier', 'external'],
         'loan_repayment' => ['lender'],
         'card_payment' => ['lender'],
@@ -58,7 +59,7 @@ class PostDisbursement
 
     public function payees(Company $company): array
     {
-        $registered = DisbursementPayee::query()->where('company_id', $company->id)->get()
+        $registered = DisbursementPayee::query()->where('company_id', $company->id)->where('is_active', true)->get()
             ->map(fn ($payee) => ['key' => 'payee:'.$payee->id, 'name' => $payee->name, 'code' => $payee->code, 'kind' => $payee->kind]);
         $suppliers = Supplier::query()->where('company_id', $company->id)->where('is_active', true)->get()
             ->map(fn ($supplier) => ['key' => 'supplier:'.$supplier->id, 'name' => $supplier->name, 'code' => $supplier->code, 'kind' => 'supplier']);

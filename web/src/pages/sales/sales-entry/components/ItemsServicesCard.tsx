@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { purchaseRequest, type PurchaseBootstrap } from '../../../purchases/purchase-entry/api'
 import { createPortal } from 'react-dom'
 import {
   Plus,
@@ -45,7 +46,28 @@ export function ItemsServicesCard({
   const [scannedCode, setScannedCode] = useState('')
   const [scanMessage, setScanMessage] = useState<string | null>(null)
 
-  const filteredCatalog = CATALOG_PRODUCTS.filter(
+  const [registeredProducts, setRegisteredProducts] = useState<typeof CATALOG_PRODUCTS>([])
+  const [catalogError, setCatalogError] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    purchaseRequest<{ data: PurchaseBootstrap }>('bootstrap').then(({ data }) => {
+      if (!active) return
+      setRegisteredProducts(data.products.map((product) => ({
+        code: product.code,
+        name: product.name,
+        unit: product.unit,
+        unitPrice: Number(product.price),
+        taxType: data.taxes.some((tax) => tax.id === product.tax_id && tax.rate_basis_points > 0) ? 'VAT' : 'NON-VAT',
+      })))
+    }).catch(() => { if (active) setCatalogError(true) })
+    return () => { active = false }
+  }, [])
+
+  const catalog = [...registeredProducts, ...CATALOG_PRODUCTS.filter((item) =>
+    !registeredProducts.some((product) => product.code === item.code))]
+
+  const filteredCatalog = catalog.filter(
     (p) =>
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.code.toLowerCase().includes(searchQuery.toLowerCase())
@@ -119,7 +141,7 @@ export function ItemsServicesCard({
     e.preventDefault()
     if (!scannedCode.trim()) return
 
-    const matched = CATALOG_PRODUCTS.find(
+    const matched = catalog.find(
       (p) => p.code.toLowerCase() === scannedCode.trim().toLowerCase()
     )
 
@@ -431,9 +453,10 @@ export function ItemsServicesCard({
           document.body
         )}
 
-      {/* Add Item Modal */}
+      {catalogError && <p role="status" className="text-sm">The shared item catalog could not be loaded.</p>}
       {showAddModal && (
         <AddItemModal
+          products={catalog}
           onClose={() => setShowAddModal(false)}
           onSelectItem={(product) => {
             handleSelectProduct(product)

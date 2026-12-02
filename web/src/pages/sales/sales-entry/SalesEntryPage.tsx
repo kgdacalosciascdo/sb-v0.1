@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react'
+import { collectionRequest, type PaymentBootstrap } from '../../collections/receive-payment/api'
 import { createPortal } from 'react-dom'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CheckCircle, AlertCircle } from 'lucide-react'
@@ -75,7 +76,26 @@ export function SalesEntryPage() {
   const urlMode = searchParams.get('mode') === 'cash' ? 'cash' : 'credit'
   const [mode, setMode] = useState<SalesMode>(urlMode)
 
-  const [customers] = useState<Customer[]>(INITIAL_CUSTOMERS)
+  const [customers, setCustomers] = useState<Customer[]>(INITIAL_CUSTOMERS)
+  useEffect(() => {
+    let active = true
+    collectionRequest<{ data: PaymentBootstrap }>('bootstrap').then(({ data }) => {
+      if (!active) return
+      const registered = data.customers.filter((customer) =>
+        !INITIAL_CUSTOMERS.some((item) => item.code === customer.code)).map((customer) => ({
+        id: customer.key,
+        code: customer.code,
+        name: customer.name,
+        defaultTerms: customer.terms,
+        creditLimit: 0,
+        availableCredit: 0,
+        phone: customer.phone,
+        address: customer.address,
+      }))
+      setCustomers([...INITIAL_CUSTOMERS, ...registered])
+    }).catch(() => { /* Keep the built-in demo customers available. */ })
+    return () => { active = false }
+  }, [])
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>(
     urlMode === 'cash' ? 'cust-2' : 'cust-1'
   )

@@ -1,4 +1,5 @@
 import { useState, type DragEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import cartonIcon from '../../assets/icons/carton.png'
 import './inventory.css'
@@ -146,6 +147,10 @@ export function InventoryPage() {
           </button>
         )}
       </header>
+      <div className="flex gap-4 text-sm">
+        <Link className="underline" to="/inventory/items">View Items</Link>
+        <Link className="underline" to="/inventory/items?add=1">Add Inventory Item</Link>
+      </div>
 
       {/* Row 1: Primary Action Cards (Receive Stock, Issue Stock, Physical Count) */}
       <section

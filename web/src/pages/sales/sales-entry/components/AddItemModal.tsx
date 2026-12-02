@@ -3,24 +3,18 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import type { SalesLineItem } from '../types'
 
-export const SAMPLE_PRODUCTS: Omit<SalesLineItem, 'id' | 'qty' | 'discountPercent' | 'amount'>[] = [
-  { code: 'PRD-1001', name: 'Printer - LaserJet Pro', unit: 'unit', unitPrice: 8500.0, taxType: 'VAT' },
-  { code: 'PRD-2003', name: 'Toner Cartridge - Bk', unit: 'pc', unitPrice: 2500.0, taxType: 'VAT' },
-  { code: 'PRD-2004', name: 'Toner Cartridge - CMY', unit: 'pc', unitPrice: 3000.0, taxType: 'VAT' },
-  { code: 'PRD-3001', name: 'Bond Paper - A4', unit: 'ream', unitPrice: 300.0, taxType: 'VAT' },
-  { code: 'PRD-3002', name: 'Bond Paper - Legal', unit: 'ream', unitPrice: 350.0, taxType: 'VAT' },
-  { code: 'SVC-1001', name: 'Printer Setup & Installation', unit: 'service', unitPrice: 1200.0, taxType: 'VAT' },
-]
+type Catalog = Omit<SalesLineItem, 'id' | 'qty' | 'discountPercent' | 'amount'>[]
 
 interface AddItemModalProps {
+  products: Catalog
   onClose: () => void
-  onSelectItem: (product: typeof SAMPLE_PRODUCTS[0]) => void
+  onSelectItem: (product: Catalog[0]) => void
 }
 
-export function AddItemModal({ onClose, onSelectItem }: AddItemModalProps) {
+export function AddItemModal({ products, onClose, onSelectItem }: AddItemModalProps) {
   const [searchTerm, setSearchTerm] = useState('')
 
-  const filteredProducts = SAMPLE_PRODUCTS.filter(
+  const filteredProducts = products.filter(
     (p) =>
       p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       p.code.toLowerCase().includes(searchTerm.toLowerCase())

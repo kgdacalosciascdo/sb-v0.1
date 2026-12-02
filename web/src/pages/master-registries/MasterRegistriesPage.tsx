@@ -58,6 +58,7 @@ const registryCards: RegistryCard[] = [
     title: 'Items & Services',
     description: 'Items and services you sell, purchase, or keep in stock.',
     action: 'Manage Items & Services',
+    route: '/inventory/items',
     icon: Package,
     imageIcon: receiveItemsIcon,
   },
@@ -99,11 +100,14 @@ const registryCards: RegistryCard[] = [
 const registryQuickRoutes: Partial<Record<string, string>> = {
   'Add Customer': '/collections/receive-payment?view=customer',
   'Add Supplier': '/purchases/suppliers?add=1',
+  'Add Item or Service': '/inventory/items?add=1',
+  'Manage Employees': '/master-registries/employees',
 }
 
 const quickActions = [
   'Add Customer',
   'Add Supplier',
+  'Manage Employees',
   'Add Item or Service',
   'Add Cash Account',
   'Add Expense Category',

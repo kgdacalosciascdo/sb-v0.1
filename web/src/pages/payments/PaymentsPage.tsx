@@ -188,6 +188,7 @@ export function PaymentsPage() {
         <nav className="flex flex-wrap gap-x-3 gap-y-1 font-semibold text-sky-900" aria-label="Payments links">
           <Link to="/payments/history" className="underline">Disbursement History</Link>
           <Link to="/payments/sources" className="underline">Payment Source Records</Link>
+          <Link to="/payments/entry?purpose=employee_benefit" className="underline">Record Employee Benefit</Link>
         </nav>
         {!overview && <p role={overviewError ? 'alert' : 'status'} className="text-slate-700">
           {overviewError || 'Fetching payment activity…'} {overviewError && <button type="button" className="underline" onClick={() => {

@@ -50,6 +50,62 @@ class DisbursementApiTest extends TestCase
         return 'payee:'.DisbursementPayee::create(['company_id' => $this->company->id, 'code' => $code, 'name' => $code, 'kind' => $kind])->id;
     }
 
+    public function test_demo_reference_records_and_new_items_are_available_to_the_modules(): void
+    {
+        $this->artisan('simplebiz:seed-purchases')->assertSuccessful();
+        $this->artisan('simplebiz:seed-purchases')->assertSuccessful();
+        $this->assertDatabaseHas('products_services', ['company_id' => $this->company->id, 'code' => 'TONER-001']);
+        $this->assertDatabaseHas('suppliers', ['company_id' => $this->company->id, 'code' => 'ABC-TRADING']);
+        $this->assertDatabaseHas('customers', ['company_id' => $this->company->id, 'code' => 'DEMO-CUSTOMER']);
+        $this->getJson(self::URL.'/bootstrap')->assertOk()
+            ->assertJsonFragment(['code' => 'DEMO-EMPLOYEE', 'kind' => 'employee']);
+
+        $catalog = '/api/v1/demo/purchases';
+        $product = ['code' => 'TONER-002', 'name' => 'Color Toner', 'unit_name' => 'piece',
+            'default_unit_price' => '1500.00', 'default_purchase_cost' => '1000.00'];
+        $this->postJson($catalog.'/products', $product)->assertCreated()
+            ->assertJsonPath('data.track_inventory', true);
+        $this->postJson($catalog.'/products', $product)->assertUnprocessable()->assertJsonValidationErrors('code');
+        $this->getJson($catalog.'/bootstrap')->assertOk()
+            ->assertJsonFragment(['code' => 'TONER-002', 'cost' => '1000.00', 'price' => '1500.00']);
+    }
+
+    public function test_employee_registry_preserves_history_when_an_employee_is_deactivated(): void
+    {
+        $registry = self::URL.'/employees';
+        $employee = $this->postJson($registry, ['name' => 'Sample Staff', 'code' => 'EMP-CRUD'])
+            ->assertCreated()->assertJsonPath('data.is_active', true)->json('data.id');
+        $this->getJson($registry)->assertOk()->assertJsonPath('data.0.id', $employee);
+        $this->patchJson($registry.'/'.$employee, ['name' => 'Updated Staff', 'code' => 'EMP-CRUD'])
+            ->assertOk()->assertJsonPath('data.name', 'Updated Staff');
+        $key = 'payee:'.$employee;
+        $payment = $this->save($this->payload('employee_benefit', $key))->assertCreated()->json('data.id');
+
+        $this->patchJson($registry.'/'.$employee, ['is_active' => false])
+            ->assertOk()->assertJsonPath('data.is_active', false);
+        $this->getJson(self::URL.'/bootstrap')->assertOk()->assertJsonMissing(['key' => $key]);
+        $this->save($this->payload('employee_benefit', $key))->assertUnprocessable();
+        $this->getJson(self::URL.'/'.$payment)->assertOk()->assertJsonPath('data.payee_key', $key);
+        $this->patchJson($registry.'/'.$employee, ['is_active' => true])->assertOk();
+        $this->getJson(self::URL.'/bootstrap')->assertOk()->assertJsonFragment(['key' => $key]);
+    }
+
+    public function test_employee_benefit_posts_as_a_payment_without_an_employee_balance(): void
+    {
+        $employee = $this->payee('employee', 'EMP-BENEFIT');
+        $payload = $this->payload('employee_benefit', $employee);
+        $payload['details']['description'] = 'Wellness allowance';
+        $this->save($payload)->assertCreated()
+            ->assertJsonPath('data.amount_cents', 5000)
+            ->assertJsonPath('data.open_cents', 0);
+        $this->getJson(self::URL.'?purpose=employee_benefit')
+            ->assertOk()->assertJsonPath('data.0.payee_key', $employee);
+        $this->getJson(self::URL.'/overview')->assertJsonPath('data.monthly.other', 5000);
+        $this->getJson('/api/v1/demo/purchases/cash')->assertJsonPath('data.accounts.0.paid_cents', 5000);
+        $this->save($this->payload('employee_benefit', $this->payee('owner', 'BENEFIT-OWNER')))
+            ->assertUnprocessable()->assertJsonValidationErrors('payee_key');
+    }
+
     public function test_supplier_allocation_updates_purchases_and_counts_cash_once(): void
     {
         $supplier = Supplier::create(['company_id' => $this->company->id, 'code' => 'SUP', 'name' => 'Supplier', 'terms_days' => 30]);

@@ -18,12 +18,16 @@ Route::middleware('demo.sales')->prefix('v1/demo')->group(function (): void {
         Route::get('/', 'index');
         Route::post('/', 'store')->middleware('throttle:30,1');
         Route::post('payees', 'createPayee')->middleware('throttle:30,1');
+        Route::get('employees', 'employees');
+        Route::post('employees', 'createEmployee')->middleware('throttle:30,1');
+        Route::patch('employees/{employee}', 'updateEmployee')->whereUuid('employee')->middleware('throttle:30,1');
         Route::post('obligations', 'createObligation')->middleware('throttle:30,1');
         Route::get('{record}', 'show')->whereUuid('record');
         Route::get('{record}/attachment', 'attachment')->whereUuid('record');
     });
     Route::prefix('purchases')->group(function (): void {
         Route::get('bootstrap', [PurchaseController::class, 'bootstrap']);
+        Route::post('products', [PurchaseController::class, 'createProduct']);
         Route::get('overview', [PurchaseController::class, 'overview']);
         Route::get('stock', [PurchaseController::class, 'stock']);
         Route::get('expenses', [PurchaseController::class, 'expenses']);
