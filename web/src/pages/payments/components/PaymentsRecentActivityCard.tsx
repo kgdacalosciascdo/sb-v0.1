@@ -22,7 +22,7 @@ export function PaymentsRecentActivityCard({ overview }: { overview?: PaymentsOv
         >
           <div className="flex items-center gap-1.5 min-w-0">
             <span
-              className="drag-handle p-0.5 text-slate-300 hover:text-slate-600 transition shrink-0"
+              className="drag-handle p-0.5 text-slate-300 hover:text-slate-600 transition shrink-0 cursor-grab touch-none active:cursor-grabbing"
               title="Drag to reposition"
             >
               <GripVertical className="size-3.5" />
@@ -50,11 +50,13 @@ export function PaymentsRecentActivityCard({ overview }: { overview?: PaymentsOv
 
         {/* Collapsible Activity Table Container */}
         <div
-          className={`card-collapse-grid ${
-            isExpanded ? 'is-expanded' : 'is-collapsed'
+          className={`card-collapse-grid grid min-h-0 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[grid-template-rows,opacity] ${
+            isExpanded
+              ? 'is-expanded grid-rows-[1fr] opacity-100 pointer-events-auto'
+              : 'is-collapsed grid-rows-[0fr] opacity-0 pointer-events-none'
           }`}
         >
-          <div className="card-collapse-inner">
+          <div className="card-collapse-inner min-h-0 overflow-hidden">
             <div className="mt-2.5 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>

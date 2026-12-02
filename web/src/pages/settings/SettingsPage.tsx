@@ -8,12 +8,11 @@ import {
   Landmark,
   List,
   PlugZap,
-  Settings,
   ShieldCheck,
   SlidersHorizontal,
   Workflow,
 } from 'lucide-react'
-import './settings.css'
+import settingsIcon from '../../assets/svg/settings-svg.svg'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 type SettingsCard = {
@@ -94,9 +93,9 @@ export function SettingsPage() {
 
   return (
     <div className="workspace-landing workspace-settings">
-      <header className="workspace-heading animate-settings-header flex items-center gap-3 pt-0.5">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 sm:size-12">
-          <Settings aria-hidden="true" className="size-6 sm:size-7" strokeWidth={2} />
+      <header className="workspace-heading animate-settings-header motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none flex items-center gap-3 px-[clamp(1rem,1.75vw,2rem)] pt-0.5">
+        <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
+          <img alt="" aria-hidden="true" className="size-10 object-contain ![transform:scale(1.3)]" src={settingsIcon} />
         </div>
         <div>
           <h1 className="sb-page-title text-slate-900">Settings & Administration</h1>
@@ -104,16 +103,16 @@ export function SettingsPage() {
         </div>
       </header>
 
-      <section className="animate-settings-grid grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5" aria-label="Settings and administration workspaces">
+      <section className="animate-settings-grid motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none grid min-w-0 grid-cols-1 gap-3 px-[clamp(1rem,1.75vw,2rem)] pt-[0.5rem] pb-[clamp(1rem,1.75vw,2rem)] sm:grid-cols-2 xl:grid-cols-5" aria-label="Settings and administration workspaces">
         {settingsCards.map((card) => {
           const Icon = card.icon
 
           return (
-            <article key={card.title}>
+            <article className="[@container(min-width:39rem)]:![width:100%] [@container(min-width:39rem)]:![aspect-ratio:5/5.5]" key={card.title}>
               <Icon aria-hidden="true" className="mx-auto size-14 text-[#3973c6] sm:size-16" strokeWidth={1.9} />
               <h2 className="mt-3 text-[16px] font-bold tracking-tight text-slate-800 sm:text-[17px]">{card.title}</h2>
               <p className="text-slate-600">{card.description}</p>
-              <button className="workspace-action-button" type="button" disabled>
+              <button className="workspace-action-button !text-white" type="button" disabled>
                 {card.action}
               </button>
             </article>

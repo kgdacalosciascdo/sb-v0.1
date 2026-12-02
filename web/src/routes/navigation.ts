@@ -18,7 +18,7 @@ import dashboardIcon from "../assets/icons/dashboard.png";
 import cashierIcon from "../assets/icons/cashier.png";
 import cashHandIcon from "../assets/icons/cash-hand.png";
 import truckIcon from "../assets/icons/truck.png";
-import penIcon from "../assets/icons/pen.png";
+import disburseIcon from "../assets/svg/disburse.svg";
 import cartonIcon from "../assets/icons/carton.png";
 import cashAccountsIcon from "../assets/icons/cash-accounts.png";
 import walletIcon from "../assets/icons/wallet.png";
@@ -65,7 +65,7 @@ export const primaryNavigation: NavigationItem[] = [
     label: "Payments & Disbursements",
     path: "/payments",
     icon: ClipboardList,
-    imageIcon: penIcon,
+    imageIcon: disburseIcon,
     description: "Outgoing payments and disbursements",
   },
   {

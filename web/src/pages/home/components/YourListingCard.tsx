@@ -2,7 +2,7 @@ import { MapPin } from 'lucide-react'
 
 export function YourListingCard() {
   return (
-    <div className="home-gold flex flex-col justify-between rounded-xl border border-[#5ec5f5] bg-[#a6e5fc] p-4 shadow-xs transition hover:shadow-sm">
+    <div className="flex h-full min-h-0 min-w-0 flex-col justify-between rounded-xl border border-[#e2b625] bg-[#f6f0e2] p-3 shadow-none">
       {/* Top Header */}
       <div>
         <div className="flex items-center gap-2">
@@ -26,7 +26,7 @@ export function YourListingCard() {
       <div className="flex justify-end">
         <button
           type="button"
-          className="home-cta"
+          className="inline-flex items-center justify-center self-end rounded-md bg-[#0b86c7] px-2.5 py-1 text-xs text-white transition hover:bg-[#086795]"
         >
           Manage Listing
         </button>
