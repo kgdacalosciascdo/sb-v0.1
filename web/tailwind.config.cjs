@@ -3,6 +3,132 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      keyframes: {
+        'sales-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'sales-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'collections-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'collections-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'purchases-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'purchases-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'inventory-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'inventory-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'cash-accounts-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'cash-accounts-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'expenses-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'expenses-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'master-registries-fade-in-up': {
+          '0%': { opacity: '0', transform: 'translateY(18px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'master-registries-scale-in': {
+          '0%': { opacity: '0', transform: 'scale(0.98) translateY(12px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+        'settings-fade-in-up': {
+          '0%': { opacity: '0', transform: 'translateY(18px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'settings-scale-in': {
+          '0%': { opacity: '0', transform: 'scale(0.98) translateY(12px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+        'payments-fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'payments-pulse-drop-ring': {
+          '0%, 100%': { opacity: '0.85' },
+          '50%': { opacity: '0.4' },
+        },
+        'home-fade-in-up': {
+          '0%': { opacity: '0', transform: 'translateY(18px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'home-scale-in': {
+          '0%': { opacity: '0', transform: 'scale(0.98) translateY(12px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+      },
+      animation: {
+        'sales-fade-up': 'sales-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'sales-fade-up-row-1': 'sales-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'sales-fade-up-row-2': 'sales-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'sales-fade-up-row-3': 'sales-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'sales-pulse-drop-ring': 'sales-pulse-drop-ring 1.5s infinite',
+        'collections-fade-up': 'collections-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'collections-fade-up-row-1': 'collections-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'collections-fade-up-row-2': 'collections-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'collections-fade-up-row-3': 'collections-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'collections-pulse-drop-ring': 'collections-pulse-drop-ring 1.5s infinite',
+        'purchases-fade-up': 'purchases-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'purchases-fade-up-row-1': 'purchases-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'purchases-fade-up-row-2': 'purchases-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'purchases-fade-up-row-3': 'purchases-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'purchases-pulse-drop-ring': 'purchases-pulse-drop-ring 1.5s infinite',
+        'inventory-fade-up': 'inventory-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'inventory-fade-up-row-1': 'inventory-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'inventory-fade-up-row-2': 'inventory-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'inventory-fade-up-row-3': 'inventory-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'inventory-pulse-drop-ring': 'inventory-pulse-drop-ring 1.5s infinite',
+        'cash-accounts-fade-up': 'cash-accounts-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'cash-accounts-fade-up-row-1': 'cash-accounts-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'cash-accounts-fade-up-row-2': 'cash-accounts-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'cash-accounts-fade-up-row-3': 'cash-accounts-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'cash-accounts-pulse-drop-ring': 'cash-accounts-pulse-drop-ring 1.5s infinite',
+        'expenses-fade-up': 'expenses-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'expenses-fade-up-row-1': 'expenses-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'expenses-fade-up-row-2': 'expenses-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'expenses-fade-up-row-3': 'expenses-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'expenses-pulse-drop-ring': 'expenses-pulse-drop-ring 1.5s infinite',
+        'master-registries-header': 'master-registries-fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both',
+        'master-registries-grid': 'master-registries-scale-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both',
+        'master-registries-summary': 'master-registries-fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both',
+        'settings-header': 'settings-fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both',
+        'settings-grid': 'settings-scale-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both',
+        'payments-fade-up': 'payments-fade-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'payments-fade-up-row-1': 'payments-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards',
+        'payments-fade-up-row-2': 'payments-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards',
+        'payments-fade-up-row-3': 'payments-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards',
+        'payments-pulse-drop-ring': 'payments-pulse-drop-ring 1.5s infinite',
+        'home-fade-in-up': 'home-fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'home-scale-in': 'home-scale-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both',
+      },
       colors: {
         brand: {
           50: '#f0faff',

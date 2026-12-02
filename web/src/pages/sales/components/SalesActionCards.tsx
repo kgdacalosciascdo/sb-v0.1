@@ -47,5 +47,12 @@ const ACTION_CARDS: LandingAction[] = [
 ]
 
 export function SalesActionCards() {
-  return <LandingActionCards cards={ACTION_CARDS} />
+  return (
+    <LandingActionCards
+      cards={ACTION_CARDS}
+      gridClassName="[@container(min-width:39rem)]:!gap-x-[clamp(1rem,1.6vw,1.25rem)]"
+      cardClassName="[@container(min-width:39rem)]:![width:100%] [@container(min-width:39rem)]:![aspect-ratio:5/5.5]"
+      iconClassName="[@container(min-width:39rem)]:![transform:scale(1.6)]"
+    />
+  )
 }

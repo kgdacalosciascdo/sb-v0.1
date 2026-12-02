@@ -11,15 +11,25 @@ export interface LandingAction {
   route?: string
 }
 
-export function LandingActionCards({ cards }: { cards: LandingAction[] }) {
+export function LandingActionCards({
+  cards,
+  gridClassName = '',
+  cardClassName = '',
+  iconClassName = '',
+}: {
+  cards: LandingAction[]
+  gridClassName?: string
+  cardClassName?: string
+  iconClassName?: string
+}) {
   const navigate = useNavigate()
 
   return (
-    <div className="workspace-action-grid">
+    <div className={`workspace-action-grid ${gridClassName}`}>
       {cards.map(({ id, title, description, buttonText, icon, customIcon, route }) => (
-        <article className="workspace-action" key={id}>
+        <article className={`workspace-action ${cardClassName}`} key={id}>
           <div className="workspace-action-art" aria-hidden="true">
-            {icon ? <img src={icon} alt="" /> : customIcon}
+            {icon ? <img src={icon} alt="" className={iconClassName} /> : customIcon}
           </div>
           <h2>{title}</h2>
           <p>{description}</p>

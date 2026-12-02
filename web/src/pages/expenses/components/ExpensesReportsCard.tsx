@@ -65,9 +65,9 @@ export function ExpensesReportsCard({
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       onDragEnd={onDragEnd}
-      className={`expenses-card-draggable w-full flex flex-col justify-between rounded-xl border border-[#72bee9] bg-white p-3.5 shadow-2xs transition-shadow duration-200 hover:shadow-xs ${
-        isDragging ? 'is-dragging' : ''
-      } ${isDragOver ? 'is-drag-over' : ''}`}
+      className={`w-full flex flex-col justify-between rounded-xl border border-[#72bee9] bg-white p-3.5 shadow-2xs transition-[transform,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:shadow-xs ${
+        isDragging ? 'opacity-[0.35] scale-[0.97] border-dashed border-[#c06ec9]' : ''
+      } ${isDragOver ? "relative scale-[1.015] shadow-[0_10px_25px_-5px_rgba(192,110,201,0.15),0_8px_10px_-6px_rgba(192,110,201,0.1)] after:content-[''] after:absolute after:-inset-0.5 after:rounded-[0.85rem] after:border-2 after:border-dashed after:border-[#c06ec9] after:pointer-events-none after:animate-expenses-pulse-drop-ring" : ''}`}
     >
       {/* Header */}
       <div>
@@ -77,7 +77,7 @@ export function ExpensesReportsCard({
         >
           <div className="flex items-center gap-1.5 min-w-0">
             <span
-              className="drag-handle p-0.5 text-slate-300 hover:text-slate-600 transition shrink-0"
+              className="drag-handle p-0.5 text-slate-300 hover:text-slate-600 transition shrink-0 cursor-grab touch-none active:cursor-grabbing"
               title="Drag to reposition"
             >
               <GripVertical className="size-3.5" />
@@ -105,11 +105,13 @@ export function ExpensesReportsCard({
 
         {/* Collapsible Content */}
         <div
-          className={`card-collapse-grid ${
-            isExpanded ? 'is-expanded' : 'is-collapsed'
+          className={`card-collapse-grid grid min-h-0 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-[grid-template-rows,opacity] ${
+            isExpanded
+              ? 'is-expanded grid-rows-[1fr] opacity-100 pointer-events-auto'
+              : 'is-collapsed grid-rows-[0fr] opacity-0 pointer-events-none'
           }`}
         >
-          <div className="card-collapse-inner">
+          <div className="card-collapse-inner min-h-0 overflow-hidden">
             <div className="mt-2.5 flex flex-col gap-1.5">
               {EXPENSE_REPORTS.map((report) => (
                 <a

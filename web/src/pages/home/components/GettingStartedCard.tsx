@@ -31,11 +31,11 @@ export function GettingStartedCard() {
   const completedCount = steps.filter((s) => s.completed).length
 
   return (
-    <div id="getting-started" className="home-sky scroll-mt-20 flex h-full flex-col justify-between rounded-2xl border border-[#74c990] bg-[#caedd6] p-4 shadow-xs transition hover:shadow-sm">
+    <div id="getting-started" className="flex h-full min-h-0 min-w-0 flex-col justify-between rounded-xl border border-[#82cbea] bg-[#c7e8f5] p-3 shadow-none scroll-mt-20">
       {/* Header */}
       <div className="mb-2 flex items-center gap-2">
         <Rocket aria-hidden="true" className="size-4.5 text-sky-500" />
-        <h2 className="text-[15px] font-bold text-sky-500">Getting Started</h2>
+        <h2 className="text-[15px] font-bold text-[#211760]">Getting Started</h2>
       </div>
 
       {/* Checklist Items Distributed to Occupy All Vertical Space */}

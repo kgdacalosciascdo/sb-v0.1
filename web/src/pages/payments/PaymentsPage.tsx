@@ -2,7 +2,6 @@ import { useEffect, useState, type DragEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import penIcon from '../../assets/icons/pen.png'
-import './payments.css'
 import { PaymentsActionCards } from './components/PaymentsActionCards'
 import { PaymentsNeedsAttentionCard } from './components/PaymentsNeedsAttentionCard'
 import { PaymentsOverviewCard } from './components/PaymentsOverviewCard'
@@ -112,9 +111,9 @@ export function PaymentsPage() {
         onMouseLeave={() => {
           if (!draggedId) setCanDrag(null)
         }}
-        className={`payments-card-draggable h-full ${
-          isDragging ? 'is-dragging' : ''
-        } ${isDragOver ? 'is-drag-over' : ''}`}
+        className={`min-w-0 h-full transition-[transform,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isDragging ? 'opacity-[0.35] scale-[0.97] border-dashed border-[#0288d1]' : ''
+        } ${isDragOver ? "relative scale-[1.015] shadow-[0_10px_25px_-5px_rgba(2,136,209,0.15),0_8px_10px_-6px_rgba(2,136,209,0.1)] after:content-[''] after:absolute after:-inset-0.5 after:rounded-[0.85rem] after:border-2 after:border-dashed after:border-[#0288d1] after:pointer-events-none after:animate-payments-pulse-drop-ring" : ''}`}
       >
         <Component overview={overview} />
       </div>
@@ -127,14 +126,14 @@ export function PaymentsPage() {
   return (
     <div className="workspace-landing">
       {/* Page Header */}
-      <header className="workspace-heading animate-payments-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="workspace-heading animate-payments-fade-up flex flex-col gap-2 px-[clamp(1rem,1.75vw,2rem)] pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
             <img
               src={penIcon}
               alt=""
               aria-hidden="true"
-              className="size-11 shrink-0 object-contain drop-shadow-xs sm:size-12 scale-[1.6]"
+              className="size-11 shrink-0 object-contain drop-shadow-xs sm:size-12 ![transform:scale(1.9)]"
             />
           </div>
           <div>
@@ -161,9 +160,10 @@ export function PaymentsPage() {
         )}
       </header>
 
+      <div className="grid min-w-0 gap-[var(--workspace-gap)] px-[clamp(1rem,1.75vw,2rem)] pt-[0.5rem] pb-[clamp(1rem,1.75vw,2rem)]">
       {/* Row 1: Primary Action Cards (Pay Supplier, Pay Expense, Other Payments) */}
       <section
-        className="animate-payments-row-1"
+        className="animate-payments-fade-up-row-1 opacity-0"
         aria-label="Payments Primary Action Cards"
       >
         <PaymentsActionCards />
@@ -171,7 +171,7 @@ export function PaymentsPage() {
 
       {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
       <section
-        className="workspace-insights animate-payments-row-2"
+        className="workspace-insights animate-payments-fade-up-row-2 opacity-0 [@container(min-width:58rem)]:!gap-[clamp(0.75rem,1.3vw,1rem)] [@container(min-width:58rem)]:![grid-template-columns:minmax(0,2.1fr)_minmax(0,2.1fr)_minmax(0,1fr)]"
         aria-label="Payments Insights and Indicators"
       >
         {row2Cards.map(renderCardSlot)}
@@ -179,7 +179,7 @@ export function PaymentsPage() {
 
       {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
       <section
-        className="workspace-insights animate-payments-row-3"
+        className="workspace-insights animate-payments-fade-up-row-3 opacity-0 [@container(min-width:58rem)]:!gap-[clamp(0.75rem,1.3vw,1rem)] [@container(min-width:58rem)]:![grid-template-columns:minmax(0,2.1fr)_minmax(0,2.1fr)_minmax(0,1fr)]"
         aria-label="Payments Activities and Ledgers"
       >
         {row3Cards.map(renderCardSlot)}
@@ -202,6 +202,7 @@ export function PaymentsPage() {
         <summary>Supplier Payments Due</summary>
         <PurchaseSystemPanel variant="payables" />
       </details>
+      </div>
     </div>
   )
 }

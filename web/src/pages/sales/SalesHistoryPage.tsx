@@ -62,7 +62,7 @@ export function SalesHistoryPage() {
   }, [setSales])
 
   return (
-    <div className="w-full space-y-4 pb-6 animate-sales-header">
+    <div className="w-full space-y-4 pb-6 animate-sales-fade-up">
       <header className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
           <ReceiptText className="size-9 text-[#0288d1]" aria-hidden="true" />

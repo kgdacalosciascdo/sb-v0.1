@@ -90,8 +90,12 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
                 <img
                   alt=""
                   aria-hidden="true"
-                  className="size-9 shrink-0 object-contain drop-shadow-xs scale-150"
+                  className="size-9 shrink-0 object-contain drop-shadow-xs"
                   src={item.imageIcon}
+                  style={{
+                    transform: `scale(${item.path === '/payments' ? 1.05 : 1.8})`,
+                    transformOrigin: 'center',
+                  }}
                 />
               ) : Icon ? (
                 <Icon aria-hidden="true" className="size-8 shrink-0" />

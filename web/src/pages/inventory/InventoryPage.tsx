@@ -2,7 +2,6 @@ import { useState, type DragEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { RotateCcw } from 'lucide-react'
 import cartonIcon from '../../assets/icons/carton.png'
-import './inventory.css'
 import { InventoryActionCards } from './components/InventoryActionCards'
 import { InventoryNeedsAttentionCard } from './components/InventoryNeedsAttentionCard'
 import { InventoryOverviewCard } from './components/InventoryOverviewCard'
@@ -99,9 +98,9 @@ export function InventoryPage() {
         onMouseLeave={() => {
           if (!draggedId) setCanDrag(null)
         }}
-        className={`inventory-card-draggable h-full ${
-          isDragging ? 'is-dragging' : ''
-        } ${isDragOver ? 'is-drag-over' : ''}`}
+        className={`min-w-0 h-full transition-[transform,box-shadow,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isDragging ? 'opacity-[0.35] scale-[0.97] border-dashed border-[#8b5e3c]' : ''
+        } ${isDragOver ? "relative scale-[1.015] shadow-[0_10px_25px_-5px_rgba(139,94,60,0.15),0_8px_10px_-6px_rgba(139,94,60,0.1)] after:content-[''] after:absolute after:-inset-0.5 after:rounded-[0.85rem] after:border-2 after:border-dashed after:border-[#8b5e3c] after:pointer-events-none after:animate-inventory-pulse-drop-ring" : ''}`}
       >
         <Component />
       </div>
@@ -114,14 +113,14 @@ export function InventoryPage() {
   return (
     <div className="workspace-landing">
       {/* Page Header */}
-      <header className="workspace-heading animate-inventory-header flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+      <header className="workspace-heading animate-inventory-fade-up flex flex-col gap-2 px-[clamp(1rem,1.75vw,2rem)] pt-0.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
             <img
               src={cartonIcon}
               alt=""
               aria-hidden="true"
-              className="size-11 shrink-0 object-contain drop-shadow-xs sm:size-12 scale-[1.6]"
+              className="size-11 shrink-0 object-contain drop-shadow-xs sm:size-12 ![transform:scale(1.9)]"
             />
           </div>
           <div>
@@ -152,29 +151,31 @@ export function InventoryPage() {
         <Link className="underline" to="/inventory/items?add=1">Add Inventory Item</Link>
       </div>
 
-      {/* Row 1: Primary Action Cards (Receive Stock, Issue Stock, Physical Count) */}
-      <section
-        className="animate-inventory-row-1"
-        aria-label="Inventory Primary Action Cards"
-      >
-        <InventoryActionCards />
-      </section>
+      <div className="grid min-w-0 gap-[var(--workspace-gap)] px-[clamp(1rem,1.75vw,2rem)] pt-[0.5rem] pb-[clamp(1rem,1.75vw,2rem)]">
+        {/* Row 1: Primary Action Cards (Receive Stock, Issue Stock, Physical Count) */}
+        <section
+          className="animate-inventory-fade-up-row-1 opacity-0"
+          aria-label="Inventory Primary Action Cards"
+        >
+          <InventoryActionCards />
+        </section>
 
-      {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
-      <section
-        className="workspace-insights animate-inventory-row-2"
-        aria-label="Inventory Insights and Indicators"
-      >
-        {row2Cards.map(renderCardSlot)}
-      </section>
+        {/* Row 2: Repositionable Cards Slot 1, 2, 3 */}
+        <section
+          className="workspace-insights animate-inventory-fade-up-row-2 opacity-0 [@container(min-width:58rem)]:!gap-[clamp(0.75rem,1.3vw,1rem)] [@container(min-width:58rem)]:![grid-template-columns:minmax(0,2.1fr)_minmax(0,2.1fr)_minmax(0,1fr)]"
+          aria-label="Inventory Insights and Indicators"
+        >
+          {row2Cards.map(renderCardSlot)}
+        </section>
 
-      {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
-      <section
-        className="workspace-insights animate-inventory-row-3"
-        aria-label="Inventory Activities and Ledgers"
-      >
-        {row3Cards.map(renderCardSlot)}
-      </section>
+        {/* Row 3: Repositionable Cards Slot 4, 5, 6 */}
+        <section
+          className="workspace-insights animate-inventory-fade-up-row-3 opacity-0 [@container(min-width:58rem)]:!gap-[clamp(0.75rem,1.3vw,1rem)] [@container(min-width:58rem)]:![grid-template-columns:minmax(0,2.1fr)_minmax(0,2.1fr)_minmax(0,1fr)]"
+          aria-label="Inventory Activities and Ledgers"
+        >
+          {row3Cards.map(renderCardSlot)}
+        </section>
+      </div>
     </div>
   )
 }

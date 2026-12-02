@@ -1,5 +1,4 @@
 import welcomeIcon from '../../assets/images/home/welcome-icon.png'
-import './home.css'
 import { FeaturedCard } from './components/FeaturedCard'
 import { LearnSimpleBizCard } from './components/LearnSimpleBizCard'
 import { GettingStartedCard } from './components/GettingStartedCard'
@@ -10,16 +9,16 @@ import { MastermindCard } from './components/MastermindCard'
 
 export function HomePage() {
   const businessSpotlight = (
-    <section className="animate-home-row-2 grid grid-cols-1" aria-label="Business Directory and Spotlight">
+    <section className="animate-home-row-2 animate-home-scale-in delay-[220ms] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none grid h-full min-h-0 grid-cols-1 gap-[var(--workspace-gap)]" aria-label="Business Directory and Spotlight">
       <YourListingCard />
       <BusinessSpotlightCard />
     </section>
   )
 
   return (
-    <div className="workspace-landing workspace-home">
+    <div className="workspace-landing workspace-home w-full">
       {/* Page Header */}
-      <header className="workspace-heading animate-home-header flex items-center gap-3 pt-0.5">
+      <header className="workspace-heading animate-home-fade-in-up delay-[50ms] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none flex items-center gap-3 pt-0.5">
         <div className="flex size-11 shrink-0 items-center justify-center sm:size-12">
           <img
             src={welcomeIcon}
@@ -40,7 +39,7 @@ export function HomePage() {
 
       {/* Row 1: Featured, Learn SimpleBIZ, Getting Started */}
       <section
-        className="animate-home-row-1 grid grid-cols-1 gap-3.5 xl:grid-cols-[2.1fr_1fr_1fr]"
+        className="animate-home-row-1 animate-home-scale-in delay-[120ms] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none grid h-full min-h-0 grid-cols-1 items-stretch gap-[var(--workspace-gap)] xl:grid-cols-[2.1fr_1fr_1fr]"
         aria-label="Highlights and Getting Started"
       >
         <FeaturedCard />
@@ -50,8 +49,8 @@ export function HomePage() {
 
       {businessSpotlight}
 
-      <div className="home-discovery">
-        <section className="animate-home-row-3 grid grid-cols-1" aria-label="Marketplace and Mastermind">
+      <div className="home-discovery h-full min-h-0">
+        <section className="animate-home-row-3 animate-home-scale-in delay-[320ms] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none grid h-full min-h-0 grid-cols-1 gap-[var(--workspace-gap)]" aria-label="Marketplace and Mastermind">
           <BusinessDirectoryCard />
           <MastermindCard />
         </section>

@@ -1,140 +1,61 @@
-import { useState } from 'react'
-import { ChevronDown, Search } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import simpleBee from '../../../assets/images/home/simplebee-bee.png'
 
-type DirectoryTab = 'businesses' | 'products' | 'services'
-
-const SAMPLE_CATEGORIES = [
-  'Food & Beverages',
-  'Packaging & Supplies',
-  'Retail & Wholesale',
-  'Logistics & Courier',
-  'Professional Services',
-  'IT & Creative',
-  'Healthcare & Wellness',
+const marketplaceBenefits = [
+  { badge: 'B2B', text: 'Wholesale, quotations, bulk purchases, and repeat orders.' },
+  { badge: 'B2C', text: 'Retail shopping, local stores, delivery, and pickup.' },
+  { badge: 'SME', text: 'Buy local. Sell local. Grow local.' },
 ]
 
 export function BusinessDirectoryCard() {
-  const [activeTab, setActiveTab] = useState<DirectoryTab>('businesses')
   const [searchQuery, setSearchQuery] = useState('')
-  const [showCategories, setShowCategories] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Perform directory search
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
   }
 
   return (
-    <div className="home-gold flex flex-col justify-between rounded-xl border border-[#5ec5f5] bg-[#a6e5fc] p-4 shadow-xs transition hover:shadow-sm">
-      {/* Header */}
-      <div>
-        <div className="flex items-center gap-2">
-          <Search aria-hidden="true" className="size-4 text-[#00a2e8]" />
-          <h2 className="text-[14px] font-bold text-[#084869]">SimpleBEE Marketplace</h2>
+    <div className="relative flex h-full min-h-0 min-w-0 flex-col justify-between gap-[0.3rem] overflow-visible rounded-[0.8rem] border border-[#efc342] bg-[#f7f2e5] p-3 shadow-none max-[36rem]:min-h-[12rem]">
+      <svg className="pointer-events-none absolute left-[-0.5rem] top-[0.3rem] z-10 h-[5.8rem] w-[7rem] max-w-none select-none max-[36rem]:h-[5.4rem] max-[36rem]:w-[6rem]" viewBox="0 0 112 105" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M65 64 81 73v18l-16 9-16-9V73l16-9Z" fill="#ffe9a3" opacity=".72" />
+        <path d="M81 35 97 44v18l-16 9-16-9V44l16-9Z" fill="#f8d95d" opacity=".62" />
+        <path d="M17 35 33 44v18l-16 9-16-9V44l16-9Z" fill="#ffd744" stroke="#f5c43b" strokeOpacity=".35" strokeWidth="1" />
+        <path d="M49 35 65 44v18l-16 9-16-9V44l16-9Z" fill="#ffdc57" stroke="#f5c43b" strokeOpacity=".35" strokeWidth="1" />
+        <path d="M33 3 49 12v18l-16 9-16-9V12l16-9Z" fill="#ffcf24" stroke="#f5bd25" strokeOpacity=".4" strokeWidth="1" />
+      </svg>
+      <img className="pointer-events-none absolute left-[2.8rem] top-[1rem] z-10 h-[2.5rem] w-[3rem] object-contain max-[36rem]:left-[2.5rem]" src={simpleBee} alt="" aria-hidden="true" />
+
+      <div className="relative z-20 flex min-w-0 items-start pl-[5rem] max-[36rem]:pl-[4.4rem]">
+        <div className="w-fit min-w-0">
+          <h2 className="!m-0 flex gap-0 text-[clamp(1.2rem,1.4vw,1.5rem)] font-medium leading-none tracking-[-0.03em] text-[#1f2b44]"><span>Simple</span><strong className="font-medium text-[#f4b400]">BEE</strong></h2>
+          <p className="mt-[0.15rem] text-center text-[clamp(0.78rem,0.95vw,0.9rem)] leading-[1.1] text-[#7d5f3b]">Marketplace</p>
         </div>
-        <p className="mt-0.5 text-xs text-[#0d557a]">
-          Do Business.
-        </p>
       </div>
 
-      {/* Tabs */}
-      <div className="my-2.5 flex items-center justify-center gap-4 text-xs font-semibold text-[#0b4e72] sm:gap-6">
-        <button
-          type="button"
-          onClick={() => setActiveTab('businesses')}
-          className={`transition ${
-            activeTab === 'businesses'
-              ? 'text-[#00a2e8] underline underline-offset-4'
-              : 'text-[#0b4e72] hover:text-[#084869]'
-          }`}
-        >
-          Businesses
-        </button>
-        <span className="text-[#64caf9]">|</span>
-        <button
-          type="button"
-          onClick={() => setActiveTab('products')}
-          className={`transition ${
-            activeTab === 'products'
-              ? 'text-[#00a2e8] underline underline-offset-4'
-              : 'text-[#0b4e72] hover:text-[#084869]'
-          }`}
-        >
-          Products
-        </button>
-        <span className="text-[#64caf9]">|</span>
-        <button
-          type="button"
-          onClick={() => setActiveTab('services')}
-          className={`transition ${
-            activeTab === 'services'
-              ? 'text-[#00a2e8] underline underline-offset-4'
-              : 'text-[#0b4e72] hover:text-[#084869]'
-          }`}
-        >
-          Services
-        </button>
-      </div>
+      <div className="relative z-20 ml-[2.6rem] flex w-[calc(100%_-_6.5rem)] min-w-0 max-w-none flex-col gap-[0.3rem] max-[36rem]:ml-[2rem] max-[36rem]:w-[calc(100%_-_5rem)]">
+        <p className="m-0 text-center text-[clamp(0.82rem,1vw,0.95rem)] font-medium leading-[1.15] text-[#6b4d2b]">Do Business.</p>
 
-      {/* Search Bar */}
-      <form aria-label={`Search ${activeTab}`} onSubmit={handleSearch} className="mx-auto w-full max-w-md">
-        <div className="flex items-center rounded-full border border-[#7ad5fa] bg-white p-1 pl-4 pr-1.5 shadow-xs transition focus-within:border-[#00a2e8] focus-within:ring-2 focus-within:ring-[#00a2e8]/20">
+        <form className="flex h-[1.8rem] w-full min-w-0 items-center gap-[0.35rem] rounded-full border border-[#e6c45e] bg-white p-[0.15rem] pl-[1rem] pr-1 transition focus-within:border-[#e6a900] focus-within:ring-2 focus-within:ring-[#e6a90026]" aria-label="Search SimpleBEE Marketplace" onSubmit={handleSearch}>
           <input
-            type="text"
+            type="search"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={
-              selectedCategory
-                ? `Search in ${selectedCategory}...`
-                : 'Search products, services, or businesses...'
-            }
-            className="w-full bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none"
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search products, services, or businesses..."
+            aria-label="Search products, services, or businesses"
+            className="h-full w-full min-w-0 flex-1 border-0 bg-transparent px-1 text-[clamp(0.62rem,0.72vw,0.75rem)] text-slate-700 outline-none placeholder:text-[#9a9da3]"
           />
-          <button
-            type="submit"
-            className="rounded-full bg-[#00a2e8] px-4 py-1 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0288d1] active:scale-95"
-          >
-            Search
-          </button>
-        </div>
-      </form>
-
-      {/* Categories Toggle */}
-      <div className="mt-2 text-center">
-        <button
-          type="button"
-          onClick={() => setShowCategories((prev) => !prev)}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0b4e72] transition hover:text-[#084869]"
-        >
-          <span>Categories</span>
-          <ChevronDown
-            className={`size-3 transition-transform duration-200 ${
-              showCategories ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
-
-        {showCategories && (
-          <div className="mt-2 flex flex-wrap justify-center gap-1 rounded-lg border border-[#7ad5fa] bg-white/80 p-2 backdrop-blur-xs">
-            {SAMPLE_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() =>
-                  setSelectedCategory((prev) => (prev === cat ? null : cat))
-                }
-                className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-medium transition ${
-                  selectedCategory === cat
-                    ? 'bg-[#00a2e8] text-white'
-                    : 'bg-white text-[#0b4e72] hover:bg-sky-50'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        )}
+          <button className="h-full min-w-[5rem] shrink-0 rounded-full bg-[#078fda] px-3 text-[clamp(0.68rem,0.8vw,0.78rem)] font-medium text-white transition hover:bg-[#0879bd]" type="submit">Search</button>
+        </form>
       </div>
+
+      <ul className="relative z-20 mt-[0.45rem] grid min-w-0 grid-cols-3 gap-[clamp(0.35rem,0.8vw,0.85rem)] p-0 [list-style:none] max-[36rem]:grid-cols-1 max-[36rem]:gap-[0.4rem]" aria-label="Marketplace benefits">
+        {marketplaceBenefits.map(({ badge, text }) => (
+          <li className="flex min-w-0 items-center gap-[0.35rem] text-[clamp(0.58rem,0.68vw,0.72rem)] leading-[1.2] text-[#8f7758] max-[36rem]:text-[0.68rem]" key={badge}>
+            <span className="grid size-[1.6rem] shrink-0 place-items-center [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] bg-[#f8db70] text-[0.53rem] font-bold text-[#fffdf5]" aria-hidden="true">{badge}</span>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
