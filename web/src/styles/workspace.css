@@ -232,7 +232,7 @@ details[open] > summary > .workspace-summary-chevron { transform: rotate(180deg)
 }
 .workspace-master-registries .workspace-action-art > span > :is(img, svg) { width: 78%; height: 78%; object-fit: contain; }
 .workspace-master-registries .workspace-action-art > span > img { transform: scale(1.6); }
-.registry-quick-actions:not([open]), .settings-changes:not([open]) { align-self: start; }
+.registry-quick-actions[data-open="false"], .settings-changes:not([open]) { align-self: start; }
 .registry-quick-button {
   display: flex;
   width: 100%;

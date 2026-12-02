@@ -25,6 +25,7 @@ const descriptions: Partial<Record<Purpose, string>> = {
   supplier_advance: 'Record an advance payment to a supplier.',
   employee_advance: 'Record money advanced to an employee for future liquidation.',
   employee_loan: 'Record a loan granted to an employee for future repayment.',
+  employee_benefit: 'Record a benefit paid directly to an employee, such as a wellness allowance.',
   deposit: 'Record a deposit that is recoverable from the payee.',
   loan_repayment: 'Record repayment of a loan, including interest and other charges.',
   card_payment: 'Record payment of an outstanding credit card balance.',

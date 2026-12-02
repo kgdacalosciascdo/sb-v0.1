@@ -145,6 +145,53 @@ class DisbursementController extends Controller
         return response()->json(['data' => $payee], 201);
     }
 
+    public function employees(Request $request): JsonResponse
+    {
+        return response()->json(['data' => $this->employeeQuery($this->company($request))->orderBy('name')->orderBy('code')->get()]);
+    }
+
+    public function createEmployee(Request $request): JsonResponse
+    {
+        $company = $this->company($request);
+        $employee = DB::transaction(function () use ($company, $request): DisbursementPayee {
+            Company::query()->whereKey($company->id)->lockForUpdate()->firstOrFail();
+            $data = $request->validate([
+                'name' => ['required', 'string', 'max:160'],
+                'code' => ['required', 'string', 'max:40', Rule::unique('disbursement_payees')->where('company_id', $company->id)],
+            ]);
+
+            return DisbursementPayee::query()->create([
+                ...$data, 'company_id' => $company->id, 'kind' => 'employee', 'is_active' => true,
+            ]);
+        });
+
+        return response()->json(['data' => $employee], 201);
+    }
+
+    public function updateEmployee(Request $request, string $employee): JsonResponse
+    {
+        $company = $this->company($request);
+        $record = DB::transaction(function () use ($company, $request, $employee): DisbursementPayee {
+            Company::query()->whereKey($company->id)->lockForUpdate()->firstOrFail();
+            $record = $this->employeeQuery($company)->findOrFail($employee);
+            $data = $request->validate([
+                'name' => ['sometimes', 'required', 'string', 'max:160'],
+                'code' => ['sometimes', 'required', 'string', 'max:40', Rule::unique('disbursement_payees')->where('company_id', $company->id)->ignore($record)],
+                'is_active' => ['sometimes', 'required', 'boolean'],
+            ]);
+            $record->update($data);
+
+            return $record;
+        });
+
+        return response()->json(['data' => $record]);
+    }
+
+    private function employeeQuery(Company $company): \Illuminate\Database\Eloquent\Builder
+    {
+        return DisbursementPayee::query()->where('company_id', $company->id)->where('kind', 'employee');
+    }
+
     public function createObligation(Request $request): JsonResponse
     {
         $company = $this->company($request);

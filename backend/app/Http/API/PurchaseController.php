@@ -29,6 +29,21 @@ use Illuminate\Validation\ValidationException;
 
 class PurchaseController extends Controller
 {
+    public function createProduct(Request $request): JsonResponse
+    {
+        $company = $request->attributes->get('company');
+        $data = $request->validate([
+            'code' => ['required', 'string', 'max:64', Rule::unique('products_services')->where('company_id', $company->id)],
+            'name' => ['required', 'string', 'max:255'],
+            'unit_name' => ['required', 'string', 'max:40'],
+            'default_unit_price' => ['required', 'numeric', 'min:0', 'max:9999999999999999'],
+            'default_purchase_cost' => ['required', 'numeric', 'min:0', 'max:9999999999999999'],
+        ]);
+        $product = ProductService::create($data + ['company_id' => $company->id, 'type' => 'product', 'track_inventory' => true, 'is_active' => true]);
+
+        return response()->json(['data' => $product], 201);
+    }
+
     public function bootstrap(Request $request): JsonResponse
     {
         $company = $request->attributes->get('company');
@@ -36,7 +51,7 @@ class PurchaseController extends Controller
         return response()->json(['data' => [
             'company' => ['id' => $company->id, 'name' => $company->name, 'currency' => $company->currency_code],
             'suppliers' => Supplier::query()->where('company_id', $company->id)->where('is_active', true)->orderBy('name')->get(['id', 'name', 'code', 'terms_days']),
-            'products' => ProductService::query()->where('company_id', $company->id)->where('is_active', true)->orderBy('code')->get()->map(fn ($p): array => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'unit' => $p->unit_name, 'cost' => $p->default_purchase_cost ?? '0.00', 'tax_id' => $p->default_tax_code_id, 'track_inventory' => $p->track_inventory]),
+            'products' => ProductService::query()->where('company_id', $company->id)->where('is_active', true)->orderBy('code')->get()->map(fn ($p): array => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'unit' => $p->unit_name, 'cost' => $p->default_purchase_cost ?? '0.00', 'price' => $p->default_unit_price, 'tax_id' => $p->default_tax_code_id, 'track_inventory' => $p->track_inventory]),
             'taxes' => TaxCode::query()->where('company_id', $company->id)->where('is_active', true)->get(['id', 'name', 'rate_basis_points']),
             'accounts' => CashAccount::query()->where('company_id', $company->id)->where('is_active', true)->orderBy('name')->get(['id', 'name', 'payment_methods']),
             'next_number' => '[Auto-generated]',

@@ -24,6 +24,7 @@ export interface Product {
   name: string
   unit: string
   cost: string
+  price: string
   tax_id: string | null
   track_inventory: boolean
 }

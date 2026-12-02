@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   CheckCircle2,
@@ -17,6 +18,7 @@ import {
   Truck,
   Upload,
   Users,
+  UserPlus,
 } from "lucide-react";
 import customerIcon from "../../assets/icons/Cusutomer-ledger.png";
 import cashAccountsIcon from "../../assets/icons/cash-accounts.png";
@@ -56,6 +58,7 @@ const registryCards: RegistryCard[] = [
   },
   {
     title: "Items & Services",
+    route: "/inventory/items",
     description: "Items and services you sell, purchase, or keep in stock.",
     action: "Manage Items & Services",
     icon: Package,
@@ -103,11 +106,14 @@ const registryCards: RegistryCard[] = [
 const registryQuickRoutes: Partial<Record<string, string>> = {
   "Add Customer": "/collections/receive-payment?view=customer",
   "Add Supplier": "/purchases/suppliers?add=1",
+  "Add Item or Service": "/inventory/items?add=1",
+  "Add Employee": "/master-registries/employees?add=1",
 };
 
 const quickActions = [
   "Add Customer",
   "Add Supplier",
+  "Add Employee",
   "Add Item or Service",
   "Add Cash Account",
   "Add Expense Category",
@@ -119,6 +125,7 @@ const quickActions = [
 const registryQuickIcons: Record<string, LucideIcon> = {
   "Add Customer": Users,
   "Add Supplier": Truck,
+  "Add Employee": UserPlus,
   "Add Item or Service": Package,
   "Add Cash Account": Landmark,
   "Add Expense Category": Tags,
@@ -174,6 +181,7 @@ export function MasterRegistriesPage() {
   const showQuickActions = useMediaQuery(
     "(min-width: 48rem) and (min-height: 46.5rem)",
   );
+  const [quickActionsOpen, setQuickActionsOpen] = useState(showQuickActions);
 
   return (
     <div className="workspace-landing workspace-master-registries">
@@ -249,64 +257,83 @@ export function MasterRegistriesPage() {
           })}
         </section>
 
-        <details
+        <section
           className="registry-panel registry-quick-actions relative flex flex-col !p-3"
-          open={showQuickActions}
+          data-open={quickActionsOpen}
+          aria-labelledby="registry-quick-actions-title"
         >
-          <summary className="flex cursor-pointer items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="grid size-3 shrink-0 place-items-center bg-slate-900"
+          <h2 className="!m-0 !text-[15px] !font-medium text-slate-900">
+            <button
+              aria-controls="registry-quick-actions-content"
+              aria-expanded={quickActionsOpen}
+              className="flex w-full cursor-pointer items-center gap-2 text-left"
+              id="registry-quick-actions-title"
+              onClick={() => setQuickActionsOpen((open) => !open)}
+              type="button"
             >
-              <span className="h-px w-2 bg-white" />
-            </span>
-            <h2 className="!text-[15px] !font-medium text-slate-900">
-              Quick Actions
-            </h2>
-            <ChevronDown
-              aria-hidden="true"
-              className="workspace-summary-chevron ml-auto size-3 shrink-0 text-slate-500"
-            />
-          </summary>
-          <div className="mt-2 space-y-1.5 border-t border-slate-200 pt-2">
-            {quickActions.map((action) => {
-              const route = registryQuickRoutes[action];
-              const ActionIcon = registryQuickIcons[action] ?? Plus;
-              const buttonClassName =
-                "registry-quick-button !min-h-[2rem] !rounded-[0.3rem] !bg-[#2e9ff4] !px-3 !text-[11px] !text-white hover:!bg-[#168ce1] disabled:!bg-[#2e9ff4] disabled:!text-white";
-              const content = (
-                <>
-                  <ActionIcon
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                    strokeWidth={1.8}
-                  />
-                  <span>{action}</span>
-                </>
-              );
-              return route ? (
-                <Link className={buttonClassName} key={action} to={route}>
-                  {content}
-                </Link>
-              ) : (
-                <button
-                  className={buttonClassName}
-                  key={action}
-                  type="button"
-                  disabled
-                >
-                  {content}
-                </button>
-              );
-            })}
+              <span
+                aria-hidden="true"
+                className="grid size-3 shrink-0 place-items-center bg-slate-900"
+              >
+                <span className="h-px w-2 bg-white" />
+              </span>
+              <span>Quick Actions</span>
+              <ChevronDown
+                aria-hidden="true"
+                className={`workspace-summary-chevron ml-auto size-3 shrink-0 text-slate-500 transition-transform duration-300 motion-reduce:transition-none ${quickActionsOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+          </h2>
+          <div
+            aria-hidden={!quickActionsOpen}
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${quickActionsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+            id="registry-quick-actions-content"
+            inert={!quickActionsOpen}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div
+                className={`mt-2 space-y-1.5 border-t border-slate-200 pt-2 transition-transform duration-300 ease-out motion-reduce:transition-none ${quickActionsOpen ? "translate-y-0" : "-translate-y-2"}`}
+              >
+                {quickActions.map((action) => {
+                  const route = registryQuickRoutes[action];
+                  const ActionIcon = registryQuickIcons[action] ?? Plus;
+                  const buttonClassName =
+                    "registry-quick-button !min-h-[2rem] !rounded-[0.3rem] !bg-[#2e9ff4] !px-3 !text-[11px] !text-white hover:!bg-[#168ce1] disabled:!bg-[#2e9ff4] disabled:!text-white";
+                  const content = (
+                    <>
+                      <ActionIcon
+                        aria-hidden="true"
+                        className="size-4 shrink-0"
+                        strokeWidth={1.8}
+                      />
+                      <span>{action}</span>
+                    </>
+                  );
+                  return route ? (
+                    <Link className={buttonClassName} key={action} to={route}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <button
+                      className={buttonClassName}
+                      key={action}
+                      type="button"
+                      disabled
+                    >
+                      {content}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
           <span
             aria-hidden="true"
-            className="absolute bottom-2 right-3 text-[10px] text-sky-800"
+            className={`absolute bottom-2 right-3 text-[10px] text-sky-800 transition-opacity duration-300 motion-reduce:transition-none ${quickActionsOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
           >
             View all
           </span>
-        </details>
+        </section>
 
         <section
           className="registry-panel registry-summary animate-master-registries-summary motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:transform-none !p-2.5"

@@ -33,7 +33,7 @@ The login page is a clearly marked preview-only flow. Any valid-looking email an
 
 ## Backend development
 
-Run Laravel in a separate terminal while Vite is running. Vite forwards local API requests to port 8001.
+Keep Laravel running in a separate terminal while using Vite. Leave `VITE_API_BASE_URL` empty locally so Vite forwards API requests to Laravel on port 8001. If local API requests return HTTP 502, check that Laravel is listening on that port.
 
 ```bash
 cd backend

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { contributionTypes, payeeKinds, purposes, refundTypes, request, taxTypes, type Bootstrap, type Purpose } from './api'
 import { Field, Options } from './DisbursementDetails'
 import './disbursements.css'
@@ -12,6 +12,7 @@ const externalRefundTypes = Object.fromEntries(Object.entries(refundTypes).filte
 const subtypeChoices = { customer_refund: externalRefundTypes, tax: taxTypes, contribution: contributionTypes }
 
 export function DisbursementSourcesPage() {
+  const [params] = useSearchParams()
   const [purpose, setPurpose] = useState<Purpose>('expense')
   const [data, setData] = useState<Bootstrap>()
   const [reload, setReload] = useState(0)
@@ -46,6 +47,7 @@ export function DisbursementSourcesPage() {
   }
 
   const subtypes = subtypeChoices[purpose as keyof typeof subtypeChoices]
+  if (params.get('kind') === 'employee') return <Navigate replace to="/master-registries/employees?add=1" />
   return <div className="dis-page">
     <nav aria-label="Breadcrumb"><Link to="/payments">Payments &amp; Disbursements</Link> › Source Records</nav>
     <header className="dis-heading"><div><h1 className="sb-page-title">Payment Source Records</h1><p className="sb-page-description">Register additional payees and enter balances from existing source documents.</p></div></header>
@@ -76,14 +78,15 @@ export function DisbursementSourcesPage() {
         </fieldset>
         <div className="dis-actions"><button type="submit" className="dis-primary" disabled={saving}>Save Source Record</button></div>
       </form>
-      <form className="dis-panel dis-payment" onSubmit={(event) => void create(event, '/payees')}>
+      <form id="register-payee" className="dis-panel dis-payment" onSubmit={(event) => void create(event, '/payees')}>
         <h2>Register Payee</h2>
         <Field label="Payee Name"><input name="name" required maxLength={160} /></Field>
         <Field label="Payee Code"><input name="code" required maxLength={40} /></Field>
         <Field label="Payee Type"><select name="kind" required><Options values={{
-          employee: 'Employee', owner: 'Owner', agency: 'Government Agency', lender: 'Bank or Lender', external: 'Other Payee',
+          owner: 'Owner', agency: 'Government Agency', lender: 'Bank or Lender', external: 'Other Payee',
         }} /></select></Field>
         <button type="submit" className="dis-primary" disabled={saving}>Save Payee</button>
+        <Link to="/master-registries/employees">Manage Employees</Link>
         <p>Use the existing supplier and customer registries for those payee types.</p>
       </form>
     </div>}

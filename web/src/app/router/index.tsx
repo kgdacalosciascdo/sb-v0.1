@@ -6,6 +6,7 @@ import { HomePage } from '../../pages/home/HomePage'
 import { LoginPage } from '../../pages/auth/LoginPage'
 import { DashboardPage } from '../../pages/dashboard/DashboardPage'
 import { MasterRegistriesPage } from '../../pages/master-registries/MasterRegistriesPage'
+import { EmployeesPage } from '../../pages/master-registries/EmployeesPage'
 import { SettingsPage } from '../../pages/settings/SettingsPage'
 import { SalesPage } from '../../pages/sales/SalesPage'
 import { SalesHistoryPage } from '../../pages/sales/SalesHistoryPage'
@@ -23,6 +24,7 @@ import { DisbursementEntryPage } from '../../pages/payments/disbursements/Disbur
 import { DisbursementRecordsPage } from '../../pages/payments/disbursements/DisbursementRecordsPage'
 import { DisbursementSourcesPage } from '../../pages/payments/disbursements/DisbursementSourcesPage'
 import { InventoryPage } from '../../pages/inventory/InventoryPage'
+import { InventoryItemsPage } from '../../pages/inventory/InventoryItemsPage'
 import { CashAccountsPage } from '../../pages/cash-accounts/CashAccountsPage'
 import { ExpensesPage } from '../../pages/expenses/ExpensesPage'
 import { allNavigationItems } from '../../routes/navigation'
@@ -46,6 +48,7 @@ export function AppRouter() {
             <Route path="/home" element={<Navigate replace to="/" />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/master-registries" element={<MasterRegistriesPage />} />
+            <Route path="/master-registries/employees" element={<EmployeesPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/sales" element={<SalesPage />} />
             <Route path="/sales/history" element={<SalesHistoryPage />} />
@@ -66,6 +69,7 @@ export function AppRouter() {
             <Route path="/payments/history" element={<DisbursementRecordsPage />} />
             <Route path="/payments/sources" element={<DisbursementSourcesPage />} />
             <Route path="/inventory" element={<InventoryPage />} />
+            <Route path="/inventory/items" element={<InventoryItemsPage />} />
             <Route path="/cash-accounts" element={<CashAccountsPage />} />
             <Route path="/expenses" element={<ExpensesPage />} />
             {comingSoonItems

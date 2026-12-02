@@ -12,4 +12,6 @@ class DisbursementPayee extends Model
     protected $guarded = [];
 
     protected $hidden = ['company_id'];
+
+    protected $casts = ['is_active' => 'boolean'];
 }

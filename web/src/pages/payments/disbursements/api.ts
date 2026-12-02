@@ -7,6 +7,7 @@ export const purposes = {
   supplier_advance: 'Supplier Advance',
   employee_advance: 'Employee Cash Advance',
   employee_loan: 'Employee Loan',
+  employee_benefit: 'Employee Benefit',
   deposit: 'Refundable Deposit',
   loan_repayment: 'Loan Repayment',
   card_payment: 'Credit Card Bill Payment',
@@ -21,6 +22,7 @@ export const payeeKinds: Record<Purpose, string[]> = {
   supplier: ['supplier'], expense: ['supplier', 'external'],
   owner_withdrawal: ['owner'], supplier_advance: ['supplier'],
   employee_advance: ['employee'], employee_loan: ['employee'],
+  employee_benefit: ['employee'],
   deposit: ['supplier', 'external'], loan_repayment: ['lender'], card_payment: ['lender'],
   customer_refund: ['customer'], tax: ['agency'], contribution: ['agency'],
   general: ['supplier', 'external', 'employee', 'owner', 'agency', 'lender', 'customer'],
@@ -109,14 +111,14 @@ export class DisbursementError extends Error {
 }
 const pending = new Map<string, Promise<unknown>>()
 
-export function request<T>(path = '', payload?: object, key?: string): Promise<T> {
+export function request<T>(path = '', payload?: object, key?: string, writeMethod: 'POST' | 'PATCH' = 'POST'): Promise<T> {
   const url = endpoint + path
   if (payload === undefined) {
     const existing = pending.get(url)
     if (existing) return existing as Promise<T>
   }
   const response = fetch(url, {
-    method: payload === undefined ? 'GET' : 'POST',
+    method: payload === undefined ? 'GET' : writeMethod,
     headers: {
       Accept: 'application/json',
       ...(payload === undefined ? {} : { 'Content-Type': 'application/json' }),
