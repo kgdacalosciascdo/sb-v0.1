@@ -1,0 +1,250 @@
+.sb-splash {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background: #218dcb;
+  color: #fff;
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+
+.sb-splash--exiting {
+  opacity: 0;
+}
+
+.sb-splash__content {
+  display: flex;
+  width: min(100%, 1320px);
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+.sb-splash__brand {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 30px);
+}
+
+.sb-splash .sb-splash__mark .brand-symbol {
+  width: clamp(72px, 6vw, 116px);
+  height: clamp(72px, 6vw, 116px);
+}
+
+.sb-splash .sb-splash__mark {
+  opacity: 0;
+  animation: sb-splash-logo-enter 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-splash .sb-splash__mark .brand-symbol svg {
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
+
+.sb-splash__wordmark {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(58px, 4.5vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.sb-splash__letter {
+  display: inline-block;
+  opacity: 0;
+  animation: sb-splash-letter-drop 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-splash__letter--accent {
+  color: #91cff1;
+}
+
+.sb-splash__one {
+  position: relative;
+  display: grid;
+  width: clamp(76px, 5.5vw, 108px);
+  flex: 0 0 auto;
+  aspect-ratio: 100 / 116;
+  place-items: center;
+  opacity: 0;
+  animation: sb-splash-icon-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) 930ms both;
+}
+
+.sb-splash__one svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sb-splash__one polygon {
+  fill: transparent;
+  stroke: #96d2f3;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.sb-splash__one span {
+  padding-bottom: 2px;
+  color: #99d3f2;
+  font-size: clamp(38px, 3vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.sb-splash__tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(34px, 4vw, 68px);
+  font-size: clamp(24px, 2.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.sb-splash__tagline-line {
+  margin: 0;
+  opacity: 0;
+  animation: sb-splash-tagline-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-splash__tagline-line--first {
+  animation-delay: 1230ms;
+}
+
+.sb-splash__tagline-line--second {
+  animation-delay: 1380ms;
+}
+
+@keyframes sb-splash-logo-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sb-splash-letter-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sb-splash-icon-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sb-splash-tagline-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .sb-splash__content {
+    padding: 20px 12px;
+  }
+
+  .sb-splash__brand {
+    gap: clamp(6px, 2vw, 12px);
+  }
+
+  .sb-splash .sb-splash__mark .brand-symbol {
+    width: clamp(44px, 13vw, 72px);
+    height: clamp(44px, 13vw, 72px);
+  }
+
+  .sb-splash__wordmark {
+    font-size: clamp(32px, 8.5vw, 54px);
+    letter-spacing: -0.05em;
+  }
+
+  .sb-splash__one {
+    width: clamp(38px, 10vw, 64px);
+  }
+
+  .sb-splash__one span {
+    font-size: clamp(24px, 6vw, 38px);
+  }
+
+  .sb-splash__tagline {
+    margin-top: 32px;
+    font-size: clamp(18px, 5vw, 30px);
+  }
+}
+
+@media (max-width: 360px) {
+  .sb-splash__content {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .sb-splash__brand {
+    gap: 5px;
+  }
+
+  .sb-splash .sb-splash__mark .brand-symbol {
+    width: 42px;
+    height: 42px;
+  }
+
+  .sb-splash__wordmark {
+    font-size: 30px;
+  }
+
+  .sb-splash__one {
+    width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-splash,
+  .sb-splash * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sb-splash__mark,
+  .sb-splash__letter,
+  .sb-splash__one,
+  .sb-splash__tagline-line {
+    opacity: 1;
+    transform: none;
+  }
+}

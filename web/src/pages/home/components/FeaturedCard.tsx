@@ -37,38 +37,38 @@ export function FeaturedCard() {
   }, [closeExpandedVideo, isVideoExpanded])
 
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-col rounded-xl border border-[#82cbea] bg-[#c7e8f5] px-[1.3rem] py-3 shadow-none max-[36rem]:px-[1rem]">
-      <div className="grid h-full min-h-0 grid-cols-1 gap-3.5 sm:grid-cols-[0.83fr_1.17fr]">
+    <div className="flex min-w-0 flex-col rounded-xl border border-[#b5dcec] bg-[#d9f0f8] px-4 py-3 shadow-none">
+      <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[0.83fr_1.17fr]">
         {/* Left Column: Featured, Title, Divider, Body, Learn more */}
-        <div className="flex min-h-0 flex-col">
+        <div className="flex min-w-0 flex-col">
           {/* Featured Header */}
           <div className="flex items-center gap-1.5">
-            <Star aria-hidden="true" className="size-4.5 fill-[#3aa4e8] text-[#3aa4e8]" />
-            <h2 className="text-[15px] font-bold text-[#211760]">Featured</h2>
+            <Star aria-hidden="true" className="size-6 fill-[#3aa4e8] text-[#3aa4e8]" />
+            <h2 className="text-[16px] font-semibold text-[#211760]">Featured</h2>
           </div>
 
           {/* Title */}
-          <h3 className="mt-2 text-[13px] font-bold leading-tight text-slate-900">
-            What is<br />SimpleBIZ One (SB1)?
+          <h3 className="mt-1.5 text-[15px] font-semibold leading-tight text-slate-900">
+            What is SimpleBIZ One (SB1)?
           </h3>
 
           {/* Subtle Divider */}
-          <div className="my-1.5 h-px w-full bg-[#82cbea]" />
+          <div className="my-1 h-px w-full bg-[#b5dcec]" />
 
           {/* Description Text */}
-          <p className="min-h-0 text-[clamp(0.7rem,0.82vw,0.78rem)] leading-[1.9] text-slate-800 max-[80rem]:text-[0.68rem] max-[80rem]:leading-[1.55]">
+          <p className="m-0 text-[13px] font-normal leading-[1.45] text-slate-800">
             SimpleBIZ One offers a simpler, faster way to manage your day-to-day business activities. Discover intuitive workspaces, guided setup, and practical tools that help you stay organized, in control, and ready to grow.
           </p>
 
           {/* Learn More Button directly below paragraph, aligned right */}
           <div className="mt-[0.35rem] flex justify-end">
-            <Link className="inline-flex items-center justify-center rounded-md bg-[#0b86c7] px-[0.45rem] py-[0.18rem] text-[0.62rem] leading-[1.2] text-white transition hover:bg-[#086795]" to="/dashboard">Learn More</Link>
+            <Link className="inline-flex items-center justify-center rounded-md bg-[#0b86c7] px-[0.45rem] py-[0.18rem] text-[13px] font-medium leading-[1.2] text-white transition hover:bg-[#086795]" to="/learning?video=introduction">Learn More</Link>
           </div>
         </div>
 
         {/* Right Column: Tablet Dashboard Preview + Updates & Notices */}
-        <div className="flex min-h-0 flex-col pt-3">
-          {/* Tablet Mockup Preview (Lowered more) */}
+        <div className="flex min-w-0 flex-col">
+          {/* Dashboard preview */}
           <div className="overflow-hidden rounded-lg border border-slate-900 bg-white shadow-none">
             <button
               ref={previewButtonRef}
@@ -96,28 +96,28 @@ export function FeaturedCard() {
           </div>
 
           {/* Updates & Notices Section immediately below preview */}
-          <div className="relative top-5 mt-2">
+          <div className="mt-2">
             {/* Header with Authentic Blue Megaphone */}
             <div className="flex items-center gap-2">
-              <span className="text-[13.5px] font-bold text-slate-900 sm:text-[14px]">
+              <span className="text-[15px] font-semibold text-slate-900">
                 Updates &amp; Notices
               </span>
               <Megaphone
                 aria-hidden="true"
-                className="size-4.5 fill-[#38bdf8] text-[#00a2e8] -rotate-12"
+                className="size-6 fill-[#38bdf8] text-[#00a2e8] -rotate-12"
               />
             </div>
 
             {/* Subtle Divider */}
-            <div className="my-1.5 h-px w-full bg-[#82cbea]" />
+            <div className="my-1.5 h-px w-full bg-[#b5dcec]" />
 
             {/* Maintenance Info + Options Ellipsis */}
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13px]">
+                <div className="text-[14px] font-semibold leading-tight text-slate-900">
                   Scheduled maintenance
                 </div>
-                <div className="mt-1 text-[11px] leading-tight text-slate-700 sm:text-[11.5px]">
+                <div className="mt-1 text-[13px] font-normal leading-tight text-slate-700">
                   29 August 2026, 1:00-2:00 AM
                 </div>
               </div>

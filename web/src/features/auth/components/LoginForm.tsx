@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 
 interface LoginFormProps {
-  onSignIn: (remember: boolean) => void
+  onSignIn: (remember: boolean, identifier: string) => void
   onNotice: (message: string) => void
 }
 
@@ -24,7 +24,7 @@ export function LoginForm({ onSignIn, onNotice }: LoginFormProps) {
     event.preventDefault()
     onNotice('')
     if (enteringPassword) {
-      if (password.trim()) onSignIn(remember)
+      if (password.trim()) onSignIn(remember, identifier.trim())
       else setError('Enter a preview password.')
       return
     }

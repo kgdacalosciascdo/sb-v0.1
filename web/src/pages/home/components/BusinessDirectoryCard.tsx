@@ -15,7 +15,7 @@ export function BusinessDirectoryCard() {
   }
 
   return (
-    <div className="relative flex h-full min-h-0 min-w-0 flex-col justify-between gap-[0.3rem] overflow-visible rounded-[0.8rem] border border-[#efc342] bg-[#f7f2e5] p-3 shadow-none max-[36rem]:min-h-[12rem]">
+    <div className="relative flex min-w-0 flex-col gap-[0.4rem] overflow-visible rounded-[0.8rem] border border-[#efc342] bg-[#f7f2e5] p-3 shadow-none">
       <svg className="pointer-events-none absolute left-[-0.5rem] top-[0.3rem] z-10 h-[5.8rem] w-[7rem] max-w-none select-none max-[36rem]:h-[5.4rem] max-[36rem]:w-[6rem]" viewBox="0 0 112 105" preserveAspectRatio="none" aria-hidden="true">
         <path d="M65 64 81 73v18l-16 9-16-9V73l16-9Z" fill="#ffe9a3" opacity=".72" />
         <path d="M81 35 97 44v18l-16 9-16-9V44l16-9Z" fill="#f8d95d" opacity=".62" />

@@ -31,41 +31,41 @@ export function GettingStartedCard() {
   const completedCount = steps.filter((s) => s.completed).length
 
   return (
-    <div id="getting-started" className="flex h-full min-h-0 min-w-0 flex-col justify-between rounded-xl border border-[#82cbea] bg-[#c7e8f5] p-3 shadow-none scroll-mt-20">
+    <div id="getting-started" className="flex min-w-0 flex-col gap-2 rounded-xl border-2 border-[#3fa9f5] bg-[#d9f0f8] p-3 shadow-none scroll-mt-20">
       {/* Header */}
-      <div className="mb-2 flex items-center gap-2">
-        <Rocket aria-hidden="true" className="size-4.5 text-sky-500" />
-        <h2 className="text-[15px] font-bold text-[#211760]">Getting Started</h2>
+      <div className="flex items-center gap-2">
+        <Rocket aria-hidden="true" className="size-6 text-sky-500" />
+        <h2 className="text-[16px] font-semibold text-[#211760]">Getting Started</h2>
       </div>
 
-      {/* Checklist Items Distributed to Occupy All Vertical Space */}
-      <ul className="flex flex-1 flex-col justify-between py-1" role="list">
+      {/* Compact setup checklist */}
+      <ul className="flex flex-col gap-0.5" role="list">
         {steps.map((step) => (
           <li key={step.id}>
             <button
               type="button"
               aria-pressed={step.completed}
               onClick={() => toggleStep(step.id)}
-              className="group flex w-full items-center justify-between gap-1 rounded-lg py-0.5 text-left transition hover:bg-emerald-200/50"
+              className="group flex min-h-8 w-full items-center justify-between gap-1 rounded-lg py-0.5 text-left transition hover:bg-emerald-200/50"
             >
               <div className="flex items-center gap-1.5">
                 {step.completed ? (
                   <CheckCircle2
                     aria-hidden="true"
-                    className="size-4 shrink-0 text-[#211760]"
+                    className="size-[18px] shrink-0 text-[#211760]"
                     strokeWidth={2.2}
                   />
                 ) : (
                   <Circle
                     aria-hidden="true"
-                    className="size-4 shrink-0 text-[#38bdf8]"
+                    className="size-[18px] shrink-0 text-[#38bdf8]"
                     strokeWidth={1.8}
                   />
                 )}
                 <span
-                  className={`text-[12px] leading-tight ${step.completed
+                  className={`text-[13px] leading-tight ${step.completed
                     ? 'font-medium text-slate-900'
-                    : 'text-slate-800'
+                    : 'font-normal text-slate-800'
                     }`}
                 >
                   {step.label}
@@ -73,7 +73,7 @@ export function GettingStartedCard() {
               </div>
               <ChevronRight
                 aria-hidden="true"
-                className="size-3.5 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-800"
+                className="size-[14px] text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-800"
               />
             </button>
           </li>
@@ -81,7 +81,7 @@ export function GettingStartedCard() {
       </ul>
 
       {/* Counter Footer */}
-      <div className="pt-2 text-center text-[11px] text-slate-700">
+      <div className="pt-1 text-center text-[12px] font-normal leading-tight text-slate-700">
         {completedCount} of {steps.length} steps completed
       </div>
     </div>

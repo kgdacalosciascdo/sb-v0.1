@@ -33,6 +33,7 @@ The repository currently stores the authoritative MDS files in `modules/` and th
 ## Frontend organization
 
 - `src/app/` — application composition and centralized router.
+
 - `src/components/layout/` — reusable AppShell, Sidebar, and Navbar pieces.
 - `src/components/ui/` — reserved for low-level shared UI primitives.
 - `src/features/auth/` — temporary development-only login preview flow.
