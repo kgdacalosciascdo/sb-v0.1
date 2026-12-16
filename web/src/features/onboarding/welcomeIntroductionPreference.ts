@@ -13,13 +13,11 @@ function fallbackIdentifierHash(value: string) {
   return `${(first >>> 0).toString(16).padStart(8, '0')}${(second >>> 0).toString(16).padStart(8, '0')}`
 }
 
-export async function createDemoProfileKey(identifier?: string | null) {
-  const trimmed = identifier?.trim().toLocaleLowerCase('en-US')
+export async function createDemoProfileKey(username?: string | null) {
+  const trimmed = username?.trim().toLocaleLowerCase('en-US')
   if (!trimmed) return null
 
-  const normalized = trimmed.includes('@')
-    ? trimmed
-    : trimmed.replace(/[\s().-]/g, '')
+  const normalized = trimmed
 
   try {
     const digest = await globalThis.crypto.subtle.digest(

@@ -26,8 +26,8 @@ export function LoginPage() {
   const [welcomeProfileKey, setWelcomeProfileKey] = useState<string | null>(null)
   const [showWelcomeAfterSplash, setShowWelcomeAfterSplash] = useState(false)
 
-  async function enterPreview(remember = false, identifier?: string) {
-    const profileKey = await createDemoProfileKey(identifier)
+  async function enterPreview(remember = false, username?: string) {
+    const profileKey = await createDemoProfileKey(username)
     setDemoAuthenticated(remember, profileKey)
     if (!isDemoAuthenticated()) {
       setNotice('This browser could not start a demo session. Check its storage settings and try again.')
@@ -64,7 +64,7 @@ export function LoginPage() {
       <div className="login-frame">
         <section className="login-panel" aria-labelledby="login-title">
           <div className="login-shortcuts">
-            <button type="button" onClick={() => setNotice('Account recovery is unavailable in the demo. Use Try SimpleBIZ to continue.')}>Forgot email?</button>
+            <button type="button" onClick={() => setNotice('Account recovery is unavailable in the demo. Use Try SimpleBIZ to continue.')}>Forgot username?</button>
             <span aria-hidden="true">|</span>
             <button type="button" onClick={() => enterPreview()}>Try SimpleBIZ &mdash; no account needed</button>
           </div>

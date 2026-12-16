@@ -1,8 +1,8 @@
 import { LandingActionCards, type LandingAction } from '../../../components/common/LandingActionCards'
-import cashierImg from '../../../assets/icons/cashier.png'
-import customerLedgerImg from '../../../assets/icons/Cusutomer-ledger.png'
-import cashHandImg from '../../../assets/icons/cash-hand.png'
-import cashShortImg from '../../../assets/icons/cash-short.png'
+import cashierIcon from '../../../assets/new-svg/cashier.svg'
+import customerIcon from '../../../assets/new-svg/customers.svg'
+import cashCollectionIcon from '../../../assets/new-svg/cash-hand.svg'
+import cashRemittanceIcon from '../../../assets/new-svg/cash-remitance.svg'
 
 const ACTION_CARDS: LandingAction[] = [
   {
@@ -10,7 +10,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Cash Sales',
     description: 'Create a sales transaction paid in cash.',
     buttonText: 'New Sale',
-    icon: cashierImg,
+    icon: cashierIcon,
     route: '/sales/entry?mode=cash',
   },
   {
@@ -18,7 +18,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Credit Sales',
     description: 'Create a credit sale.',
     buttonText: 'New Sale',
-    icon: cashierImg,
+    icon: cashierIcon,
     route: '/sales/entry?mode=credit',
   },
   {
@@ -26,7 +26,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Customer',
     description: 'Create a new customer record',
     buttonText: 'New Customer',
-    icon: customerLedgerImg,
+    icon: customerIcon,
     route: '/collections/receive-payment?view=customer',
   },
   {
@@ -34,7 +34,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Collections',
     description: 'Receive money from payment of customer receivables.',
     buttonText: 'Receive Payment',
-    icon: cashHandImg,
+    icon: cashCollectionIcon,
     route: '/collections/receive-payment',
   },
   {
@@ -42,7 +42,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Cash Remittance',
     description: 'Record the remittance of collected cash.',
     buttonText: 'Record Remittance',
-    icon: cashShortImg,
+    icon: cashRemittanceIcon,
   },
 ]
 

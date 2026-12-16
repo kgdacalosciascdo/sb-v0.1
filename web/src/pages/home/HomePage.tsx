@@ -106,11 +106,13 @@ export function HomePage() {
         <section className="home-layout__card home-layout__listing" aria-label="Your Business Listing">
           <YourListingCard />
         </section>
-        <section className="home-layout__card home-layout__marketplace" aria-label="SimpleBEE Marketplace">
-          <BusinessDirectoryCard />
-        </section>
-        <section className="home-layout__card home-layout__mastermind" aria-label="SimpleBIZ Mastermind">
-          <MastermindCard />
+        <section className="home-layout__promos" aria-label="SimpleBEE Marketplace and SimpleBIZ Mastermind">
+          <section className="home-layout__card home-layout__marketplace" aria-label="SimpleBEE Marketplace">
+            <BusinessDirectoryCard />
+          </section>
+          <section className="home-layout__card home-layout__mastermind" aria-label="SimpleBIZ Mastermind">
+            <MastermindCard />
+          </section>
         </section>
       </section>
 

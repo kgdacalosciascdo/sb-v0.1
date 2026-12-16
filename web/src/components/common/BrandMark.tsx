@@ -1,21 +1,31 @@
 import { cn } from '../../lib/cn'
+import palmLogo from '../../assets/logo-svg/logo.svg'
+import productWordmark from '../../assets/webp/logo.webp'
 
 type BrandMarkProps = {
   compact?: boolean
   className?: string
   showEdition?: boolean
+  useLogoAssets?: boolean
 }
 
-export function BrandMark({ compact = false, className, showEdition = true }: BrandMarkProps) {
+export function BrandMark({ compact = false, className, showEdition = true, useLogoAssets = false }: BrandMarkProps) {
   return (
     <div className={cn('flex items-center gap-2.5', className)}>
       <div className="brand-symbol relative flex size-9 shrink-0 items-center justify-center">
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="size-8.5 shrink-0 drop-shadow-sm"
-        >
+        {useLogoAssets ? (
+          <img
+            alt={compact ? 'SimpleBIZ' : ''}
+            className="size-full object-contain drop-shadow-sm"
+            src={palmLogo}
+          />
+        ) : (
+          <svg
+            viewBox="0 0 36 36"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="size-8.5 shrink-0 drop-shadow-sm"
+          >
           {/* Sandy Island Base */}
           <ellipse cx="18" cy="31" rx="11" ry="3.5" fill="#fde047" stroke="#ca8a04" strokeWidth="0.8" />
           <ellipse cx="20" cy="30.5" rx="7" ry="2" fill="#fef08a" opacity="0.6" />
@@ -70,13 +80,22 @@ export function BrandMark({ compact = false, className, showEdition = true }: Br
             stroke="#16a34a"
             strokeWidth="0.7"
           />
-        </svg>
+          </svg>
+        )}
       </div>
       {!compact && (
-        <span className="brand-wordmark whitespace-nowrap text-xl font-bold tracking-tight text-white drop-shadow-sm">
-          Simple<span className="text-[#90d4f7]">BIZ</span>
-          {showEdition && <sup className="ml-0.5 align-super text-[0.65rem] font-bold text-[#84f36e]">1</sup>}
-        </span>
+        showEdition && useLogoAssets ? (
+          <img
+            alt="SimpleBIZ One"
+            className="brand-wordmark block h-auto w-28 shrink-0 object-contain drop-shadow-sm sm:w-32"
+            src={productWordmark}
+          />
+        ) : (
+          <span className="brand-wordmark whitespace-nowrap text-xl font-bold tracking-tight text-white drop-shadow-sm">
+            Simple<span className="text-[#90d4f7]">BIZ</span>
+            {showEdition && <sup className="ml-0.5 align-super text-[0.65rem] font-bold text-[#84f36e]">1</sup>}
+          </span>
+        )
       )}
     </div>
   )

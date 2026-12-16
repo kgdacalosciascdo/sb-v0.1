@@ -231,7 +231,7 @@ details[open] > summary > .workspace-summary-chevron { transform: rotate(180deg)
   background: #e8e8e8;
 }
 .workspace-master-registries .workspace-action-art > span > :is(img, svg) { width: 78%; height: 78%; object-fit: contain; }
-.workspace-master-registries .workspace-action-art > span > img { transform: scale(1.6); }
+.workspace-master-registries .workspace-action-art > span > img { transform: scale(1.15); }
 .registry-quick-actions[data-open="false"], .settings-changes:not([open]) { align-self: start; }
 .registry-quick-button {
   display: flex;
@@ -317,6 +317,7 @@ a.registry-quick-button:hover { background: #1269ad; }
   .workspace-master-registries .registry-workspaces { grid-column: span 4; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .workspace-master-registries .registry-summary { grid-column: 1 / span 4; grid-row: 2; }
   .workspace-master-registries .registry-quick-actions { grid-column: 5; grid-row: 1; }
+  .workspace-master-registries .registry-quick-actions[data-open="true"] { min-height: 34rem; }
   .workspace-master-registries .registry-data-tools { grid-column: 5; grid-row: 2; }
   .workspace-settings .settings-changes { grid-column: 5; grid-row: 2; }
 }

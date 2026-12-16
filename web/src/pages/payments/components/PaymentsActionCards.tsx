@@ -1,7 +1,7 @@
 import { LandingActionCards, type LandingAction } from '../../../components/common/LandingActionCards'
-import paySupplierImg from '../../../assets/icons/pay-supplier.png'
+import paySupplierIcon from '../../../assets/new-svg/pay-suppliers.svg'
 import walletImg from '../../../assets/icons/wallet.png'
-import penImg from '../../../assets/icons/pen.png'
+import disbursementIcon from '../../../assets/svg/disburse.svg'
 
 const ACTION_CARDS: LandingAction[] = [
   {
@@ -9,7 +9,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Pay Supplier',
     description: 'Settle an outstanding supplier payable.',
     buttonText: 'Pay Supplier',
-    icon: paySupplierImg,
+    icon: paySupplierIcon,
     route: '/payments/entry?purpose=supplier',
   },
   {
@@ -25,7 +25,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Other Payments',
     description: 'Record a payment that is neither a supplier nor an expense payment.',
     buttonText: 'Make Payment',
-    icon: penImg,
+    icon: disbursementIcon,
     route: '/payments/entry',
   },
 ]

@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from 'react'
 import { RotateCcw } from 'lucide-react'
-import cashAccountsIcon from '../../assets/icons/cash-accounts.png'
+import cashAccountsIcon from '../../assets/new-svg/cash-accounts.svg'
 import { CashAccountsActionCards } from './components/CashAccountsActionCards'
 import { CashAccountsNeedsAttentionCard } from './components/CashAccountsNeedsAttentionCard'
 import { CashAccountsOverviewCard } from './components/CashAccountsOverviewCard'

@@ -11,6 +11,7 @@ import expensesIcon from '../../assets/icons/wallet.png'
 import missionAvatar from '../../assets/webp/our-mission-avatar.webp'
 import philosophyImage from '../../assets/webp/philosophy.webp'
 import { BrandMark as BrandMarkComponent } from '../../components/common/BrandMark'
+import { AboutContentPanel } from './AboutContentPanel'
 import './about-simplebiz-page.css'
 
 type AboutSection = 'vision' | 'mission' | 'philosophy' | 'product-information'
@@ -291,7 +292,7 @@ export function AboutSimpleBizPage() {
 
       <header className="about-page-heading">
         <div className="about-page-title-group">
-          <BrandMarkComponent className="about-page-palm" compact />
+          <BrandMarkComponent className="about-page-palm" compact useLogoAssets />
           <h1>About SimpleBIZ</h1>
         </div>
         <Link className="about-back-link" to="/help">
@@ -323,19 +324,12 @@ export function AboutSimpleBizPage() {
           })}
         </div>
 
-        <div
-          aria-labelledby={`about-tab-${activeSection}`}
-          aria-live="polite"
-          className="about-section-frame"
-          id="about-section-panel"
-          role="tabpanel"
-          tabIndex={0}
-        >
+        <AboutContentPanel labelledBy={`about-tab-${activeSection}`}>
           <AboutSectionContent section={activeSection} />
-        </div>
+        </AboutContentPanel>
 
         <footer className="about-brand-footer">
-          <BrandMarkComponent className="about-footer-brand" />
+          <BrandMarkComponent className="about-footer-brand" useLogoAssets />
           <p>One solution. Business made simple.</p>
         </footer>
       </section>

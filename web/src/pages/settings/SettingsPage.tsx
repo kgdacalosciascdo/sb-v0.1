@@ -119,21 +119,23 @@ export function SettingsPage() {
           )
         })}
 
-        <details className="settings-changes" open={showRecentChanges}>
-          <summary className="flex cursor-pointer items-center gap-2 border-b border-slate-200 pb-2">
-            <List aria-hidden="true" className="size-4 text-slate-800" />
-            <h2 className="text-sm font-semibold text-slate-900">Recent Changes</h2>
-            <ChevronDown aria-hidden="true" className="workspace-summary-chevron ml-auto size-4 shrink-0 text-slate-500" />
+        <details className="settings-changes flex flex-col !rounded-[12px] !p-3" open={showRecentChanges}>
+          <summary className="flex min-h-9 cursor-pointer items-center gap-3 border-b border-slate-200/80 pb-2">
+            <List aria-hidden="true" className="size-[22px] shrink-0 text-slate-800" strokeWidth={2.2} />
+            <h2 className="!m-0 !text-[19px] !font-medium leading-tight text-slate-900">Recent Changes</h2>
+            <ChevronDown aria-hidden="true" className="workspace-summary-chevron ml-auto size-5 shrink-0 text-slate-500" />
           </summary>
-          <ul className="mt-2.5 space-y-2">
-            {recentChanges.map(([title, detail]) => (
-              <li key={title}>
-                <p className="text-[10px] font-semibold leading-tight text-slate-700">{title}</p>
-                <p className="mt-0.5 text-[9px] leading-tight text-slate-400">{detail}</p>
-              </li>
-            ))}
-          </ul>
-          <button className="mt-2 w-full text-right text-[10px] font-medium text-sky-600 hover:text-sky-800" type="button" disabled>View all</button>
+          <div className="flex flex-1 flex-col">
+            <ul className="mt-2.5 space-y-[10px]">
+              {recentChanges.map(([title, detail]) => (
+                <li key={title}>
+                  <p className="text-[13px] font-medium leading-tight text-slate-800">{title}</p>
+                  <p className="mt-0.5 text-xs leading-tight text-slate-500">{detail}</p>
+                </li>
+              ))}
+            </ul>
+            <button className="mt-auto self-end pt-3 text-[12px] font-normal text-slate-500 hover:text-slate-700" type="button" disabled>View all</button>
+          </div>
         </details>
       </section>
     </div>

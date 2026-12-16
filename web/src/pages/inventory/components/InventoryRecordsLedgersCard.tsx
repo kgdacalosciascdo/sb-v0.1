@@ -1,13 +1,13 @@
 import { ChevronDown, GripVertical, LayoutGrid } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
-import cartonImg from '../../../assets/icons/carton.png'
-import receiveItemsImg from '../../../assets/icons/receive-items.png'
-import truckImg from '../../../assets/icons/truck.png'
-import purchaseReturnImg from '../../../assets/icons/purchase-return.png'
-import penImg from '../../../assets/icons/pen.png'
-import overdueImg from '../../../assets/icons/overdue-accounts.png'
-import cashAccountsImg from '../../../assets/icons/cash-accounts.png'
-import walletImg from '../../../assets/icons/wallet.png'
+import cartonIcon from '../../../assets/new-svg/carton.svg'
+import receiptHistoryIcon from '../../../assets/new-svg/receipt-history.svg'
+import truckIcon from '../../../assets/new-svg/truck.svg'
+import settingsIcon from '../../../assets/new-svg/settings.svg'
+import physicalCountIcon from '../../../assets/new-svg/physical-count.svg'
+import overdueAccountsIcon from '../../../assets/new-svg/overdue-accounts.svg'
+import cashAccountsIcon from '../../../assets/new-svg/cash-accounts.svg'
+import moneyIcon from '../../../assets/new-svg/money.svg'
 
 interface LedgerItem {
   id: string
@@ -20,49 +20,49 @@ const INVENTORY_LEDGERS: LedgerItem[] = [
   {
     id: 'stock-ledger',
     label: 'Stock Ledger',
-    icon: cartonImg,
+    icon: cartonIcon,
     href: '#stock-ledger',
   },
   {
     id: 'receipts-history',
     label: 'Receipts History',
-    icon: receiveItemsImg,
+    icon: receiptHistoryIcon,
     href: '#receipts-history',
   },
   {
     id: 'issuance-history',
     label: 'Issuance History',
-    icon: truckImg,
+    icon: truckIcon,
     href: '#issuance-history',
   },
   {
     id: 'transfer-records',
     label: 'Transfer Records',
-    icon: cashAccountsImg,
+    icon: cashAccountsIcon,
     href: '#transfer-records',
   },
   {
     id: 'stock-adjustments',
     label: 'Stock Adjustments',
-    icon: penImg,
+    icon: settingsIcon,
     href: '#stock-adjustments',
   },
   {
     id: 'physical-counts',
     label: 'Physical Counts',
-    icon: purchaseReturnImg,
+    icon: physicalCountIcon,
     href: '#physical-counts',
   },
   {
     id: 'low-stock-alert',
     label: 'Low Stock Alert',
-    icon: overdueImg,
+    icon: overdueAccountsIcon,
     href: '#low-stock-alert',
   },
   {
     id: 'damaged-written-off',
     label: 'Damaged / Written-off',
-    icon: walletImg,
+    icon: moneyIcon,
     href: '#damaged-written-off',
   },
 ]

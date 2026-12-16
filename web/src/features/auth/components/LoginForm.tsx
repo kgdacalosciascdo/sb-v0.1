@@ -2,18 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 
 interface LoginFormProps {
-  onSignIn: (remember: boolean, identifier: string) => void
+  onSignIn: (remember: boolean, username: string) => void
   onNotice: (message: string) => void
 }
 
-function isValidIdentifier(value: string) {
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return true
-  const phone = value.replace(/[\s().-]/g, '')
-  return /^\+?\d{7,15}$/.test(phone)
-}
-
 export function LoginForm({ onSignIn, onNotice }: LoginFormProps) {
-  const [identifier, setIdentifier] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
@@ -24,13 +18,17 @@ export function LoginForm({ onSignIn, onNotice }: LoginFormProps) {
     event.preventDefault()
     onNotice('')
     if (enteringPassword) {
-      if (password.trim()) onSignIn(remember, identifier.trim())
+      if (password.trim()) onSignIn(remember, username.trim())
       else setError('Enter a preview password.')
       return
     }
 
-    if (!isValidIdentifier(identifier.trim())) {
-      setError('Enter a valid email address or phone number.')
+    if (!username.trim()) {
+      setError('Enter a username.')
+      return
+    }
+    if (/[\s@]/.test(username.trim())) {
+      setError('Use a username without spaces or @.')
       return
     }
     setError('')
@@ -46,7 +44,7 @@ export function LoginForm({ onSignIn, onNotice }: LoginFormProps) {
   }
 
   return (
-    <form className="login-form" noValidate onSubmit={submit}>
+    <form autoComplete="off" className="login-form" noValidate onSubmit={submit}>
       {enteringPassword ? (
         <div key="password">
           <label htmlFor="login-password">Preview password</label>
@@ -73,16 +71,19 @@ export function LoginForm({ onSignIn, onNotice }: LoginFormProps) {
           <label className="login-remember"><input checked={remember} onChange={(event) => setRemember(event.target.checked)} type="checkbox" /> Remember me</label>
         </div>
       ) : (
-        <div key="identifier">
-          <label htmlFor="login-identifier">Email or phone</label>
+        <div key="username">
+          <label htmlFor="login-username">Username</label>
           <input
             aria-describedby={error ? 'login-error' : undefined}
             aria-invalid={Boolean(error)}
-            autoComplete="username"
-            id="login-identifier"
-            onChange={(event) => setIdentifier(event.target.value)}
+            autoCapitalize="none"
+            autoComplete="off"
+            id="login-username"
+            name="username"
+            onChange={(event) => setUsername(event.target.value)}
+            spellCheck={false}
             type="text"
-            value={identifier}
+            value={username}
           />
         </div>
       )}

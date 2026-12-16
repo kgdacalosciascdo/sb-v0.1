@@ -68,6 +68,13 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
 
   function renderModuleLink(item: NavigationItem) {
     const Icon = item.icon
+    const iconScale = item.path === '/payments'
+      ? 1.05
+      : item.path === '/expenses'
+        ? 1.8
+      : ['/sales', '/collections', '/inventory'].includes(item.path)
+        ? 1.7
+        : 1.2
 
     return (
       <NavLink
@@ -97,12 +104,12 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
                   className="size-9 shrink-0 object-contain drop-shadow-xs"
                   src={item.imageIcon}
                   style={{
-                    transform: `scale(${item.path === '/payments' ? 1.05 : 1.8})`,
+                    transform: `scale(${iconScale})`,
                     transformOrigin: 'center',
                   }}
                 />
               ) : Icon ? (
-                <Icon aria-hidden="true" className="size-8 shrink-0" />
+                <Icon aria-hidden="true" className="size-8 shrink-0" strokeWidth={1.8} />
               ) : null}
             </div>
 
@@ -200,7 +207,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
             isCollapsed ? 'justify-center px-2' : 'justify-start',
           )}
         >
-          <BrandMark compact={isCollapsed} />
+          <BrandMark compact={isCollapsed} useLogoAssets />
           <button
             aria-label="Close navigation menu"
             className="ml-auto grid size-8 place-items-center rounded-lg text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:hidden"

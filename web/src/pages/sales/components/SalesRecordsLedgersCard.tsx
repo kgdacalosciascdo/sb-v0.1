@@ -1,14 +1,14 @@
 import { ChevronDown, LayoutGrid, GripVertical } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
 import { Link } from 'react-router-dom'
-import cashierImg from '../../../assets/icons/cashier.png'
-import cashHandImg from '../../../assets/icons/cash-hand.png'
-import customerLedgerImg from '../../../assets/icons/Cusutomer-ledger.png'
-import cashAccountsImg from '../../../assets/icons/cash-accounts.png'
-import overdueImg from '../../../assets/icons/overdue-accounts.png'
-import cartonImg from '../../../assets/icons/carton.png'
-import penImg from '../../../assets/icons/pen.png'
-import walletImg from '../../../assets/icons/wallet.png'
+import cashierIcon from '../../../assets/new-svg/cashier.svg'
+import cashCollectionIcon from '../../../assets/new-svg/cash-hand.svg'
+import customerIcon from '../../../assets/new-svg/customers.svg'
+import cashDrawerIcon from '../../../assets/new-svg/cash-drawer.svg'
+import overdueIcon from '../../../assets/new-svg/overdue-accounts.svg'
+import cartonIcon from '../../../assets/new-svg/carton.svg'
+import receiptsIcon from '../../../assets/new-svg/other-receipts.svg'
+import adjustmentsIcon from '../../../assets/new-svg/money.svg'
 
 interface LedgerItem {
   id: string
@@ -21,49 +21,49 @@ const SALES_LEDGERS: LedgerItem[] = [
   {
     id: 'sales-history',
     label: 'Sales History',
-    icon: cashierImg,
+    icon: cashierIcon,
     href: '/sales/history',
   },
   {
     id: 'collection-history',
     label: 'Collection History',
-    icon: cashHandImg,
+    icon: cashCollectionIcon,
     href: '#collection-history',
   },
   {
     id: 'customer-ledgers',
     label: 'Customer Ledgers',
-    icon: customerLedgerImg,
+    icon: customerIcon,
     href: '#customer-ledgers',
   },
   {
     id: 'cash-drawer-history',
     label: 'Cash Drawer History',
-    icon: cashAccountsImg,
+    icon: cashDrawerIcon,
     href: '#cash-drawer-history',
   },
   {
     id: 'overdue-accounts',
     label: 'Overdue Accounts',
-    icon: overdueImg,
+    icon: overdueIcon,
     href: '#overdue-accounts',
   },
   {
     id: 'sales-returns',
     label: 'Sales Returns',
-    icon: cartonImg,
+    icon: cartonIcon,
     href: '#sales-returns',
   },
   {
     id: 'voided-sales',
     label: 'Voided Sales',
-    icon: penImg,
+    icon: receiptsIcon,
     href: '#voided-sales',
   },
   {
     id: 'adjustments-memos',
     label: 'Adjustments & Memos',
-    icon: walletImg,
+    icon: adjustmentsIcon,
     href: '#adjustments-memos',
   },
 ]
@@ -132,10 +132,10 @@ export function SalesRecordsLedgersCard() {
                       src={item.icon}
                       alt=""
                       aria-hidden="true"
-                      className="h-14 sm:h-16 max-w-[72px] sm:max-w-[84px] object-contain transition duration-200 group-hover:scale-110 drop-shadow-xs"
+                      className="h-12 sm:h-14 max-w-[60px] sm:max-w-[72px] object-contain transition duration-200 group-hover:scale-110 drop-shadow-xs"
                     />
                   </div>
-                  <span className="mt-1 line-clamp-2 text-[11px] sm:text-[11.5px] font-medium leading-tight text-slate-800 group-hover:text-[#0288d1]">
+                  <span className="mt-1 line-clamp-2 text-[10px] sm:text-[10.5px] font-medium leading-tight text-slate-800 group-hover:text-[#0288d1]">
                     {item.label}
                   </span>
                 </Link>

@@ -1,10 +1,15 @@
 .about-simplebiz-page {
+  --about-content-panel-height: clamp(0rem, calc(100dvh - 40rem), 32rem);
+  --about-content-panel-padding: clamp(0.85rem, 1.6vw, 1.6rem);
+  --about-simplebiz-panel-height: max(0rem, min(calc(100dvh - 12rem), 52rem));
   min-width: 0;
   gap: clamp(0.5rem, 0.8vw, 1rem);
 }
 
 .about-breadcrumb {
   display: flex;
+  width: 92%;
+  justify-self: center;
   align-items: center;
   gap: 0.45rem;
   min-height: 1.25rem;
@@ -33,6 +38,8 @@
 
 .about-page-heading {
   display: flex;
+  width: 92%;
+  justify-self: center;
   min-width: 0;
   align-items: center;
   justify-content: space-between;
@@ -86,8 +93,11 @@
 
 .about-simplebiz-panel {
   display: flex;
+  box-sizing: border-box;
+  width: 92%;
+  justify-self: center;
   min-width: 0;
-  min-height: clamp(34rem, calc(100dvh - 18rem), 52rem);
+  height: var(--about-simplebiz-panel-height);
   flex-direction: column;
   gap: clamp(0.75rem, 1vw, 1.1rem);
   overflow: visible;
@@ -152,13 +162,16 @@
 
 .about-section-frame {
   display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 0;
   min-width: 0;
-  min-height: clamp(20rem, 40vh, 32rem);
-  flex: 1 1 auto;
+  min-height: var(--about-content-panel-height);
+  flex: 1 1 0;
   align-items: stretch;
   border: 1px solid #8fe4ff;
   border-radius: 0.65rem;
-  overflow: visible;
+  overflow: hidden;
   outline: none;
 }
 
@@ -168,12 +181,15 @@
 
 .about-vision-content {
   display: grid;
+  box-sizing: border-box;
   width: 100%;
+  height: 100%;
   min-width: 0;
+  min-height: 0;
   grid-template-columns: minmax(0, 1.08fr) minmax(17rem, 0.92fr);
   align-items: center;
   gap: clamp(0.75rem, 2vw, 2.25rem);
-  padding: clamp(0.85rem, 1.6vw, 1.6rem);
+  padding: var(--about-content-panel-padding);
   overflow: visible;
 }
 
@@ -220,6 +236,11 @@
 
 .about-mission-copy {
   gap: clamp(0.65rem, 1.05vw, 1rem);
+  padding-left: clamp(3rem, 4vw, 4.5rem);
+}
+
+.about-mission-content {
+  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.65fr);
 }
 
 .about-mission-copy h2 {
@@ -232,6 +253,12 @@
   font-size: clamp(1.125rem, 1.25vw, 1.25rem);
   font-weight: 400;
   line-height: 1.38;
+}
+
+@media (min-width: 1280px) {
+  .about-mission-intro {
+    white-space: nowrap;
+  }
 }
 
 .about-mission-statements {
@@ -275,6 +302,10 @@
   line-height: 1.16;
 }
 
+.about-product-information-content {
+  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.65fr);
+}
+
 .about-product-information-copy {
   display: flex;
   min-width: 0;
@@ -282,7 +313,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: clamp(1.25rem, 2vw, 2rem);
-  padding: clamp(1.25rem, 3.2vh, 2.75rem) 0 clamp(1rem, 2.5vh, 2rem) clamp(5rem, 7vw, 9rem);
+  padding: clamp(1.25rem, 3.2vh, 2.75rem) 0 clamp(1rem, 2.5vh, 2rem) clamp(3rem, 4vw, 4.5rem);
   color: #f8fcff;
 }
 
@@ -341,8 +372,14 @@
 
 .about-product-details > div {
   display: grid;
-  grid-template-columns: minmax(9rem, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 12.5rem minmax(0, 1fr);
   gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+@media (min-width: 1280px) {
+  .about-product-details dd {
+    white-space: nowrap;
+  }
 }
 
 .about-product-details dt,
@@ -435,7 +472,7 @@
 }
 
 .about-product-illustration {
-  width: min(100%, 20rem);
+  width: min(100%, 18rem);
 }
 
 .about-honeycomb-product-info .about-honeycomb-cell-center {
@@ -462,7 +499,7 @@
 .about-illustration-composition {
   position: relative;
   display: grid;
-  width: min(100%, 22rem);
+  width: min(100%, 18rem);
   grid-template-rows: auto 8px auto;
   overflow: visible;
   justify-self: center;
@@ -628,8 +665,11 @@
 }
 
 @media (max-width: 900px) {
+  .about-simplebiz-page {
+    --about-content-panel-padding: 1rem;
+  }
+
   .about-simplebiz-panel {
-    min-height: clamp(34rem, calc(100dvh - 16rem), 52rem);
     padding-inline: 4%;
   }
 
@@ -669,8 +709,12 @@
 }
 
 @media (max-width: 680px) {
+  .about-simplebiz-page {
+    --about-content-panel-padding: 1.15rem;
+  }
+
   .about-simplebiz-panel {
-    min-height: 0;
+    height: auto;
     padding: 0.85rem 1rem;
   }
 
@@ -695,8 +739,9 @@
   }
 
   .about-section-frame {
-    min-height: 0;
-    flex: 0 0 auto;
+    height: 50rem;
+    min-height: 50rem;
+    flex: 0 0 50rem;
   }
 
   .about-vision-content {
@@ -739,7 +784,7 @@
   }
 
   .about-mission-illustration {
-    width: min(100%, 17.5rem);
+    width: min(100%, 16rem);
   }
 
   .about-philosophy-copy h2 {
@@ -756,7 +801,7 @@
 
   .about-philosophy-illustration,
   .about-product-illustration {
-    width: min(100%, 20rem);
+    width: min(100%, 16rem);
   }
 
   .about-product-information-copy {
@@ -785,7 +830,7 @@
   }
 
   .about-illustration-composition {
-    width: min(100%, 22rem);
+    width: min(100%, 16rem);
   }
 
   .about-brand-footer {

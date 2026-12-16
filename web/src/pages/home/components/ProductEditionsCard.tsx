@@ -21,11 +21,12 @@ export function ProductEditionsCard({ currentEdition }: ProductEditionsCardProps
           const cardHeight = isCurrentEdition ? 'min-h-[5.75rem]' : defaultCardHeight
 
           return (
-            <section
+            <Link
               aria-label={`${name} edition${isCurrentEdition ? ', current edition' : ''}`}
-              className={`home-edition flex ${cardHeight} flex-none items-center gap-3 rounded-xl ${id === 'free' ? 'border-2' : 'border'} px-3 py-2`}
+              className={`home-edition flex ${cardHeight} flex-none items-center gap-3 rounded-xl ${id === 'free' ? 'border-2' : 'border'} px-3 py-2 no-underline transition-[transform,filter,box-shadow] duration-150 hover:-translate-y-0.5 hover:brightness-[0.98] hover:shadow-sm focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0879bd] motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0`}
               key={id}
               style={{ backgroundColor: colors.surface, borderColor: colors.border }}
+              to={`/product-editions#edition-${id}`}
             >
               <Icon
                 aria-hidden="true"
@@ -43,7 +44,7 @@ export function ProductEditionsCard({ currentEdition }: ProductEditionsCardProps
                   </span>
                 )}
               </div>
-            </section>
+            </Link>
           )
         })}
       </div>
@@ -53,7 +54,7 @@ export function ProductEditionsCard({ currentEdition }: ProductEditionsCardProps
       </p>
 
       <Link
-        className="mt-2 inline-flex min-h-8 items-center justify-center self-center rounded-md bg-[#0b91dc] px-3 py-1 text-[12px] font-medium text-white transition hover:bg-[#0879bd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0879bd]"
+        className="mt-2 inline-flex min-h-8 items-center justify-center self-center rounded-md bg-[#0b91dc] px-3 py-1 text-[12px] font-medium text-white transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:bg-[#0879bd] hover:shadow-sm focus-visible:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0879bd] motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0"
         to="/product-editions"
       >
         Explore Product Editions
