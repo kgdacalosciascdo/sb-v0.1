@@ -3,6 +3,10 @@ import { AppLayout } from '../../layouts/AppLayout'
 import { AuthLayout } from '../../layouts/AuthLayout'
 import { ComingSoonPage } from '../../pages/ComingSoonPage'
 import { HomePage } from '../../pages/home/HomePage'
+import { LearningSb1Page } from '../../pages/home/LearningSb1Page'
+import { ProductEditionsPage } from '../../pages/home/ProductEditionsPage'
+import { HelpPage } from '../../pages/help/HelpPage'
+import { AboutSimpleBizPage } from '../../pages/help/AboutSimpleBizPage'
 import { LoginPage } from '../../pages/auth/LoginPage'
 import { DashboardPage } from '../../pages/dashboard/DashboardPage'
 import { MasterRegistriesPage } from '../../pages/master-registries/MasterRegistriesPage'
@@ -30,7 +34,7 @@ import { ExpensesPage } from '../../pages/expenses/ExpensesPage'
 import { allNavigationItems } from '../../routes/navigation'
 import { ProtectedRoute, PublicOnlyRoute } from './guards'
 
-const comingSoonItems = allNavigationItems.filter((item) => item.isComingSoon)
+const comingSoonItems = allNavigationItems.filter((item) => item.isComingSoon && item.path !== '/help')
 
 export function AppRouter() {
   return (
@@ -46,10 +50,14 @@ export function AppRouter() {
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
             <Route path="/home" element={<Navigate replace to="/" />} />
+            <Route path="/learning" element={<LearningSb1Page />} />
+            <Route path="/product-editions" element={<ProductEditionsPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/master-registries" element={<MasterRegistriesPage />} />
             <Route path="/master-registries/employees" element={<EmployeesPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="/about-simplebiz" element={<AboutSimpleBizPage />} />
             <Route path="/sales" element={<SalesPage />} />
             <Route path="/sales/history" element={<SalesHistoryPage />} />
             <Route path="/sales/entry" element={<SalesEntryPage />} />

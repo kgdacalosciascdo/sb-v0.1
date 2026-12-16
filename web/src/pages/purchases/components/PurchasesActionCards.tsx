@@ -1,8 +1,8 @@
 import { LandingActionCards, type LandingAction } from '../../../components/common/LandingActionCards'
-import cashPurchaseImg from '../../../assets/icons/cash-purchase.png'
-import orderImg from '../../../assets/icons/purchase-order.png'
-import suppliersImg from '../../../assets/icons/simplebiz-purchases-truck-transparent.webp'
-import paySupplierImg from '../../../assets/icons/pay-supplier.png'
+import purchaseEntryIcon from '../../../assets/new-svg/cart-plus.svg'
+import purchaseOrderIcon from '../../../assets/new-svg/purcahse order.svg'
+import suppliersIcon from '../../../assets/new-svg/supplier.svg'
+import paySupplierIcon from '../../../assets/new-svg/pay-suppliers.svg'
 
 const ACTION_CARDS: LandingAction[] = [
   {
@@ -10,7 +10,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Purchase Entry',
     description: 'Record a new purchase.',
     buttonText: 'New Purchase',
-    icon: cashPurchaseImg,
+    icon: purchaseEntryIcon,
     route: '/purchases/entry?payment=full',
   },
   {
@@ -18,7 +18,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Purchase Order',
     description: 'Order goods from suppliers.',
     buttonText: 'New Order',
-    icon: orderImg,
+    icon: purchaseOrderIcon,
     route: '/purchases/orders?new=1',
   },
   {
@@ -26,7 +26,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Suppliers',
     description: 'Manage supplier records.',
     buttonText: 'Manage Supplier',
-    icon: suppliersImg,
+    icon: suppliersIcon,
     route: '/purchases/suppliers',
   },
   {
@@ -34,7 +34,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Pay Supplier',
     description: 'Settle an outstanding supplier payable.',
     buttonText: 'Pay Supplier',
-    icon: paySupplierImg,
+    icon: paySupplierIcon,
     route: '/payments/entry?purpose=supplier',
   },
 ]

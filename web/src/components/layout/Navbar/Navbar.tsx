@@ -9,6 +9,7 @@ import {
   Search,
   UserCircle,
 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 type NavbarProps = {
   isSidebarCollapsed: boolean
@@ -17,6 +18,7 @@ type NavbarProps = {
 }
 
 export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: NavbarProps) {
+  const navigate = useNavigate()
   const searchInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -87,6 +89,7 @@ export function Navbar({ isSidebarCollapsed, onMenuClick, onToggleSidebar }: Nav
           <button
             aria-label="Help and support"
             className="hidden size-9 place-items-center rounded-xl text-ink-900 transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 sm:grid"
+            onClick={() => navigate('/help')}
             type="button"
           >
             <CircleHelp aria-hidden="true" size={18} />

@@ -7,6 +7,7 @@ export interface LandingAction {
   description: string
   buttonText: string
   icon?: string
+  iconClassName?: string
   customIcon?: ReactNode
   route?: string
 }
@@ -26,10 +27,10 @@ export function LandingActionCards({
 
   return (
     <div className={`workspace-action-grid ${gridClassName}`}>
-      {cards.map(({ id, title, description, buttonText, icon, customIcon, route }) => (
+      {cards.map(({ id, title, description, buttonText, icon, iconClassName: actionIconClassName, customIcon, route }) => (
         <article className={`workspace-action ${cardClassName}`} key={id}>
           <div className="workspace-action-art" aria-hidden="true">
-            {icon ? <img src={icon} alt="" className={iconClassName} /> : customIcon}
+            {icon ? <img src={icon} alt="" className={actionIconClassName ?? iconClassName} /> : customIcon}
           </div>
           <h2>{title}</h2>
           <p>{description}</p>

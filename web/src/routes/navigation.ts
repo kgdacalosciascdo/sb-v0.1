@@ -14,14 +14,15 @@ import {
 } from "lucide-react";
 import type { NavigationItem } from "../types/navigation";
 
-import dashboardIcon from "../assets/icons/dashboard.png";
-import cashierIcon from "../assets/icons/cashier.png";
-import cashHandIcon from "../assets/icons/cash-hand.png";
-import truckIcon from "../assets/icons/truck.png";
+import dashboardIcon from "../assets/new-svg/graph.svg";
+import cashierIcon from "../assets/new-svg/cashier.svg";
+import cashHandIcon from "../assets/new-svg/cash-hand.svg";
+import inventorySidebarIcon from "../assets/new-svg/inventory-sidebar.svg";
+import truckIcon from "../assets/new-svg/truck.svg";
 import disburseIcon from "../assets/svg/disburse.svg";
-import cartonIcon from "../assets/icons/carton.png";
-import cashAccountsIcon from "../assets/icons/cash-accounts.png";
+import cashAccountsIcon from "../assets/new-svg/cash-accounts.svg";
 import walletIcon from "../assets/icons/wallet.png";
+
 // import { ReportsIcon } from "../components/common/ReportsIcon";
 
 export const homeNavigation: NavigationItem = {
@@ -72,7 +73,7 @@ export const primaryNavigation: NavigationItem[] = [
     label: "Inventory",
     path: "/inventory",
     icon: Package,
-    imageIcon: cartonIcon,
+    imageIcon: inventorySidebarIcon,
     description: "Stock availability and movement",
   },
   {

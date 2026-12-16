@@ -1,12 +1,13 @@
 import { ChevronDown, GripVertical, LayoutGrid } from 'lucide-react'
 import { useCardCollapse } from '../../../hooks/useCardCollapse'
-import cashAccountsImg from '../../../assets/icons/cash-accounts.png'
-import walletImg from '../../../assets/icons/wallet.png'
-import cashHandImg from '../../../assets/icons/cash-hand.png'
-import purchaseReturnImg from '../../../assets/icons/purchase-return.png'
-import penImg from '../../../assets/icons/pen.png'
-import customerLedgerImg from '../../../assets/icons/Cusutomer-ledger.png'
-import receiveItemsImg from '../../../assets/icons/receive-items.png'
+import cashAccountsIcon from '../../../assets/new-svg/cash-accounts.svg'
+import cashDrawerIcon from '../../../assets/new-svg/cash-drawer.svg'
+import moneyIcon from '../../../assets/new-svg/money.svg'
+import cashRemittanceIcon from '../../../assets/new-svg/cash-remitance.svg'
+import physicalCountIcon from '../../../assets/new-svg/physical-count.svg'
+import cashHandIcon from '../../../assets/new-svg/cash-hand.svg'
+import receiptHistoryIcon from '../../../assets/new-svg/receipt-history.svg'
+import settingsIcon from '../../../assets/new-svg/settings.svg'
 
 interface LedgerItem {
   id: string
@@ -19,49 +20,49 @@ const CASH_LEDGERS: LedgerItem[] = [
   {
     id: 'bank-accounts',
     label: 'Bank Accounts',
-    icon: cashAccountsImg,
+    icon: cashAccountsIcon,
     href: '#bank-accounts',
   },
   {
     id: 'vault-registers',
     label: 'Vault Registers',
-    icon: cashAccountsImg,
+    icon: cashDrawerIcon,
     href: '#vault-registers',
   },
   {
     id: 'petty-cash-ledgers',
     label: 'Petty Cash Ledgers',
-    icon: walletImg,
+    icon: moneyIcon,
     href: '#petty-cash-ledgers',
   },
   {
     id: 'cash-remittances',
     label: 'Cash Remittances',
-    icon: cashHandImg,
+    icon: cashRemittanceIcon,
     href: '#cash-remittances',
   },
   {
     id: 'fund-transfers',
     label: 'Fund Transfers',
-    icon: receiveItemsImg,
+    icon: cashHandIcon,
     href: '#fund-transfers',
   },
   {
     id: 'cash-count-sheets',
     label: 'Cash Count Sheets',
-    icon: purchaseReturnImg,
+    icon: physicalCountIcon,
     href: '#cash-count-sheets',
   },
   {
     id: 'deposit-slips',
     label: 'Deposit Slips',
-    icon: customerLedgerImg,
+    icon: receiptHistoryIcon,
     href: '#deposit-slips',
   },
   {
     id: 'reconciliation-logs',
     label: 'Reconciliation Logs',
-    icon: penImg,
+    icon: settingsIcon,
     href: '#reconciliation-logs',
   },
 ]

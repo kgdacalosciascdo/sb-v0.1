@@ -149,10 +149,10 @@ export function BusinessSpotlightCard() {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="flex h-full min-h-0 min-w-0 flex-col justify-between rounded-xl border border-[#82cbea] bg-[#c7e8f5] p-3 shadow-none"
+      className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#b5dcec] bg-[#d9f0f8] p-2.5 shadow-none"
     >
       {/* Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
             <Sparkles aria-hidden="true" className="size-4 text-[#00a2e8]" />
@@ -197,7 +197,7 @@ export function BusinessSpotlightCard() {
       </div>
 
       {/* Carousel Container */}
-      <div className="mt-3 flex items-center gap-2 sm:gap-2.5">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
         {/* Prev Arrow */}
         <button
           type="button"
@@ -217,7 +217,7 @@ export function BusinessSpotlightCard() {
             {SPOTLIGHT_PAGES.map((page, pageIdx) => (
               <div
                 key={pageIdx}
-                className="grid w-full shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-3"
+                className="grid w-full shrink-0 grid-cols-1 gap-2 sm:grid-cols-3"
               >
                 {page.map((item) => (
                   <div key={item.id} className="flex flex-col">
@@ -225,7 +225,7 @@ export function BusinessSpotlightCard() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-[clamp(6.75rem,15.5vh,8.25rem)] shrink-0 aspect-[1.8] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                        className="aspect-[1.8] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                       />
                     </div>
                     <p className="mt-1 truncate text-center text-[11px] font-medium text-[#0b4e72] sm:text-[11.5px]">

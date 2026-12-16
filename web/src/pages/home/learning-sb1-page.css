@@ -1,0 +1,61 @@
+.learning-sb1-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #96c8e1;
+  background: linear-gradient(145deg, #167bb5, #3b9cc9 68%, #75b9d7);
+}
+
+.learning-sb1-poster-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.learning-sb1-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.65rem clamp(0.65rem, 1.4vw, 1.25rem);
+  background: linear-gradient(180deg, transparent, rgb(5 59 98 / 66%));
+}
+
+.learning-sb1-progress {
+  height: 0.3rem;
+  appearance: none;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.learning-sb1-progress::-webkit-slider-thumb {
+  width: 0.85rem;
+  height: 0.85rem;
+  appearance: none;
+  border: 2px solid #167eaf;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+}
+
+.learning-sb1-progress::-moz-range-thumb {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #167eaf;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+}
+
+.learning-sb1-thumbnail-wrap {
+  width: clamp(5.25rem, 9vw, 8rem);
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 47.999rem) {
+  .learning-sb1-thumbnail-wrap {
+    width: clamp(5rem, 28vw, 7rem);
+  }
+}

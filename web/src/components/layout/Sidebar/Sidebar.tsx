@@ -1,10 +1,11 @@
 import { ChevronRight, LogOut, X } from 'lucide-react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { BrandMark } from '../../common/BrandMark'
 import { cn } from '../../../lib/cn'
 import { clearDemoAuthenticated } from '../../../features/auth/utils/demoAuth'
 import { homeNavigation, primaryNavigation, secondaryNavigation } from '../../../routes/navigation'
 import type { NavigationItem } from '../../../types/navigation'
+import { HelpFlyoutMenu } from './HelpFlyoutMenu'
 
 type SidebarProps = {
   isOpen: boolean
@@ -16,6 +17,7 @@ type SidebarProps = {
 const mainModuleNavigation = primaryNavigation.filter((item) => item.path !== '/dashboard')
 
 export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarProps) {
+  const location = useLocation()
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -26,6 +28,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
 
   function renderTopLink(item: NavigationItem) {
     const Icon = item.icon
+    const isLearningHome = item.path === '/' && ['/learning', '/product-editions'].includes(location.pathname)
 
     return (
       <NavLink
@@ -34,11 +37,12 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
           cn(
             'sidebar-link group relative flex min-h-[42px] items-center gap-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset',
             isCollapsed ? 'justify-center px-2 py-2' : 'px-4 py-2',
-            isActive
+            isActive || isLearningHome
               ? 'text-white font-semibold'
               : 'text-white/90 hover:bg-white/10 hover:text-white',
           )
         }
+        style={isLearningHome ? { background: 'linear-gradient(90deg, #399fe6 35%, #8ed4f8 100%)' } : undefined}
         end
         key={item.path}
         onClick={onNavigate}
@@ -50,7 +54,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
             {Icon && <Icon aria-hidden="true" className="size-5 shrink-0 text-white" strokeWidth={1.9} />}
             <span className={cn('truncate text-[14px]', isCollapsed && 'sr-only')}>{item.label}</span>
             {/* Active Indicator Bar on the right edge */}
-            {isActive && (
+            {(isActive || isLearningHome) && (
               <span
                 aria-hidden="true"
                 className="absolute inset-y-0 right-0 w-2.5 bg-[#00c9a7]"
@@ -64,6 +68,13 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
 
   function renderModuleLink(item: NavigationItem) {
     const Icon = item.icon
+    const iconScale = item.path === '/payments'
+      ? 1.05
+      : item.path === '/expenses'
+        ? 1.8
+      : ['/sales', '/collections', '/inventory'].includes(item.path)
+        ? 1.7
+        : 1.2
 
     return (
       <NavLink
@@ -93,12 +104,12 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
                   className="size-9 shrink-0 object-contain drop-shadow-xs"
                   src={item.imageIcon}
                   style={{
-                    transform: `scale(${item.path === '/payments' ? 1.05 : 1.8})`,
+                    transform: `scale(${iconScale})`,
                     transformOrigin: 'center',
                   }}
                 />
               ) : Icon ? (
-                <Icon aria-hidden="true" className="size-8 shrink-0" />
+                <Icon aria-hidden="true" className="size-8 shrink-0" strokeWidth={1.8} />
               ) : null}
             </div>
 
@@ -120,6 +131,16 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
   }
 
   function renderSecondaryLink(item: NavigationItem) {
+    if (item.path === '/help') {
+      return (
+        <HelpFlyoutMenu
+          isCollapsed={isCollapsed}
+          key={item.path}
+          onNavigate={onNavigate}
+        />
+      )
+    }
+
     const Icon = item.icon
 
     return (
@@ -186,7 +207,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
             isCollapsed ? 'justify-center px-2' : 'justify-start',
           )}
         >
-          <BrandMark compact={isCollapsed} />
+          <BrandMark compact={isCollapsed} useLogoAssets />
           <button
             aria-label="Close navigation menu"
             className="ml-auto grid size-8 place-items-center rounded-lg text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:hidden"
@@ -200,7 +221,7 @@ export function Sidebar({ isOpen, isCollapsed, onClose, onNavigate }: SidebarPro
         {/* Navigation Content */}
         <nav className="sidebar-navigation min-h-0 flex-1 overflow-y-auto" aria-label="SimpleBIZ modules">
           {/* Top Links outside white box (Home & Dashboard) */}
-          <div className="space-y-0.5">
+          <div className="space-y-2">
             {renderTopLink(homeNavigation)}
             {renderTopLink(primaryNavigation[0])}
           </div>

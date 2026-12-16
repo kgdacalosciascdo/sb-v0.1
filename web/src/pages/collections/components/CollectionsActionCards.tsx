@@ -1,8 +1,8 @@
 import { LandingActionCards, type LandingAction } from '../../../components/common/LandingActionCards'
-import cashHandImg from '../../../assets/icons/cash-hand.png'
-import receiptHistoryImg from '../../../assets/icons/other-receipts.png'
-import cashRemittanceImg from '../../../assets/icons/cash-short.png'
-import customerLedgerImg from '../../../assets/icons/Cusutomer-ledger.png'
+import cashHandIcon from '../../../assets/new-svg/cash-hand.svg'
+import receiptHistoryIcon from '../../../assets/new-svg/receipt-history.svg'
+import cashRemittanceIcon from '../../../assets/new-svg/cash-remitance.svg'
+import customerLedgerIcon from '../../../assets/new-svg/customers.svg'
 
 const ACTION_CARDS: LandingAction[] = [
   {
@@ -10,7 +10,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Collections',
     description: 'Receive money from payment of customer receivables.',
     buttonText: 'Receive Payment',
-    icon: cashHandImg,
+    icon: cashHandIcon,
     route: '/collections/receive-payment',
   },
   {
@@ -18,7 +18,7 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Receipt History',
     description: 'Review customer payments and issued receipts.',
     buttonText: 'View Receipts',
-    icon: receiptHistoryImg,
+    icon: receiptHistoryIcon,
     route: '/collections/receipts',
   },
   {
@@ -26,14 +26,14 @@ const ACTION_CARDS: LandingAction[] = [
     title: 'Cash Remittance',
     description: 'Record the remittance of collected cash.',
     buttonText: 'Record Remittance',
-    icon: cashRemittanceImg,
+    icon: cashRemittanceIcon,
   },
   {
     id: 'customer-ledger',
     title: 'Customer Ledger',
     description: 'View customer balances, receivables, and payment history.',
     buttonText: 'View Customer Ledger',
-    icon: customerLedgerImg,
+    icon: customerLedgerIcon,
     route: '/collections/receive-payment?view=ledger',
   },
 ]
